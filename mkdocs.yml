@@ -1,0 +1,69 @@
+site_name: Native Gantt for Odoo Docs
+site_description: User manual for web_gantt_native and project_native modules.
+site_url: https://nativegantt.github.io/gantt-native-docs/
+copyright: Copyright &copy; 2026 Viktor Vorobjov
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+  - glightbox
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.snippets
+
+nav:
+  - Home: index.md
+  - 1. FAQ: 01_faq.md
+  - 2. Installing: 02_installing.md
+  - 3. Using Native Gantt: 03_using.md
+  - 4. Toolbar: 04_toolbar.md
+  - 5. Columns: 05_columns.md
+  - 6. Settings UI: 06_settings.md
+  - 7. Right-click menu: 07_right_click.md
+  - 8. Task editor: 08_task_editor.md

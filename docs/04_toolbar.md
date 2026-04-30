@@ -1,0 +1,152 @@
+# 4. Toolbar and row actions
+
+The Native Gantt has two layers of controls:
+
+- A **toolbar** at the top — Options panel, zoom controls, Today, the standard Odoo search bar.
+- **Per-row icon actions** in the grid — every action you can take on a task is shown as an icon **on that task's row**.
+
+You don't need to "select" a task before doing something to it. The icons on the row are always tied to that row.
+
+## 4.1 Where the toolbar lives
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  Options panel + Zoom + Today  │  Search bar (filter / groupby / …) │
+├────────────────────────────────┴────────────────────────────────────┤
+│  Grid (rows have icon actions, see §4.5)  │  Timeline                │
+```
+
+The right-side area is the **standard Odoo search bar** — filters, group-by, favorites work as everywhere else in Odoo. The left-side area is unique to Native Gantt and is described below.
+
+## 4.2 Options panel
+
+The Options panel is a row of icon toggles. Each toggle remembers its state between sessions.
+
+!!! note "Screenshot needed — `04_options_panel.png`"
+    Close-up of the Options panel: all toggle icons in a row, with tooltips visible if possible.
+
+### 4.2.1 Week type
+
+Switches the timeline week numbering between **ISO week** (default) and the calendar's regular week. Icon: a calendar.
+
+### 4.2.2 List filter
+
+Cycles between three column-display modes for the grid:
+
+- **Show all columns** — every configured column visible.
+- **Duration only** — minimal grid (name + duration), maximises timeline space.
+- **Hide all columns** — collapses the grid.
+
+Click the toggle to advance to the next mode in the cycle.
+
+### 4.2.3 Industry show / hide
+
+Hides the *Industry* column in the grid for cleaner reading on screens where the column is not relevant. Icon: a factory.
+
+### 4.2.4 WBS column show / hide
+
+Toggles the WBS (Work Breakdown Structure) numbering column. Green when WBS is visible, gray when hidden. Icon: a sitemap.
+
+### 4.2.5 Resource load panel
+
+Shows or hides the **resource load panel** at the bottom of the Gantt — a histogram of who is allocated where. Useful for spotting overload across the whole plan. Green when shown, gray when hidden. Icon: people.
+
+### 4.2.6 Edit mode
+
+Switches the grid between **Info mode** (read-only, icons) and **Edit mode** (inline editing of every editable column without opening a form). Green when Edit mode is on. Icon: a pencil.
+
+### 4.2.7 Tree view warning
+
+When the search filter truncates the task tree (some tasks are filtered out), the sitemap icon turns red. Clicking it shows a notice asking to relax the filters to see the full tree.
+
+### 4.2.8 Export to file
+
+Triggers the Gantt export. Available outputs depend on which optional modules are installed: XML (project plan import/export) and PDF (advanced Gantt report). Icon: download.
+
+## 4.3 Zoom and Today
+
+A button group sitting next to the Options panel.
+
+### 4.3.1 Today
+
+Jumps the timeline to today's date and centers the viewport on it.
+
+### 4.3.2 Intra-day zoom: 1H / 2H / 4H / 8H
+
+Zooms the timeline so each cell represents 1, 2, 4, or 8 hours. Use these for plans where individual workdays matter and tasks are scheduled to specific hours.
+
+### 4.3.3 Over-day zoom: Days / Weeks / Month / Quarter
+
+Zooms the timeline to show one cell per day, week, month, or quarter. Use these for plans that span weeks to years.
+
+The active zoom level is highlighted in the button group.
+
+!!! note "Screenshot needed — `04_zoom_today.png`"
+    Close-up of the Today button + the 8 zoom buttons, with one zoom level visibly active (highlighted).
+
+## 4.4 Search bar
+
+The right half of the toolbar is the **standard Odoo search bar**:
+
+- **Search** — type to filter tasks by name (and any other indexed search field configured for the task model).
+- **Filters** — predefined filters (Open, In Progress, Late, etc.) configured in the Odoo project module.
+- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid.
+- **Favorites** — saved searches.
+
+Behaviour matches the search bar in any other Odoo view.
+
+## 4.5 Per-row actions (in the grid)
+
+Each row in the grid exposes a set of inline icons. The icons available depend on whether the row is a **group** (a project / grouping header) or a **task**.
+
+!!! note "Screenshot needed — `04_row_actions.png`"
+    Close-up of a single grid row showing the inline icons: plus (add), refresh (reschedule), crosshair (focus), and the optional exclamation indicator. One row is enough — same icons on all rows.
+
+### 4.5.1 Add task / subtask
+
+Icon: a green **plus**.
+
+- On a **project / group row** — creates a new task in that project. The task form opens with the project pre-filled.
+- On a **task row** — creates a subtask of that task. The form opens with the parent task pre-filled.
+
+Save the form and the Gantt refreshes automatically.
+
+### 4.5.2 Reschedule
+
+Icon: a green **refresh arrow**.
+
+Available on a project / group row. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. On failure, the notification explains why — usually conflicting constraints, circular dependencies, or unscheduleable predecessors. Fix the conflicting tasks and click Reschedule again.
+
+### 4.5.3 Open task form
+
+Click the **task name** in the grid. The standard Odoo task form opens — same form a user would see in the list view. All Gantt-specific fields (plan duration, schedule mode, constraints) are on the form's *Gantt View* tab.
+
+### 4.5.4 Focus on row
+
+Icon: a **crosshair**.
+
+Centers the timeline on this row's bar. Useful in long task lists.
+
+### 4.5.5 Reschedule pending indicator
+
+Icon: a red **exclamation mark**.
+
+Read-only indicator. It appears on rows where a planning recalculation is pending — the task data was changed in a way that affects scheduling, but the project hasn't been rescheduled yet. Click the refresh arrow on the project row (§4.5.2) to clear it.
+
+### 4.5.6 Export to PDF
+
+Icon: an **arrow**.
+
+Available on group rows when the advanced PDF export module is installed. Opens the export wizard pre-filled with the project and current zoom level.
+
+## 4.6 Expand and collapse
+
+The grid is a tree. Each parent row has an expand/collapse element next to its name.
+
+- Click the toggle to expand or collapse a single branch.
+- The expand/collapse pattern is **remembered between sessions**. Reopen the Gantt later and the tree opens exactly the way you left it.
+
+Expand/collapse is per branch — there is no single button that opens or closes everything at once.
+
+!!! note "Screenshot needed — `04_expand_collapse.png`"
+    A parent row in the grid showing the expand/collapse toggle next to the task name, with a child task visible underneath.

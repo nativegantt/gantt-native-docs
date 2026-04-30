@@ -1,0 +1,87 @@
+# 5. Columns
+
+The left half of the Gantt screen is the grid — a tree-shaped table with one row per task. Columns show task data; the timeline on the right shows the same data as bars on a date axis.
+
+## 5.1 Default columns
+
+Out of the box, the grid shows:
+
+- **Task name** — the row label, with the expand/collapse toggle for parent tasks.
+- **Duration** — how long the task takes (planned).
+- **Start date / End date** — the planned start and end of the task.
+- **Deadline** — separate from end date; appears in the timeline as a vertical marker.
+- **Progress** — completion percentage.
+- **Assignee** — who's working on it.
+- **Predecessors** — what this task depends on.
+
+You'll see all of these once you switch to *Show all columns* mode (see §5.2).
+
+!!! note "Screenshot needed — `05_default_columns.png`"
+    The grid in *Show all columns* mode with a few sample tasks, columns clearly labeled.
+
+## 5.2 Column display modes
+
+The Options panel (§4.2.2) toggles the grid between three display modes, in a cycle:
+
+1. **Show all columns** — the full set listed in §5.1.
+2. **Duration only** — minimum: name + duration. Maximises the timeline area.
+3. **Hide all columns** — the grid collapses entirely; timeline takes the full width.
+
+Click the toggle to advance to the next mode. The chosen mode is remembered between sessions.
+
+This is the fastest way to switch between "I'm planning details" (Show all) and "I'm just looking at bars" (Hide all).
+
+!!! note "Screenshot needed — `05_display_modes.png`"
+    Three small side-by-side captures of the grid in each mode, or one capture with the toggle visible.
+
+## 5.3 WBS column
+
+Toggle the WBS column from the Options panel (§4.2.4).
+
+WBS (Work Breakdown Structure) numbering follows the tree shape:
+
+- Top-level tasks: `1`, `2`, `3`…
+- Subtasks of `1`: `1.1`, `1.2`, …
+- Sub-subtasks of `1.1`: `1.1.1`, `1.1.2`, …
+
+When the column is on, the WBS code appears next to each task name. WBS codes are **only shown on tasks**, not on group headers (projects).
+
+When you reorder tasks (§5.5), the WBS is **recomputed automatically** so the numbering always reflects the current tree shape.
+
+!!! note "Screenshot needed — `05_wbs_column.png`"
+    The grid with WBS column on, showing a tree like 1 / 1.1 / 1.1.1 / 1.2 / 2.
+
+## 5.4 Inline editing
+
+By default, the grid is read-only and clicking a task name opens the task form.
+
+Turn on **Edit mode** from the Options panel (§4.2.6) and the grid becomes editable: click any cell — name, duration, dates, progress, assignee, predecessors — and edit it inline. Tab moves to the next cell. Save happens on blur.
+
+When you're done editing, click the Edit-mode toggle again to return to read-only mode and avoid accidental edits.
+
+!!! note "Screenshot needed — `05_edit_mode.png`"
+    A grid row in Edit mode with one cell open for inline editing.
+
+## 5.5 Reordering rows by drag
+
+Drag a task row in the grid to move it. The drop position decides what happens:
+
+- **Drop inside another task** → the dragged task becomes a subtask of the target.
+- **Drop just above or below another task** → the dragged task is reordered at the target's level (same parent).
+
+After a reorder:
+
+- The WBS column (if on) is recomputed.
+- The project becomes "out of date" — the reschedule-pending indicator (the red exclamation, §4.5.5) appears on the moved row. Click the refresh arrow on the project (§4.5.2) to recompute the schedule.
+
+!!! note "Screenshot needed — `05_drag_reorder.png`"
+    A row mid-drag with the drop indicator visible (either inside-target or before/after-target).
+
+## 5.6 Resizing the grid panel
+
+Between the grid and the timeline there's a vertical gutter. Drag it left or right to make the grid narrower or wider — the timeline takes the remaining space.
+
+The gutter position is remembered between sessions, so the layout stays the way you set it.
+
+!!! note "Screenshot needed — `05_gutter_resize.png`"
+    The vertical gutter between grid and timeline, mid-drag if possible (cursor visible as ↔).

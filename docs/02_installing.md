@@ -1,0 +1,75 @@
+# 2. Installing Native Gantt
+
+## 2.1 Installation order
+
+Native Gantt is one paid engine plus several free adapter modules. Install in this order:
+
+1. **`web_gantt_native`** — the Gantt engine (paid). Install this first.
+2. **One adapter** for the Odoo app you want Gantt for:
+    - `project_native` for Odoo Project,
+    - `mrp_gantt_native` for Manufacturing,
+    - `hr_holidays_gantt_native` for HR Leave.
+3. **Optional Project add-ons** — if you installed `project_native`:
+    - `project_native_exchange` for XML import/export of project plans,
+    - `project_native_report_advance` for PDF reports of the Gantt.
+
+Widget dependencies (`web_widget_colorpicker`, `web_widget_time_delta`) are pulled in automatically by Odoo when you install an adapter. You do not install them by hand.
+
+!!! tip "Install only what you need"
+    You don't have to install all adapters. Start with `web_gantt_native + project_native`. Add MRP, Leave, Exchange, or PDF later when you need them.
+
+## 2.2 Enterprise Edition
+
+1. Purchase `web_gantt_native` through the [Odoo App Store](https://apps.odoo.com/apps/modules/browse?author=Viktor+Vorobjov), using the same account your Odoo instance is registered with.
+
+    !!! note "Screenshot needed — `02_app_store_author.png`"
+        The Odoo App Store author page filtered to Viktor Vorobjov, showing the Native Gantt modules.
+
+2. In Odoo, log in as administrator and activate **Developer Mode**: Settings → General Settings → scroll to bottom → click **Activate Developer Mode**.
+3. Open the **Apps** menu. At the top, click **Update Apps List**, then confirm.
+
+    !!! note "Screenshot needed — `02_apps_update_list.png`"
+        The Apps menu top bar with the *Update Apps List* link visible (Developer Mode on).
+
+4. Search for **Gantt Native** and click **Install** on `web_gantt_native`.
+
+    !!! note "Screenshot needed — `02_apps_search_install.png`"
+        The Apps search results showing `web_gantt_native` with the *Install* button.
+
+5. Search for the adapter you need (e.g. `project_native`) and click **Install**. Odoo will install the widget dependencies automatically.
+6. Repeat step 5 for any other adapters you want.
+
+## 2.3 Community Edition
+
+1. Purchase `web_gantt_native` on the [Odoo App Store](https://apps.odoo.com/apps/modules/browse?author=Viktor+Vorobjov).
+2. On the Odoo App Store, go to **My Account → Sale Orders → SOxxxx/xxxxxxx** for the purchase. Click **Download** under the order — pick the matching Odoo version. You'll get a zip.
+3. Repeat for any free adapters you want from the same author page (`project_native`, `mrp_gantt_native`, `hr_holidays_gantt_native`, `project_native_exchange`, `project_native_report_advance`). Each one is its own zip.
+4. Extract every zip into your Odoo `addons` folder (or any path listed in `addons_path` of your config).
+5. Restart your Odoo server.
+6. Log in as administrator, activate **Developer Mode**, open the **Apps** menu, click **Update Apps List**.
+7. Install the modules in the order from [§2.1](#21-installation-order) — engine first, then adapter(s).
+
+## 2.4 Odoo.sh
+
+1. Purchase `web_gantt_native` on the [Odoo App Store](https://apps.odoo.com/apps/modules/browse?author=Viktor+Vorobjov).
+2. Download the zip from **My Account → Sale Orders** (same as Community). Repeat for any free adapters.
+3. In your Odoo.sh project's git repository, place each module in a folder that Odoo.sh scans for custom modules (typically the project root or a custom-addons subfolder — see your project's structure).
+4. Commit and push to your development or staging branch.
+5. Odoo.sh rebuilds the branch automatically. Once green, log in and install the modules from the **Apps** menu in the order from [§2.1](#21-installation-order).
+
+## 2.5 Verifying the installation
+
+After installing, you should see a **Gantt** view button in the relevant Odoo app:
+
+- After `project_native` — open **Project** → any project → top-right view switcher includes a Gantt icon.
+- After `mrp_gantt_native` — open **Manufacturing** → Manufacturing Orders → Gantt view in the view switcher.
+- After `hr_holidays_gantt_native` — open **Time Off** → leave requests → Gantt view in the view switcher.
+
+!!! note "Screenshot needed — `02_view_switcher.png`"
+    The view switcher (top-right) of the Project tasks page, with the Gantt icon highlighted. One screenshot is enough — the view switcher looks the same in MRP and Time Off.
+
+If the Gantt button does not appear, check:
+
+- **Apps List was updated** after dropping the modules in (Community / Odoo.sh).
+- **`web_gantt_native` is installed and active** (Apps → search → state should be Installed).
+- **Browser cache** — hard-reload (Ctrl-F5 / Cmd-Shift-R).

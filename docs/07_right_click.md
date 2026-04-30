@@ -1,0 +1,75 @@
+# 7. Quick task actions
+
+This chapter shows how to do common task operations — add, indent, delete, filter, mark as milestone, remove dependencies. Native Gantt does not group them under a single right-click menu; instead, each action lives where it makes most sense in the UI.
+
+## 7.1 Where to find each action
+
+| You want to… | Where to do it | See |
+|--------------|----------------|-----|
+| Add a task or subtask | Click the **plus icon** on the row in the grid | [§7.2](#72-add-a-task-or-subtask) / [§4.5.1](04_toolbar.md#451-add-task--subtask) |
+| Reorder, indent, or outdent | **Drag the row** in the grid | [§7.3](#73-reorder-indent-and-outdent) / [§5.5](05_columns.md#55-reordering-rows-by-drag) |
+| Mark a task as a milestone | Open the task form → *Gantt View* tab → tick **Is Milestone** | [§7.4](#74-mark-a-task-as-a-milestone) |
+| Delete a task | Open the task form → action menu → **Delete** | [§7.5](#75-delete-a-task) |
+| Filter the tasks shown | Use the search bar at the top of the Gantt | [§7.6](#76-filter-tasks) / [§4.4](04_toolbar.md#44-search-bar) |
+| Remove a dependency arrow | Click the arrow on the timeline → popup → delete | [§7.7](#77-remove-a-dependency-arrow) |
+| Reschedule the project after edits | Click the **refresh arrow** on the project row | [§4.5.2](04_toolbar.md#452-reschedule) |
+| Edit a task's data | Click the task name in the grid (or use Edit mode for inline edits) | [Chapter 8](08_task_editor.md) / [§4.2.6](04_toolbar.md#426-edit-mode) |
+
+## 7.2 Add a task or subtask
+
+Click the **plus icon** on the row where you want to add a task:
+
+- On a **project / group row** — adds a new task in that project.
+- On a **task row** — adds a subtask of that task.
+
+Full details and pre-filled fields: [§4.5.1](04_toolbar.md#451-add-task--subtask).
+
+## 7.3 Reorder, indent, and outdent
+
+Drag a row in the grid. The drop position decides what happens:
+
+- **Drop inside another task** → the dragged task becomes a subtask (indent).
+- **Drop just above or below another task** → the dragged task is reordered at the target's level (outdent or peer reorder).
+
+The WBS column is recomputed and the project is marked for reschedule. Full details: [§5.5](05_columns.md#55-reordering-rows-by-drag).
+
+## 7.4 Mark a task as a milestone
+
+A milestone is a zero-duration marker on the timeline (typically a diamond shape) that pins a project event — a delivery, a sign-off, a go-live.
+
+To convert a task to a milestone:
+
+1. Open the task form (click the task name in the grid).
+2. Switch to the **Gantt View** tab.
+3. Tick **Is Milestone**.
+4. Save.
+
+The task now appears as a milestone marker in the timeline. You can move it by dragging it horizontally, like any other task.
+
+## 7.5 Delete a task
+
+To delete a task, open the task form (click the task name) and use the standard action menu (the cog/⋮ button) → **Delete**.
+
+!!! warning "Parent tasks"
+    You cannot delete a parent task that still has subtasks. Delete or reassign the subtasks first, then delete the parent.
+
+## 7.6 Filter tasks
+
+Use the search bar at the top of the Gantt — typing filters by name, the **Filters** menu applies predefined filters configured for the project module, and **Group By** changes the grouping in the grid.
+
+The search bar is the standard Odoo search widget. Full details: [§4.4](04_toolbar.md#44-search-bar).
+
+## 7.7 Remove a dependency arrow
+
+Dependencies between tasks are drawn as arrows on the timeline. To remove one:
+
+1. **Click the dependency arrow** on the timeline (the line connecting two task bars).
+2. A small popup appears next to the arrow, listing every dependency that touches the clicked task — *from* and *to* both directions, with the relationship type.
+3. Click the **delete button** (the red ✕ circle) next to the dependency you want to remove.
+
+The arrow disappears immediately. Other dependencies of the same task remain.
+
+!!! note "Screenshot needed — `07_dependency_delete.png`"
+    A dependency arrow on the timeline with the delete popup open, showing 1-2 listed dependencies and the ✕ delete buttons.
+
+You can also manage dependencies on the task form's *Predecessors* tab — see [Chapter 8](08_task_editor.md).

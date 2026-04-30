@@ -1,0 +1,123 @@
+# 8. Task editor
+
+When you click a task's name in the grid, the standard Odoo task form opens. This chapter walks through the tabs that control how the task behaves on the Gantt.
+
+## 8.1 Opening the task editor
+
+Click the **task name** in the grid (not on any of the row icons — those have their own actions, see [§4.5](04_toolbar.md#45-per-row-actions-in-the-grid)).
+
+The standard task form opens in a dialog. The familiar Odoo fields (project, assignees, deadline, description, tags, attachments) work as everywhere else in Odoo. Below those, a set of Gantt-specific tabs is added.
+
+!!! note "Screenshot needed — `08_task_form_overview.png`"
+    The task form with the Gantt View tab visible, showing the field groups inside.
+
+## 8.2 The Gantt-related tabs
+
+| Tab | Purpose |
+|-----|---------|
+| **Gantt View** | All scheduling settings for this task — duration, mode, constraints, milestone flag, custom colour, WBS code |
+| **Predecessor** | Tasks this one depends on — type and lag for each link |
+| **Resources** | People / resources assigned to this task and how heavily they're loaded |
+| **Info** | Read-only messages from the scheduler (conflict warnings, etc.) |
+
+The rest of this chapter walks through each tab.
+
+## 8.3 Schedule mode
+
+The first decision on the Gantt View tab is **Schedule mode**:
+
+- **Auto** — the start and end dates are computed by the auto-scheduler from the task's predecessors, plan duration, constraints, and the project's Working Schedule. The Start / End fields are read-only.
+- **Manual** — you pin the start and end dates yourself. The auto-scheduler will not move the task. The Plan Duration field is hidden because the duration is derived from your dates.
+
+Mix freely: one project can have most tasks on Auto and a few key dates pinned Manual (e.g. an external delivery). The scheduler honours the Manual tasks as anchors and schedules everything else around them.
+
+## 8.4 Duration fields
+
+Three duration values appear on the Gantt View tab:
+
+- **Plan Duration** — how long the task is *planned* to take. Used by the auto-scheduler to compute the end date when in Auto mode.
+- **Native Duration** — the *actual* duration computed from start and end dates. In Auto mode, this is what the scheduler decided. In Manual mode, this is end - start.
+- **Detail Plan Work** — total *effective work time* across the task (excluding non-working time). Useful when a 5-day task contains a weekend — Plan Duration says 5 days, Detail Plan Work says 24 hours.
+
+All three use a duration widget — you can type "2d 4h" or "16h 30m" and the value is normalised.
+
+## 8.5 Constraints
+
+A constraint locks a task's start or end date in some way. Set the **Constraint type** and **Constraint date** on the Gantt View tab:
+
+| Constraint | Means |
+|------------|-------|
+| **As soon as possible** (default) | No constraint; the scheduler places the task as early as predecessors allow |
+| **As late as possible** | The scheduler places the task as late as it can without delaying successors |
+| **Start no earlier than** | The task may not start before the constraint date |
+| **Start no later than** | The task may not start after the constraint date |
+| **Finish no earlier than** | The task may not finish before the constraint date |
+| **Finish no later than** | The task may not finish after the constraint date |
+| **Must start on** | The task starts exactly on the constraint date |
+| **Must finish on** | The task finishes exactly on the constraint date |
+
+!!! note "Conflicts between constraints and predecessors"
+    If a constraint conflicts with a predecessor link, the predecessor wins. The Info tab (§8.9) shows the conflict so you know what happened. This matches Microsoft Project's documented behaviour.
+
+## 8.6 Other Gantt View options
+
+- **Is Milestone** — converts the task into a zero-duration milestone marker. See [§7.4](07_right_click.md#74-mark-a-task-as-a-milestone).
+- **Show on Gantt** — when off, the task is hidden from the Gantt view (still exists in the project, just not drawn). Useful for backlog or cancelled tasks you don't want to delete.
+- **Custom colour** — tick *Set Color* and pick a colour. The bar will use this colour instead of the default project colour.
+- **WBS code** — read-only; computed from the task's position in the tree (see [§5.3](05_columns.md#53-wbs-column)).
+
+## 8.7 Predecessors tab
+
+A predecessor is a task this one depends on. Add a row for each link:
+
+- **Predecessor task** — the task we depend on.
+- **Type** — the relationship between the predecessor's date and this task's date.
+- **Lag quantity** — how much delay (or lead) to add between them.
+- **Lag unit** — day / hour / minute / second / percent.
+
+### Dependency types
+
+| Type | Means | Example |
+|------|-------|---------|
+| **FS — Finish to Start** | This task starts after the predecessor finishes | "Build" → "Test" |
+| **SS — Start to Start** | This task starts at the same time as the predecessor | Two parallel work streams kicking off together |
+| **FF — Finish to Finish** | This task finishes at the same time as the predecessor | "Code review" must finish at the same time as "Code freeze" |
+| **SF — Start to Finish** | This task finishes when the predecessor starts | Rare; used for hand-offs |
+
+### Lag
+
+The lag quantity can be **negative** to express **lead time**: with FS and lag = -2 days, this task can start two days **before** the predecessor finishes (overlap).
+
+Percent lag is computed as a percentage of the predecessor's duration: FS with lag = 50% means "wait until the predecessor is half done".
+
+!!! note "Screenshot needed — `08_predecessors_tab.png`"
+    The Predecessors tab with 2-3 sample links of different types and lag values.
+
+## 8.8 Resources tab
+
+The Resources tab assigns people (or generic resources) to the task:
+
+- **Resource** — the resource record. Each resource carries its own working calendar.
+- **Load factor** — how much of the resource's capacity this task takes. `1.0` = full-time, `0.5` = half-time, `0.25` = quarter-time. Values above `1.0` are valid (and trigger overload — see [§6.3](06_settings.md#63-resource-load-panel)).
+- **Resource type** — the kind of resource (user, equipment, etc., from standard Odoo resources).
+- **Load control** — how the auto-scheduler treats this assignment when computing the task's working time.
+
+When multiple resources are assigned, the auto-scheduler honours each resource's own working calendar — a day-shift and a night-shift resource on the same task can together cover 16 hours per calendar day.
+
+!!! note "Screenshot needed — `08_resources_tab.png`"
+    The Resources tab with 2 resources of different load factors (e.g. Anna 1.0, Boris 0.5).
+
+## 8.9 Info tab
+
+A read-only list of messages produced by the scheduler about this task. Examples:
+
+- A "Must Start On" constraint conflict that was overridden by a predecessor (Microsoft Project behaviour — see [§8.5](#85-constraints) note).
+- A scheduling failure for this task that you should look into.
+
+The Info tab is the easiest way to find out **why** the scheduler did what it did.
+
+## 8.10 Saving and applying changes
+
+After saving the form, the task changes are persisted but the **project schedule is not yet recomputed**. The task row in the grid will show the reschedule-pending indicator (red exclamation, [§4.5.5](04_toolbar.md#455-reschedule-pending-indicator)).
+
+Click the **refresh arrow** on the project row ([§4.5.2](04_toolbar.md#452-reschedule)) to apply the new schedule across the project. The indicator clears and the timeline updates.

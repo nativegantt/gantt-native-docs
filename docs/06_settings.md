@@ -25,8 +25,7 @@ The critical path is the chain of tasks that, if delayed, will delay the entire 
 
 The critical path is recomputed every time you click the **refresh arrow** (Reschedule, [§4.5.2](04_toolbar.md#452-reschedule)) on a project row.
 
-!!! note "Screenshot needed — `06_critical_path.png`"
-    A small project with the critical path clearly visible — red bars + red arrows — alongside non-critical tasks for contrast.
+![Native Gantt Demo project after Reschedule — the bar tinted and labelled "critical path" is on the project's longest dependency chain; tasks on this chain control the project end date](images/06_critical_path.png)
 
 ## 6.3 Resource load panel
 
@@ -54,11 +53,9 @@ Hover a resource row to see:
 
 Click the expand toggle next to a resource name to switch that row into **histogram mode** — a daily breakdown of how many hours the resource is allocated each day, against their available capacity. Useful for spotting one-off overload days that average out across the week.
 
-!!! note "Screenshot needed — `06_resource_load.png`"
-    The resource load panel showing 3-4 resources with a mix of green/yellow/red bars.
+![Resource Load panel — Anna and Boris fit within their working time; Carl's row (highlighted) is overloaded because Implementation and Code review overlap, so they stack into two tiers](images/06_resource_load.png)
 
-!!! note "Screenshot needed — `06_resource_histogram.png`"
-    A single resource expanded into histogram detail mode, with daily bars visible.
+![Resource Histogram panel collapsed — click the ▶ toggle next to any resource (the cursor is shown on Anna's) to switch that row into histogram mode (daily breakdown vs available capacity)](images/06_resource_histogram.png)
 
 ## 6.4 Schedule mode per task
 
@@ -95,8 +92,16 @@ Several visual elements appear automatically in the timeline based on task data 
 
 The Ghost bar is the link between **planned** (the regular bar) and **actual** (Timesheets). It's useful when reviewing how a project is going against the plan.
 
-!!! note "Screenshot needed — `06_visual_markers.png`"
-    A row showing a planned bar with a ghost bar underneath, deadline marker visible, today line crossing it.
+![Full Gantt with four numbered callouts: 1 Today line (yellow column), 2 Deadline marker (vertical slider), 3 Done marker (green check-circle), 4 Summary bar (parent rolling its children)](images/06_visual_markers.png)
+
+| # | Marker | What it means |
+|---|--------|---------------|
+| 1 | Today line | Highlighted column at the current date |
+| 2 | Deadline marker | Vertical slider showing the task's `date_deadline` |
+| 3 | Done marker | Check-circle on tasks with a `date_finished` value |
+| 4 | Summary bar | Bracket-style bar wrapping a parent's children span |
+
+**Ghost bar** is not shown — it appears only when the task has timesheet entries (Timesheets module). Add some `account.analytic.line` records on a task to see actual-vs-planned overlay.
 
 ## 6.7 Display modes — recap
 

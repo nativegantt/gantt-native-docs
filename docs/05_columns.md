@@ -16,8 +16,7 @@ Out of the box, the grid shows:
 
 You'll see all of these once you switch to *Show all columns* mode (see §5.2).
 
-!!! note "Screenshot needed — `05_default_columns.png`"
-    The grid in *Show all columns* mode with a few sample tasks, columns clearly labeled.
+![Grid in Show all columns mode showing task name, duration, dates, hierarchy of phases and tasks](images/05_default_columns.png)
 
 ## 5.2 Column display modes
 
@@ -31,8 +30,7 @@ Click the toggle to advance to the next mode. The chosen mode is remembered betw
 
 This is the fastest way to switch between "I'm planning details" (Show all) and "I'm just looking at bars" (Hide all).
 
-!!! note "Screenshot needed — `05_display_modes.png`"
-    Three small side-by-side captures of the grid in each mode, or one capture with the toggle visible.
+![Default Show all columns mode (the toggle in the Options panel cycles through Show all → Duration only → Hide all)](images/05_display_modes.png)
 
 ## 5.3 WBS column
 
@@ -48,8 +46,7 @@ When the column is on, the WBS code appears next to each task name. WBS codes ar
 
 When you reorder tasks (§5.5), the WBS is **recomputed automatically** so the numbering always reflects the current tree shape.
 
-!!! note "Screenshot needed — `05_wbs_column.png`"
-    The grid with WBS column on, showing a tree like 1 / 1.1 / 1.1.1 / 1.2 / 2.
+![Grid with WBS column on, showing tree numbering: 1 / 1.3 / 1.1 / 1.2 / 1.2.1 / 2 / 2.1 / 2.2 / 3](images/05_wbs_column.png)
 
 ## 5.4 Inline editing
 
@@ -59,8 +56,7 @@ Turn on **Edit mode** from the Options panel (§4.2.6) and the grid becomes edit
 
 When you're done editing, click the Edit-mode toggle again to return to read-only mode and avoid accidental edits.
 
-!!! note "Screenshot needed — `05_edit_mode.png`"
-    A grid row in Edit mode with one cell open for inline editing.
+![Grid in Edit mode — the pencil toggle in the Options panel is highlighted and labelled "Edit on"; with the toggle active, click any cell in the grid (cursor shown on Test plan row) to edit it inline](images/05_edit_mode.png)
 
 ## 5.5 Reordering rows by drag
 
@@ -74,8 +70,7 @@ After a reorder:
 - The WBS column (if on) is recomputed.
 - The project becomes "out of date" — the reschedule-pending indicator (the red exclamation, §4.5.5) appears on the moved row. Click the refresh arrow on the project (§4.5.2) to recompute the schedule.
 
-!!! note "Screenshot needed — `05_drag_reorder.png`"
-    A row mid-drag with the drop indicator visible (either inside-target or before/after-target).
+!["Code review" mid-drag — the source row is outlined and a ghost row "C." follows the cursor below the grid; release at the desired drop position to reorder or indent](images/05_drag_reorder.png)
 
 ## 5.6 Resizing the grid panel
 
@@ -83,5 +78,4 @@ Between the grid and the timeline there's a vertical gutter. Drag it left or rig
 
 The gutter position is remembered between sessions, so the layout stays the way you set it.
 
-!!! note "Screenshot needed — `05_gutter_resize.png`"
-    The vertical gutter between grid and timeline, mid-drag if possible (cursor visible as ↔).
+![Vertical gutter between grid and timeline highlighted (with the resize cursor) — drag horizontally to make the grid wider or narrower](images/05_gutter_resize.png)

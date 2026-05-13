@@ -22,8 +22,18 @@ The right-side area is the **standard Odoo search bar** — filters, group-by, f
 
 The Options panel is a row of icon toggles. Each toggle remembers its state between sessions.
 
-!!! note "Screenshot needed — `04_options_panel.png`"
-    Close-up of the Options panel: all toggle icons in a row, with tooltips visible if possible.
+![Close-up of the Options panel: 8 toggle icons numbered 1–8 from left to right](images/04_options_panel.png)
+
+| # | Toggle | See |
+|---|--------|-----|
+| 1 | List filter (column-display cycle) | [§4.2.2](#422-list-filter) |
+| 2 | Industry show / hide | [§4.2.3](#423-industry-show-hide) |
+| 3 | Week type (ISO / regular) | [§4.2.1](#421-week-type) |
+| 4 | Export to file (XML / PDF) | [§4.2.8](#428-export-to-file) |
+| 5 | WBS column show / hide | [§4.2.4](#424-wbs-column-show-hide) |
+| 6 | Resource load panel | [§4.2.5](#425-resource-load-panel) |
+| 7 | Edit mode | [§4.2.6](#426-edit-mode) |
+| 8 | Tree view warning | [§4.2.7](#427-tree-view-warning) |
 
 ### 4.2.1 Week type
 
@@ -75,14 +85,25 @@ Jumps the timeline to today's date and centers the viewport on it.
 
 Zooms the timeline so each cell represents 1, 2, 4, or 8 hours. Use these for plans where individual workdays matter and tasks are scheduled to specific hours.
 
-### 4.3.3 Over-day zoom: Days / Weeks / Month / Quarter
+### 4.3.3 Over-day zoom: Days / Month / Weeks / Quarter
 
-Zooms the timeline to show one cell per day, week, month, or quarter. Use these for plans that span weeks to years.
+Zooms the timeline to show one cell per day, month, week, or quarter. Use these for plans that span weeks to years.
 
 The active zoom level is highlighted in the button group.
 
-!!! note "Screenshot needed — `04_zoom_today.png`"
-    Close-up of the Today button + the 8 zoom buttons, with one zoom level visibly active (highlighted).
+![Close-up of Today button and 8 zoom buttons numbered 1–9, with Days active](images/04_zoom_today.png)
+
+| # | Button | See |
+|---|--------|-----|
+| 1 | Today | [§4.3.1](#431-today) |
+| 2 | 1H | [§4.3.2](#432-intra-day-zoom-1h-2h-4h-8h) |
+| 3 | 2H | [§4.3.2](#432-intra-day-zoom-1h-2h-4h-8h) |
+| 4 | 4H | [§4.3.2](#432-intra-day-zoom-1h-2h-4h-8h) |
+| 5 | 8H | [§4.3.2](#432-intra-day-zoom-1h-2h-4h-8h) |
+| 6 | Days | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
+| 7 | Month | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
+| 8 | Weeks | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
+| 9 | Quarter | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
 
 ## 4.4 Search bar
 
@@ -99,8 +120,15 @@ Behaviour matches the search bar in any other Odoo view.
 
 Each row in the grid exposes a set of inline icons. The icons available depend on whether the row is a **group** (a project / grouping header) or a **task**.
 
-!!! note "Screenshot needed — `04_row_actions.png`"
-    Close-up of a single grid row showing the inline icons: plus (add), refresh (reschedule), crosshair (focus), and the optional exclamation indicator. One row is enough — same icons on all rows.
+![Project root row "Native Gantt Demo" with three numbered icons (1 Reschedule, 2 Add, 3 Export wizard)](images/04_row_actions.png)
+
+| # | Icon | Action | See |
+|---|------|--------|-----|
+| 1 | refresh (green) | Reschedule the project | [§4.5.2](#452-reschedule) |
+| 2 | plus (green) | Add task / subtask | [§4.5.1](#451-add-task-subtask) |
+| 3 | arrow (green) | Export to PDF (when the advanced PDF module is installed) | [§4.5.6](#456-export-to-pdf) |
+
+**Note.** *Open task form* (§4.5.3) is triggered by clicking the task name itself — there is no separate icon. *Focus on row* (§4.5.4) and the *Reschedule pending indicator* (§4.5.5) appear on individual task rows, not on the project root row shown above.
 
 ### 4.5.1 Add task / subtask
 
@@ -148,5 +176,4 @@ The grid is a tree. Each parent row has an expand/collapse element next to its n
 
 Expand/collapse is per branch — there is no single button that opens or closes everything at once.
 
-!!! note "Screenshot needed — `04_expand_collapse.png`"
-    A parent row in the grid showing the expand/collapse toggle next to the task name, with a child task visible underneath.
+![Highlighted chevron toggle next to "Phase 1: Backend" — click it to collapse the branch (or to expand a collapsed one)](images/04_expand_collapse.png)

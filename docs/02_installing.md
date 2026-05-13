@@ -22,19 +22,16 @@ Widget dependencies (`web_widget_colorpicker`, `web_widget_time_delta`) are pull
 
 1. Purchase `web_gantt_native` through the [Odoo App Store](https://apps.odoo.com/apps/modules/browse?author=Viktor+Vorobjov), using the same account your Odoo instance is registered with.
 
-    !!! note "Screenshot needed — `02_app_store_author.png`"
-        The Odoo App Store author page filtered to Viktor Vorobjov, showing the Native Gantt modules.
+    ![Odoo App Store author page filtered to Viktor Vorobjov, listing Native Gantt modules](images/02_app_store_author.png)
 
 2. In Odoo, log in as administrator and activate **Developer Mode**: Settings → General Settings → scroll to bottom → click **Activate Developer Mode**.
 3. Open the **Apps** menu. At the top, click **Update Apps List**, then confirm.
 
-    !!! note "Screenshot needed — `02_apps_update_list.png`"
-        The Apps menu top bar with the *Update Apps List* link visible (Developer Mode on).
+    ![Apps menu top bar in Developer Mode — the Update Apps List link (highlighted) refreshes the module list](images/02_apps_update_list.png)
 
 4. Search for **Gantt Native** and click **Install** on `web_gantt_native`.
 
-    !!! note "Screenshot needed — `02_apps_search_install.png`"
-        The Apps search results showing `web_gantt_native` with the *Install* button.
+    ![Apps page filtered by "gantt native" — click any module's Activate button (highlighted) to install it](images/02_apps_search_install.png)
 
 5. Search for the adapter you need (e.g. `project_native`) and click **Install**. Odoo will install the widget dependencies automatically.
 6. Repeat step 5 for any other adapters you want.
@@ -65,8 +62,7 @@ After installing, you should see a **Gantt** view button in the relevant Odoo ap
 - After `mrp_gantt_native` — open **Manufacturing** → Manufacturing Orders → Gantt view in the view switcher.
 - After `hr_holidays_gantt_native` — open **Time Off** → leave requests → Gantt view in the view switcher.
 
-!!! note "Screenshot needed — `02_view_switcher.png`"
-    The view switcher (top-right) of the Project tasks page, with the Gantt icon highlighted. One screenshot is enough — the view switcher looks the same in MRP and Time Off.
+![Project tasks page view switcher with the Native Gantt button (last) highlighted](images/02_view_switcher.png)
 
 If the Gantt button does not appear, check:
 

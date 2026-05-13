@@ -6,7 +6,7 @@ This chapter shows how to do common task operations — add, indent, delete, fil
 
 | You want to… | Where to do it | See |
 |--------------|----------------|-----|
-| Add a task or subtask | Click the **plus icon** on the row in the grid | [§7.2](#72-add-a-task-or-subtask) / [§4.5.1](04_toolbar.md#451-add-task--subtask) |
+| Add a task or subtask | Click the **plus icon** on the row in the grid | [§7.2](#72-add-a-task-or-subtask) / [§4.5.1](04_toolbar.md#451-add-task-subtask) |
 | Reorder, indent, or outdent | **Drag the row** in the grid | [§7.3](#73-reorder-indent-and-outdent) / [§5.5](05_columns.md#55-reordering-rows-by-drag) |
 | Mark a task as a milestone | Open the task form → *Gantt View* tab → tick **Is Milestone** | [§7.4](#74-mark-a-task-as-a-milestone) |
 | Delete a task | Open the task form → action menu → **Delete** | [§7.5](#75-delete-a-task) |
@@ -22,7 +22,7 @@ Click the **plus icon** on the row where you want to add a task:
 - On a **project / group row** — adds a new task in that project.
 - On a **task row** — adds a subtask of that task.
 
-Full details and pre-filled fields: [§4.5.1](04_toolbar.md#451-add-task--subtask).
+Full details and pre-filled fields: [§4.5.1](04_toolbar.md#451-add-task-subtask).
 
 ## 7.3 Reorder, indent, and outdent
 
@@ -69,7 +69,6 @@ Dependencies between tasks are drawn as arrows on the timeline. To remove one:
 
 The arrow disappears immediately. Other dependencies of the same task remain.
 
-!!! note "Screenshot needed — `07_dependency_delete.png`"
-    A dependency arrow on the timeline with the delete popup open, showing 1-2 listed dependencies and the ✕ delete buttons.
+![Native Gantt timeline with dependency arrows visible — each arrow has a small endpoint circle on the predecessor side; clicking it opens the delete popup (popup not shown in this static screenshot)](images/07_dependency_delete.png)
 
 You can also manage dependencies on the task form's *Predecessors* tab — see [Chapter 8](08_task_editor.md).

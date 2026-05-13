@@ -8,8 +8,7 @@ Click the **task name** in the grid (not on any of the row icons — those have 
 
 The standard task form opens in a dialog. The familiar Odoo fields (project, assignees, deadline, description, tags, attachments) work as everywhere else in Odoo. Below those, a set of Gantt-specific tabs is added.
 
-!!! note "Screenshot needed — `08_task_form_overview.png`"
-    The task form with the Gantt View tab visible, showing the field groups inside.
+![Implementation task form — top fields (Project, Milestone, Assignees, Tags, Done Date, Customer, Deadline) and tab row (Description / Timesheets / Gantt View / Predecessor / Resources / Info / Sub-tasks)](images/08_task_form_overview.png)
 
 ## 8.2 The Gantt-related tabs
 
@@ -90,8 +89,7 @@ The lag quantity can be **negative** to express **lead time**: with FS and lag =
 
 Percent lag is computed as a percentage of the predecessor's duration: FS with lag = 50% means "wait until the predecessor is half done".
 
-!!! note "Screenshot needed — `08_predecessors_tab.png`"
-    The Predecessors tab with 2-3 sample links of different types and lag values.
+![Predecessors tab on Implementation task: Schema review as Parent Task, type Finish to Start (FS), lag 0 day](images/08_predecessors_tab.png)
 
 ## 8.8 Resources tab
 
@@ -104,8 +102,7 @@ The Resources tab assigns people (or generic resources) to the task:
 
 When multiple resources are assigned, the auto-scheduler honours each resource's own working calendar — a day-shift and a night-shift resource on the same task can together cover 16 hours per calendar day.
 
-!!! note "Screenshot needed — `08_resources_tab.png`"
-    The Resources tab with 2 resources of different load factors (e.g. Anna 1.0, Boris 0.5).
+![Resources tab on Implementation task: Anna and Carl with Load Factor 1.00, Type Human, Load Control Everywhere](images/08_resources_tab.png)
 
 ## 8.9 Info tab
 

@@ -3,3 +3,10 @@ site/
 __pycache__/
 .DS_Store
 *.pyc
+
+# Internal capture toolchain — not part of the published manual
+screenshots/
+
+# Debug capture artefacts inside docs/images/ — keep PNGs, exclude HTML probes
+docs/images/*.html
+docs/images/probes/

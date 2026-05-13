@@ -88,8 +88,7 @@ Through the [Odoo App Store](https://apps.odoo.com/apps/modules/browse?author=Vi
 
 Yes. A live demo runs at [demo18.garage12.eu](https://demo18.garage12.eu) with all modules pre-installed and sample data.
 
-!!! note "Screenshot needed — `01_demo_landing.png`"
-    The live-demo landing or an opened Gantt with sample data — to give a first visual impression of the product before the user clicks through.
+![Native Gantt with sample project data — first impression of the product](images/01_demo_landing.png)
 
 ## 1.8 How do I get support?
 

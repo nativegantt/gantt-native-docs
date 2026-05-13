@@ -10,11 +10,9 @@ Once `web_gantt_native` and `project_native` are installed, two entry points bec
 
 **2. From inside a project.** Open any project. The tasks page opens. Click the same Gantt icon in the view switcher. The view now shows the tasks of that project, grouped by project by default.
 
-!!! note "Screenshot needed — `03_entry_projects_list.png`"
-    The Projects list page with the Gantt icon highlighted in the view switcher.
+![Projects list page (kanban) showing several demo projects including "Native Gantt Demo"](images/03_entry_projects_list.png)
 
-!!! note "Screenshot needed — `03_entry_inside_project.png`"
-    A project's tasks page with the Gantt icon highlighted in the view switcher.
+![A project tasks page (Kanban) — the Native Gantt icon (highlighted, last in the view switcher) is the entry point to the Gantt view](images/03_entry_inside_project.png)
 
 !!! note "MRP and Leave"
     `mrp_gantt_native` and `hr_holidays_gantt_native` add the same Gantt icon to **Manufacturing → Manufacturing Orders** and **Time Off → Leave Requests** respectively. The layout described below applies to all three apps.
@@ -62,8 +60,7 @@ Settings that toggle most of these (dependencies, baselines, rollups, critical p
 
 Quick actions: zoom, Today, options panel, search bar. Per-task actions (add task, reschedule, focus) live as icons on each row in the grid. See [Chapter 4 — Toolbar](04_toolbar.md).
 
-!!! note "Screenshot needed — `03_layout_overview.png`"
-    A full Gantt screen with sample project data, ideally annotated to show the three regions: toolbar, grid, timeline. This is the cornerstone screenshot of the manual.
+![Full Native Gantt screen of "Native Gantt Demo" project: toolbar (top), grid with WBS column (left), timeline with task bars and dependency arrows (right), Resource Load + Resource Histogram panels (bottom)](images/03_layout_overview.png)
 
 ### Multiple projects in one view
 

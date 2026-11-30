@@ -23,11 +23,11 @@ The critical path is the chain of tasks that, if delayed, will delay the entire 
 - The dependency arrows leading along the path are also highlighted.
 - "Near-critical" tasks (on a chain that has very little slack) are highlighted in a softer warning colour.
 
-A task is critical when its total float is zero: delaying it delays the project end. A task with float is not critical, however long it is.
+A task without subtasks is critical when its float, measured at its start or at its finish, is zero or negative: delaying it delays the project end. A task with float is not critical, however long it is. Tasks that have subtasks are not marked.
 
 The critical path is recomputed every time you click the **refresh arrow** (Reschedule, [§4.5.2](04_toolbar.md#452-reschedule)) on a project row.
 
-If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates are right, but the critical marks of the earlier plan are cleared instead of being shown as current, and the project summary reads *Critical path not computed*. Plan again; if it repeats, ask the administrator to check the server log.
+If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates of the plan are kept, but the critical marks of the earlier plan are cleared instead of being shown as current, and the project summary reads *Critical path not computed*. Plan again; if it repeats, ask the administrator to check the server log.
 
 ![Native Gantt Demo project after Reschedule — the bar tinted and labelled "critical path" is on the project's longest dependency chain; tasks on this chain control the project end date](images/06_critical_path.png)
 
@@ -82,20 +82,25 @@ Native Gantt uses Odoo's standard **Working Schedules** for all date math (auto-
 
 Resources (assignees) can have their own personal Working Schedule. When set, the auto-scheduler uses the resource's schedule rather than the project's.
 
-- **Timezone of a resource.** The hours of a resource's schedule are read in the resource's own timezone, as Odoo reads them. A schedule of 09:00-17:00 gives a resource in New York different moments than one in Brussels, and the hours follow the resource's daylight saving changes. A task with no resources keeps the hours of the project's schedule in the project's timezone.
-- **Project without a timezone.** The hours of the project's schedule are read in the timezone of the schedule, or of the project's company where the schedule has none — never in UTC and never in the timezone of whoever plans.
-- **Time off.** A leave of the schedule or of the resource is cut out of its working hours, also when the leave starts or ends in an hour that a clock change repeats.
-- **Lag on a calendar.** On a project with a working schedule, a link's lag in days or hours counts working time: with an 8-hour schedule, a lag of 2 days is 16 working hours and skips weekends. The *elapsed* kinds (elapsed day, hour, minute) count clock time, nights and weekends included. Without a schedule, all lag is clock time. See [§8.7](08_task_editor.md#87-predecessors-tab).
+- **Timezone of a resource.** The hours of a resource's schedule are read in the resource's own timezone, as Odoo reads them: a schedule of 09:00-17:00 gives a resource in New York different moments than one in Brussels, and the hours follow the resource's daylight saving changes. A resource without a timezone is read in the project's timezone, and so is a task with no resources, which uses the hours of the project's schedule.
+- **Timezone of the project.** The hours of the project's schedule are read in the project's timezone; if the project has none, in the timezone of the schedule, then of the project's company, and in UTC only when none of them is set. They never depend on who plans.
+- **Time off.** For the tasks the planner places, a leave of the schedule or of the resource is cut out of the working hours, whatever the Load control setting, also when the leave starts or ends in an hour that a clock change repeats. A Manual task keeps its dates, leave or not.
+- **Lag on a calendar.** A task is planned by working time when its project uses a schedule or the task has resources, and the schedule has working hours. For such a task a lag in days, hours or minutes counts the working time of the task's own schedules (those of its resources, the project's when it has none): with an 8-hour project schedule a lag of 2 days is 16 working hours, weekends are skipped, and a Backward plan counts the lag back. The *elapsed* kinds (elapsed day, hour, minute) count clock time, nights and weekends included. A lag on a task that is not planned by working time, including one whose resource has a schedule without hours, is clock time, and a day is 24 hours. See [§8.7](08_task_editor.md#87-predecessors-tab).
 
 ## 6.5.1 Project dates
 
-The project form has a *Planned Date* pair (start and end). Native keeps the pair whole: after planning, the end covers the end of the plan, manual tasks included.
+The project form has a *Planned Date* pair (start and end). After planning, Native keeps the pair whole, and the end follows the plan when Native set it:
 
-- **An end the code set** follows the plan: it grows and shrinks with it.
+- **An end Native set** follows the plan: an empty end, the default of one day after the start, or the end written by the last planning. It moves to the end of the plan, the latest of the project's end date and the ends of its tasks, manual tasks included, so it grows and shrinks with the plan. With a Backward plan the start of the pair is also set by Native: the earliest start among the tasks.
 - **An end you set yourself** stays where you put it, so an overrun of the plan stays visible.
-- **Giving the end back to the plan.** On the project form, *Gantt View* tab, click **Planned end follows the plan**. The end moves to the end of the plan at once and follows it again at every planning, until you set another end.
+- **Giving the end back to the plan.** On the project form, *Gantt View* tab, click **Planned end follows the plan**. If the project has a start date and something to follow, the end moves to the end of the plan at once and follows it again at every planning, until you set another end. If the project has nothing to follow yet, such as no tasks, the end stays and follows the plan from the next planning on. A project without a start date is left as it is.
 
-Dates the planner cannot work with are refused when you enter them. A project may start from 01.01.1970 up to ten years (3650 days) from today; the dates of its tasks — constraint dates and the dates of manual tasks — must lie within 3650 days of the date the plan starts from. The message names the field, the value and the allowed range.
+The planner starts from an *anchor* date: the project's start date for a Forward plan, its end date for a Backward plan. Dates it cannot work with are refused when you enter them, and a plan whose stored dates are outside the range is refused too:
+
+- The anchor must lie between 01.01.1970 and 3650 days (about ten years) from today.
+- A constraint date (for constraint types that use one) and the dates of a Manual task must lie within 3650 days either side of the anchor. A project without an anchor measures from today.
+
+The message names the field, the value and the allowed range.
 
 ## 6.5.2 Resource assignments list
 

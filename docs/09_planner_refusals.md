@@ -10,7 +10,7 @@ A plan can also be built while something around it could not be computed. That i
 |---------|---------------|------------|
 | *Not work in manual mode. Please set in project: Backwork or Forward* | The project's **Scheduling Type** is *Manual*, so there is nothing to plan. | On the project form, *Gantt View* tab, set the type to *Forward* or *Backward*. |
 | *Circular dependencies detected in project tasks. The following tasks are involved…* | The links form a loop: a task depends, through other tasks, on itself. | Open the named tasks and delete one link of the loop on the *Predecessor* tab. |
-| *This project is being rescheduled by another user. Try again in a moment.* | Two people clicked Reschedule on the same project. | Wait a moment and plan again. |
+| *This project is being rescheduled by another user. Try again in a moment.* | Another planning of the same project is running. | Wait a moment and plan again. |
 | *… is …, outside the planning horizon: dates from … to … can be planned.* | A date stored on the project or on a task lies outside the range the planner can work with. The message names the field, the task or project, the value and the allowed range (see [§6.5.1](06_settings.md#651-project-dates)). | Correct the named date. |
 
 ## 9.2 While the plan is built
@@ -20,19 +20,19 @@ When planning fails after it has started, the message reads **The plan was not b
 | Phase in the message | Where it stopped |
 |----------------------|------------------|
 | data preparation | reading the project, tasks, links and calendars |
-| forward pass calculation | placing tasks from the start of the plan |
-| backward pass calculation | placing tasks back from the end of the plan |
+| forward pass calculation | the earliest dates of the tasks |
+| backward pass calculation | the latest dates of the tasks, from which float and the critical path are taken; it runs for plans of both directions |
 | project date recalculation / project date finalization | the dates of the project itself |
 | ALAP constraint processing / isolated ALAP processing | tasks planned *as late as possible* |
 | writing results | saving the new dates |
 
 The reason after the colon is what to act on. The usual ones:
 
-- ***Cannot schedule task "…" … Maximum iteration limit (3650 days) reached.*** The planner looks for working time at most 3650 days (about ten years) ahead. A queue of tasks on one resource that does not fit in that span is refused, for example thousands of shifts for a crew that works eight hours a day. The message lists the remaining working time per resource. Shorten the tasks, add resources or working hours, or split the queue.
+- ***Cannot schedule task "…" … Maximum iteration limit (3650 days) reached.*** The planner looks for working time at most 3650 days (about ten years) from where a task's search starts, in the direction of the pass: later for a forward pass, earlier for a backward one. A task that cannot be placed in that span is refused, for example at the end of a very long queue of tasks on one resource. The message lists the remaining working time per resource. Shorten the tasks, add resources or working hours, or split the queue.
 - ***Task "…" could not be placed as late as possible.*** A task set to *As late as possible* whose successors fix no date is placed against the end you set on the project, and that did not work out. Check the end date of the project and the constraint of the task.
 
-If the reason is not one of these, the *Info* tab of the named task ([§8.9](08_task_editor.md#89-info-tab)) and the server log hold the details; send them to your administrator.
+If the reason is not one of these, the server log holds the details; send the message to your administrator.
 
 ## 9.3 The plan is built, but the critical path is not
 
-A yellow notice titled **Critical path not computed** means the plan is built and its dates are right, but the critical path could not be computed. The critical marks of the earlier plan are cleared, so they are not read as current, and the project summary reads *Critical path not computed*. Plan again; if the notice repeats, ask your administrator to check the server log.
+A yellow notice titled **Critical path not computed** means the plan is built and its dates are kept, but the critical path could not be computed. The critical marks of the earlier plan are cleared, so they are not read as current, and the project summary reads *Critical path not computed*. Plan again; if the notice repeats, ask your administrator to check the server log.

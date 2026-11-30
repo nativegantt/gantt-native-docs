@@ -38,7 +38,7 @@ Three duration values appear on the Gantt View tab:
 - **Native Duration** — the *actual* duration computed from start and end dates. In Auto mode, this is what the scheduler decided. In Manual mode, this is end - start.
 - **Detail Plan Work** — total *effective work time* across the task (excluding non-working time). Useful when a 5-day task contains a weekend — Plan Duration says 5 days, Detail Plan Work says 24 hours.
 
-All three use a duration widget — you can type "2d 4h" or "16h 30m" and the value is normalised. A negative duration is shown with one minus in front of all its parts, and editing a part keeps the value negative and gives back exactly what you typed.
+All three use a duration widget — you can type "2d 4h" or "16h 30m" and the value is normalised. In a field that uses the duration widget, a negative duration is shown with one minus in front of all its parts, and editing a part keeps the value negative and gives back exactly what you typed; read-only text and group sums in lists show the minus too.
 
 ## 8.5 Constraints
 
@@ -72,7 +72,7 @@ A predecessor is a task this one depends on. Add a row for each link:
 - **Predecessor task** — the task we depend on.
 - **Type** — the relationship between the predecessor's date and this task's date.
 - **Lag quantity** — how much delay (or lead) to add between them.
-- **Lag unit** — day / hour / minute, or the elapsed kind of each: elapsed day / elapsed hour / elapsed minute. Day, hour and minute count the working time of the project's schedule; the elapsed kinds count clock time.
+- **Lag unit** — day / hour / minute, or the elapsed kind of each: elapsed day / elapsed hour / elapsed minute. Day, hour and minute count working time where the task is planned by working time (see below); the elapsed kinds always count clock time.
 
 ### Dependency types
 
@@ -87,7 +87,7 @@ A predecessor is a task this one depends on. Add a row for each link:
 
 The lag quantity can be **negative** to express **lead time**: with FS and lag = -2 days, this task can start two days **before** the predecessor finishes (overlap).
 
-On a project with a working schedule, a lag of 2 days waits two working days and a lag of -2 days goes back two working days, weekends skipped; a task keeps its duration and always lies in working time. An *elapsed* lag of 2 days is 48 clock hours, weekend included. Without a schedule, every lag is clock time.
+Where a task is planned by working time (its project uses a schedule or it has resources, and the schedule has working hours), a lag of 2 days waits two working days and a lag of -2 days goes back two working days, weekends skipped; a day is the hours per day of the project's schedule, and a Backward plan counts the lag back. An Auto task keeps its duration and lies in working time; a Manual task keeps the dates you gave it, weekend or not. An *elapsed* lag of 2 days is 48 clock hours, weekend included. Where a task is not planned by working time, including a task whose resource has a schedule without hours, every lag is clock time and a day is 24 hours.
 
 A percent lag in an imported MS Project file is turned into a lag in time: the given share of the predecessor's Duration in the file. If the file gives no Duration for the predecessor, the link is kept with a zero lag and the import result names it.
 
@@ -101,11 +101,11 @@ The Resources tab assigns people (or generic resources) to the task:
 - **Load factor** — how much of the resource's capacity this task takes. `1.0` = full-time, `0.5` = half-time, `0.25` = quarter-time. Values above `1.0` are valid (and trigger overload — see [§6.3](06_settings.md#63-resource-load-panel)).
 - **Resource type** — the kind of resource (user, equipment, etc., from standard Odoo resources).
 - **Load control** — how the auto-scheduler treats this assignment:
-    - **No** — bookings are not looked at; the resource may work on two tasks at once.
+    - **No** — bookings of other tasks are not looked at; the resource may work on two tasks at once. Leaves of its schedule and of the resource still count.
     - **In project** — the resource is never booked by two tasks of the same project at once.
     - **Everywhere** — the resource is never booked by two tasks at once, in any project.
 
-    The check holds whichever way a link pulls a task into place, finish-to-finish links included.
+    For the tasks the planner places, the check holds whichever way a link pulls a task into place, finish-to-finish links included.
 
 When multiple resources are assigned, the auto-scheduler honours each resource's own working calendar — a day-shift and a night-shift resource on the same task can together cover 16 hours per calendar day.
 

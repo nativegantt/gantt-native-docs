@@ -72,4 +72,4 @@ If the Gantt button does not appear, check:
 
 ## 2.6 Rights for XML import and export
 
-`project_native_exchange` adds two rights, **Allow Save** (export a project to XML) and **Allow Load** (import one). Give them on the user form, in the access rights, next to the other Project rights: pick *Allow Save*, *Allow Load* or both. Developer mode is not needed. The button of a right is shown only to users who have it.
+`project_native_exchange` adds two rights, **Allow Save** (export a project to XML) and **Allow Load** (import one). They control the entries of the *Exchange* menu under *Project*: the menu is shown to users with either right, and each entry only to users who have its right. Give the rights on the *Access Rights* tab of the user form; developer mode is not needed. On Odoo 18 each right is its own drop-down; on Odoo 19 and 20 one *Exchange* drop-down offers *Allow Save*, *Allow Load* or *Both (Save + Load)*.

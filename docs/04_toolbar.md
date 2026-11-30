@@ -51,7 +51,7 @@ Click the toggle to advance to the next mode in the cycle.
 
 ### 4.2.3 Industry show / hide
 
-Shows or hides, on each group row of the timeline, the bars of the tasks the group contains. Hide them when you want a group row to stay clean. The button's tooltip names what a click does: *Hide Industry* while the bars are shown, *Show Industry* while they are hidden. The choice is remembered between sessions. Icon: a factory.
+Shows or hides, on each group row of a grouped Gantt, the bars of the tasks the group contains. Hide them when you want a group row to stay clean. The button's tooltip names what a click does: *Hide Industry* while the bars are shown, *Show Industry* while they are hidden. The choice is remembered in your browser. Icon: a factory.
 
 ### 4.2.4 WBS column show / hide
 
@@ -111,7 +111,7 @@ The right half of the toolbar is the **standard Odoo search bar**:
 
 - **Search** — type to filter tasks by name (and any other indexed search field configured for the task model).
 - **Filters** — predefined filters (Open, In Progress, Late, etc.) configured in the Odoo project module.
-- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid. A date field can be a group too, by day or by month: one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
+- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid. When the first Group By is a date field, you can group by hour, day, week, month, quarter or year (month when none is named): one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
 - **Favorites** — saved searches.
 
 Behaviour matches the search bar in any other Odoo view.

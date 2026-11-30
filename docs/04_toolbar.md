@@ -55,7 +55,7 @@ Shows or hides, on each group row of a grouped Gantt, the bars of the tasks the 
 
 ### 4.2.4 WBS column show / hide
 
-Toggles the WBS (Work Breakdown Structure) numbering column. Green when WBS is visible, gray when hidden. Icon: a sitemap.
+Toggles the WBS (Work Breakdown Structure) numbering column. Green when WBS is visible, gray when hidden. Icon: a numbered list.
 
 ### 4.2.5 Resource load panel
 

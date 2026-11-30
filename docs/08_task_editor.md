@@ -38,7 +38,7 @@ Three duration values appear on the Gantt View tab:
 - **Native Duration** — the *actual* duration computed from start and end dates. In Auto mode, this is what the scheduler decided. In Manual mode, this is end - start.
 - **Detail Plan Work** — total *effective work time* across the task (excluding non-working time). Useful when a 5-day task contains a weekend — Plan Duration says 5 days, Detail Plan Work says 24 hours.
 
-All three use a duration widget — you can type "2d 4h" or "16h 30m" and the value is normalised. In a field that uses the duration widget, a negative duration is shown with one minus in front of all its parts, and editing a part keeps the value negative and gives back exactly what you typed; read-only text and group sums in lists show the minus too.
+All three are duration fields — you can type "2d 4h" or "16h 30m" and the value is normalised. In a duration field, a negative duration is shown with one minus in front of all its parts, and editing a part keeps the value negative and gives back exactly what you typed; read-only text and group sums in lists show the minus too.
 
 ## 8.5 Constraints
 
@@ -88,6 +88,8 @@ A predecessor is a task this one depends on. Add a row for each link:
 The lag quantity can be **negative** to express **lead time**: with FS and lag = -2 days, this task can start two days **before** the predecessor finishes (overlap).
 
 Where a task is planned by working time (its project uses a schedule or it has resources, and the schedule has working hours), a lag of 2 days waits two working days and a lag of -2 days goes back two working days, weekends skipped; a day is the hours per day of the project's schedule, and a Backward plan counts the lag back. An Auto task keeps its duration and lies in working time; a Manual task keeps the dates you gave it, weekend or not. An *elapsed* lag of 2 days is 48 clock hours, weekend included. Where a task is not planned by working time, including a task whose resource has a schedule without hours, every lag is clock time and a day is 24 hours.
+
+![A lag of 2 days counts 16 working hours and skips the weekend, while an elapsed lag of 2 days counts 48 clock hours straight through it](images/08_lag_calendar.png)
 
 A percent lag in an imported MS Project file is turned into a lag in time: the given share of the predecessor's Duration in the file. If the file gives no Duration for the predecessor, the link is kept with a zero lag and the import result names it.
 

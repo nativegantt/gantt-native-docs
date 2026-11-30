@@ -2,6 +2,8 @@
 
 Clicking **Reschedule** ([§4.5.2](04_toolbar.md#452-reschedule)) either builds a plan or refuses. A refusal never leaves a half-built plan: **the dates of the tasks and of the project stay exactly as they were before the click**, and the notification says why. This chapter lists the messages and what to do about each.
 
+![From the Reschedule click to the outcome: a refusal that leaves every date as it was, a saved plan, or a saved plan with a Critical path not computed notice](images/09_planner_flow.png)
+
 A plan can also be built while something around it could not be computed. That is a warning, not a refusal: see [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not).
 
 ## 9.1 Before planning starts
@@ -12,6 +14,8 @@ A plan can also be built while something around it could not be computed. That i
 | *Circular dependencies detected in project tasks. The following tasks are involved…* | The links form a loop: a task depends, through other tasks, on itself. | Open the named tasks and delete one link of the loop on the *Predecessor* tab. |
 | *This project is being rescheduled by another user. Try again in a moment.* | Another planning of the same project is running. | Wait a moment and plan again. |
 | *… is …, outside the planning horizon: dates from … to … can be planned.* | A date stored on the project or on a task lies outside the range the planner can work with. The message names the field, the task or project, the value and the allowed range (see [§6.5.1](06_settings.md#651-project-dates)). | Correct the named date. |
+
+![A refusal notification after clicking Reschedule on a project whose Scheduling Type is Manual](images/09_refusal_notice.png)
 
 ## 9.2 While the plan is built
 

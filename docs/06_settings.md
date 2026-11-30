@@ -95,6 +95,8 @@ The project form has a *Planned Date* pair (start and end). After planning, Nati
 - **An end you set yourself** stays where you put it, so an overrun of the plan stays visible.
 - **Giving the end back to the plan.** On the project form, *Gantt View* tab, click **Planned end follows the plan**. If the project has a start date and something to follow, the end moves to the end of the plan at once and follows it again at every planning, until you set another end. If the project has nothing to follow yet, such as no tasks, the end stays and follows the plan from the next planning on. A project without a start date is left as it is.
 
+![The Gantt View tab of a project form: the Planned Date pair at the top and the Planned end follows the plan button under the scheduling settings](images/06_planned_end_button.png)
+
 The planner starts from an *anchor* date: the project's start date for a Forward plan, its end date for a Backward plan. Dates it cannot work with are refused when you enter them, and a plan whose stored dates are outside the range is refused too:
 
 - The anchor must lie between 01.01.1970 and 3650 days (about ten years) from today.
@@ -105,6 +107,10 @@ The message names the field, the value and the allowed range.
 ## 6.5.2 Resource assignments list
 
 **Project → Resource → Resource Task Link** lists every assignment of a resource to a task, with the resource, its calendar, the task, the start, the end and the duration. It opens as a list, a form or a Gantt grouped by resource, and shows the assignments of active tasks by default. Any user who can work in the Project app can open it.
+
+![The Resource menu of the Project app with its single entry, Resource Task Link](images/06_resource_menu.png)
+
+![The Resource Task Link list: one row per assignment with resource, calendar, task, start, end and duration](images/06_resource_task_link.png)
 
 ## 6.6 Visual time markers
 

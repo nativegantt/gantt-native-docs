@@ -95,7 +95,7 @@ The project form has a *Planned Date* pair (start and end). After planning, Nati
 - **An end you set yourself** stays where you put it, so an overrun of the plan stays visible.
 - **Giving the end back to the plan.** On the project form, *Gantt View* tab, click **Planned end follows the plan**. If the project has a start date and something to follow, the end moves to the end of the plan at once and follows it again at every planning, until you set another end. If the project has nothing to follow yet, such as no tasks, the end stays and follows the plan from the next planning on. A project without a start date is left as it is.
 
-![The Gantt View tab of a project form: the Planned Date pair at the top and the Planned end follows the plan button under the scheduling settings](images/06_planned_end_button.png)
+![The Gantt View tab of a project form: the Planned Date pair at the top, the New Task Starts and Ends row under Default for Task, and the Planned end follows the plan button under the scheduling settings](images/06_planned_end_button.png)
 
 The planner starts from an *anchor* date: the project's start date for a Forward plan, its end date for a Backward plan. Dates it cannot work with are refused when you enter them, and a plan whose stored dates are outside the range is refused too:
 

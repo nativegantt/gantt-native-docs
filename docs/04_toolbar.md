@@ -51,7 +51,7 @@ Click the toggle to advance to the next mode in the cycle.
 
 ### 4.2.3 Industry show / hide
 
-Hides the *Industry* column in the grid for cleaner reading on screens where the column is not relevant. Icon: a factory.
+Shows or hides, on each group row of the timeline, the bars of the tasks the group contains. Hide them when you want a group row to stay clean. The button's tooltip names what a click does: *Hide Industry* while the bars are shown, *Show Industry* while they are hidden. The choice is remembered between sessions. Icon: a factory.
 
 ### 4.2.4 WBS column show / hide
 
@@ -111,7 +111,7 @@ The right half of the toolbar is the **standard Odoo search bar**:
 
 - **Search** — type to filter tasks by name (and any other indexed search field configured for the task model).
 - **Filters** — predefined filters (Open, In Progress, Late, etc.) configured in the Odoo project module.
-- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid.
+- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid. A date field can be a group too, by day or by month: one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
 - **Favorites** — saved searches.
 
 Behaviour matches the search bar in any other Odoo view.
@@ -143,7 +143,7 @@ Save the form and the Gantt refreshes automatically.
 
 Icon: a green **refresh arrow**.
 
-Available on a project / group row. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. On failure, the notification explains why — usually conflicting constraints, circular dependencies, or unscheduleable predecessors. Fix the conflicting tasks and click Reschedule again.
+Available on a project / group row. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. On failure, the notification says why the plan was not built, and the dates of the tasks and of the project stay as they were. Chapter 9 lists each message and what to do about it; fix the cause and click Reschedule again.
 
 ### 4.5.3 Open task form
 

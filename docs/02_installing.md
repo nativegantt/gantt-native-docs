@@ -69,3 +69,7 @@ If the Gantt button does not appear, check:
 - **Apps List was updated** after dropping the modules in (Community / Odoo.sh).
 - **`web_gantt_native` is installed and active** (Apps → search → state should be Installed).
 - **Browser cache** — hard-reload (Ctrl-F5 / Cmd-Shift-R).
+
+## 2.6 Rights for XML import and export
+
+`project_native_exchange` adds two rights, **Allow Save** (export a project to XML) and **Allow Load** (import one). Give them on the user form, in the access rights, next to the other Project rights: pick *Allow Save*, *Allow Load* or both. Developer mode is not needed. The button of a right is shown only to users who have it.

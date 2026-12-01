@@ -145,7 +145,7 @@ Save the form and the Gantt refreshes automatically.
 
 Icon: a green **refresh arrow**.
 
-Available on a project / group row. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. On failure, the notification says why the plan was not built, and the dates of the tasks and of the project stay as they were. Chapter 9 lists each message and what to do about it; fix the cause and click Reschedule again.
+Available on the row of a project. The group of tasks that have no project has no Reschedule icon (and no export icon), because a plan is built for a project; its plus icon still adds a task, and the task is created without a project. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. On failure, the notification says why the plan was not built, and the dates of the tasks and of the project stay as they were. Chapter 9 lists each message and what to do about it; fix the cause and click Reschedule again.
 
 ### 4.5.3 Open task form
 

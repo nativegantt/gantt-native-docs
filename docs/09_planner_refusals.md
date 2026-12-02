@@ -4,7 +4,7 @@ Clicking **Reschedule** ([§4.5.2](04_toolbar.md#452-reschedule)) either builds 
 
 ![From the Reschedule click to the outcome: a refusal that leaves every date as it was, a saved plan, or a saved plan with a Critical path not computed notice](images/09_planner_flow.png)
 
-A plan can also be built while something around it could not be computed. That is a warning, not a refusal: see [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not).
+A plan can also be built while something around it could not be kept or computed. That is a warning, not a refusal: see [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not) and [§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept).
 
 ## 9.1 Before planning starts
 
@@ -42,3 +42,11 @@ If the reason is not one of these, the server log holds the details; send the me
 ## 9.3 The plan is built, but the critical path is not
 
 A yellow notice titled **Critical path not computed** means the plan is built and its dates are kept, but the critical path could not be computed. The critical marks of the earlier plan are cleared, so they are not read as current, and the project summary reads *Critical path not computed*. Plan again; if the notice repeats, ask your administrator to check the server log.
+
+## 9.4 The plan is built, but a link to a Manual task is not kept
+
+A *Manual* task keeps the dates you pinned ([§8.3](08_task_editor.md#83-schedule-mode)). When one stands earlier than its link allows, for example it starts before its predecessor ends, the plan is still built and saved, the Manual task stays where it is, and the link is not kept. A yellow notice titled **Links to Manual tasks not kept** says so and explains what happened and then lists the links, each starting with a bullet: the Manual task, the task it is linked with, and by how much the dates miss, in days, hours and minutes. Five links are shown; if there are more, the list ends with *…and N more*. A Critical path notice, if there is one, follows the list in the same notice.
+
+![The notice after Reschedule on a project where a Manual task starts two weeks before its predecessor ends](images/09_manual_links_notice.png)
+
+To clear it, move the Manual task, or change the dates or the constraint of the task before it, then click **Reschedule** again. When no link is left unkept, the green *Planning Complete* notice appears as before. The notice is not stored on the task and does not come back by itself. A link between two Manual tasks is not checked: both dates are yours.

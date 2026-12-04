@@ -84,7 +84,7 @@ Resources (assignees) can have their own personal Working Schedule. When set, th
 
 - **Timezone of a resource.** The hours of a resource's schedule are read in the resource's own timezone, as Odoo reads them: a schedule of 09:00-17:00 gives a resource in New York different moments than one in Brussels, and the hours follow the resource's daylight saving changes. A resource without a timezone is read in the project's timezone, and so is a task with no resources, which uses the hours of the project's schedule.
 - **Timezone of the project.** The hours of the project's schedule are read in the project's timezone; if the project has none, in the timezone of the schedule, then of the project's company, and in UTC only when none of them is set. They never depend on who plans.
-- **Time off.** For the tasks the planner places, a leave of the schedule or of the resource is cut out of the working hours, whatever the Load control setting, also when the leave starts or ends in an hour that a clock change repeats. A Manual task keeps its dates, leave or not.
+- **Time off.** For the tasks the planner places, a leave of the schedule or of the resource is cut out of the working hours, whatever the Load control setting, also when the leave starts or ends in an hour that a clock change repeats. A Manual task keeps its dates, leave or not. Company holidays and the way to set them are in [§6.5.3](#653-company-holidays-and-time-off).
 - **Lag on a calendar.** A task is planned by working time when its project uses a schedule or the task has resources, and the schedule has working hours. For such a task a lag in days, hours or minutes counts the working time of the task's own schedules (those of its resources, the project's when it has none): with an 8-hour project schedule a lag of 2 days is 16 working hours, weekends are skipped, and a Backward plan counts the lag back. The *elapsed* kinds (elapsed day, hour, minute) count clock time, nights and weekends included. A lag on a task that is not planned by working time, including one whose resource has a schedule without hours, is clock time, and a day is 24 hours. See [§8.7](08_task_editor.md#87-predecessors-tab).
 
 ## 6.5.1 Project dates
@@ -111,6 +111,41 @@ The message names the field, the value and the allowed range.
 ![The Resource menu of the Project app with its single entry, Resource Task Link](images/06_resource_menu.png)
 
 ![The Resource Task Link list: one row per assignment with resource, calendar, task, start, end and duration](images/06_resource_task_link.png)
+
+## 6.5.3 Company holidays and time off
+
+The planner leaves out the days that Odoo records as time off: a holiday of the company and the time off of a person. A task does not run through such a day, and the tasks that follow it move later.
+
+### Set a holiday
+
+1. Open **Time Off → Configuration → Public Holidays**. You need the Time Off administrator rights.
+2. Click **New** and fill the row: **Name**, **Start Date**, **End Date** to cover the working day, and **Working Hours** — the working schedule that your project uses.
+3. Save the row, open the project in Native Gantt and click **Reschedule** on its row ([§4.5.2](04_toolbar.md#452-reschedule)). A holiday is read when the plan is built, so the bars stay where they were until you reschedule.
+
+![The Public Holidays list with the Company day row: start and end date and the Working Hours column filled with Standard 40 hours/week](images/06_public_holidays_list.png)
+
+!!! warning "Choose Working Hours"
+    A holiday whose **Working Hours** field is empty is not used by the planner at present: the plan runs through that day. Always choose the schedule.
+
+### What the plan does with it
+
+The example is a project of three Auto tasks on the Standard 40 hours/week schedule. *Move the furniture* takes 24 working hours and starts on Wednesday 17 March 2027. The holiday is Thursday 18 March.
+
+![The Gantt of the Office Move project before Reschedule: Move the furniture runs from Wednesday to Friday, Set up the new office on Monday and Tuesday after it](images/06_holiday_plan_before.png)
+
+After **Reschedule**, Thursday is skipped: *Move the furniture* works on Wednesday, Friday and Monday, and *Set up the new office* starts after it. The Gantt does not mark the holiday; the bar of the task goes over it.
+
+![The same Gantt after Reschedule: Move the furniture runs from Wednesday 17 to Monday 22 March, Set up the new office follows on Tuesday 23](images/06_holiday_plan_after.png)
+
+| Holiday or time off | Result of the plan |
+|---|---|
+| A whole day with the schedule of the project in **Working Hours** | The day is skipped. A task of 40 working hours still gets 40 working hours and ends later. |
+| Two days in a row | Both days are skipped. |
+| Part of a day | Only those hours are taken out of the working time of the day. |
+| A holiday on another schedule than the one the task works by | Not used for that task. A resource with its own schedule needs the holiday on that schedule. |
+| Time off of a resource, recorded on the schedule of that resource | The tasks of that resource skip it; the tasks of other resources do not. |
+| **Working Hours** empty | Not used by the planner at present. |
+| A Manual task | Keeps its dates, holiday or not. |
 
 ## 6.6 Visual time markers
 

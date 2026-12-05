@@ -119,13 +119,13 @@ The planner leaves out the days that Odoo records as time off: a holiday of the 
 ### Set a holiday
 
 1. Open **Time Off → Configuration → Public Holidays**. You need the Time Off administrator rights.
-2. Click **New** and fill the row: **Name**, **Start Date**, **End Date** to cover the working day, and **Working Hours** — the working schedule that your project uses.
+2. Click **New** and fill the row: **Name**, **Start Date** and **End Date** to cover the working day. Leave **Working Hours** empty for a holiday of the whole company, or choose a working schedule to limit the holiday to it.
 3. Save the row, open the project in Native Gantt and click **Reschedule** on its row ([§4.5.2](04_toolbar.md#452-reschedule)). A holiday is read when the plan is built, so the bars stay where they were until you reschedule.
 
 ![The Public Holidays list with the Company day row: start and end date and the Working Hours column filled with Standard 40 hours/week](images/06_public_holidays_list.png)
 
-!!! warning "Choose Working Hours"
-    A holiday whose **Working Hours** field is empty is not used by the planner at present: the plan runs through that day. Always choose the schedule.
+!!! note "Whose holiday it is"
+    A holiday with **Working Hours** empty applies to every working schedule of its **Company**, and the planner takes it for the tasks of the projects and of the resources of that company only. A holiday of another company does not move your tasks. A record of the *Worked Time* type is working time, not a day off, and the planner does not cut it out.
 
 ### What the plan does with it
 
@@ -139,12 +139,13 @@ After **Reschedule**, Thursday is skipped: *Move the furniture* works on Wednesd
 
 | Holiday or time off | Result of the plan |
 |---|---|
-| A whole day with the schedule of the project in **Working Hours** | The day is skipped. A task of 40 working hours still gets 40 working hours and ends later. |
+| A whole day, with **Working Hours** empty or with the schedule of the project | The day is skipped. A task of 40 working hours still gets 40 working hours and ends later. |
 | Two days in a row | Both days are skipped. |
 | Part of a day | Only those hours are taken out of the working time of the day. |
-| A holiday on another schedule than the one the task works by | Not used for that task. A resource with its own schedule needs the holiday on that schedule. |
+| A holiday on another schedule than the one the task works by | Not used for that task. A resource with its own schedule needs the holiday on that schedule, or with **Working Hours** empty. |
 | Time off of a resource, recorded on the schedule of that resource | The tasks of that resource skip it; the tasks of other resources do not. |
-| **Working Hours** empty | Not used by the planner at present. |
+| **Working Hours** empty, the holiday of another company | Not used. A holiday without a schedule belongs to its company only. |
+| Time off of a resource with **Working Hours** empty | The tasks of that resource skip it. |
 | A Manual task | Keeps its dates, holiday or not. |
 
 ## 6.6 Visual time markers

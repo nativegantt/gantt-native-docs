@@ -7,7 +7,7 @@ The left half of the Gantt screen is the grid — a tree-shaped table with one r
 Out of the box, the grid shows:
 
 - **Task name** — the row label, with the expand/collapse toggle for parent tasks.
-- **Duration** — how long the task takes (planned).
+- **Duration** — the time from the start of the task to its end, clock time: weekends, holidays and nights included. It is the length of the bar, not the work inside it — the working hours of the task are on its form, under **Plan Duration** ([§8.4](08_task_editor.md#84-duration-fields)).
 - **Start date / End date** — the planned start and end of the task.
 - **Deadline** — separate from end date; appears in the timeline as a vertical marker.
 - **Progress** — completion percentage.

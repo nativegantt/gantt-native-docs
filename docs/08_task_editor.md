@@ -100,7 +100,7 @@ A percent lag in an imported MS Project file is turned into a lag in time: the g
 The Resources tab assigns people (or generic resources) to the task:
 
 - **Resource** — the resource record. Each resource carries its own working calendar.
-- **Load factor** — how much of the resource's capacity this task takes. `1.0` = full-time, `0.5` = half-time, `0.25` = quarter-time. Values above `1.0` are valid (and trigger overload — see [§6.3](06_settings.md#63-resource-load-panel)).
+- **Load factor** — how much of the resource's capacity this task takes. `1.0` = full-time, `0.5` = half-time, `0.25` = quarter-time. Values above `1.0` are valid (and trigger overload — see [§6.3](06_settings.md#63-resource-load-panel)). The share must be greater than zero; an assignment saved with `0` by an older version is named by Reschedule — its refusal says which task and which resource hold it.
 - **Resource type** — the kind of resource (user, equipment, etc., from standard Odoo resources).
 - **Load control** — how the auto-scheduler treats this assignment:
     - **No** — bookings of other tasks are not looked at; the resource may work on two tasks at once. Leaves of its schedule and of the resource still count.

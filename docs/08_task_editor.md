@@ -47,7 +47,7 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 | Constraint | Means |
 |------------|-------|
 | **As soon as possible** (default) | No constraint; the scheduler places the task as early as predecessors allow |
-| **As late as possible** | The scheduler places the task as late as it can without delaying successors |
+| **As late as possible** | The scheduler places the task as late as it can without breaking links: its successors are moved along so they start no earlier than this task ends, and when the task itself has predecessors, their dates win |
 | **Start no earlier than** | The task may not start before the constraint date |
 | **Start no later than** | The task may not start after the constraint date |
 | **Finish no earlier than** | The task may not finish before the constraint date |

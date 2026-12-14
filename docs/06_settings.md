@@ -91,7 +91,7 @@ Resources (assignees) can have their own personal Working Schedule. When set, th
 
 The project form has a *Planned Date* pair (start and end). After planning, Native keeps the pair whole, and the end follows the plan when Native set it:
 
-- **An end Native set** follows the plan: an empty end, the default of one day after the start, or the end written by the last planning. It moves to the end of the plan, the latest of the project's end date and the ends of its tasks, manual tasks included, so it grows and shrinks with the plan. With a Backward plan the start of the pair is also set by Native: the earliest start among the tasks.
+- **An end Native set** follows the plan: an empty end, the default of one day after the start, or the end written by the last planning. It moves to the end of the plan — for a Forward plan the latest end among the tasks, manual tasks included, so it grows and shrinks with the plan; for a Backward plan the latest of the project's end date and the ends of its tasks. The project's *Ending Date* carries the same rule: an end the plan itself wrote — or the one-day default of a new project — is rewritten at every planning, so the project bar in the Gantt and the exported FinishDate show where the plan really ends; an end you set yourself is never rewritten, and repeated Reschedules leave every date alone. An end set back to the very value the plan last wrote counts as the plan's again: an echo of the form cannot be told from a person re-entering the same date, and the plan sees only the value. To keep an end as yours, set a different one. With a Backward plan the start of the pair is also set by Native: the earliest start among the tasks.
 - **An end you set yourself** stays where you put it, so an overrun of the plan stays visible.
 - **Giving the end back to the plan.** On the project form, *Gantt View* tab, click **Planned end follows the plan**. If the project has a start date and something to follow, the end moves to the end of the plan at once and follows it again at every planning, until you set another end. If the project has nothing to follow yet, such as no tasks, the end stays and follows the plan from the next planning on. A project without a start date is left as it is.
 
@@ -100,6 +100,7 @@ The project form has a *Planned Date* pair (start and end). After planning, Nati
 The planner starts from an *anchor* date: the project's start date for a Forward plan, its end date for a Backward plan. Dates it cannot work with are refused when you enter them, and a plan whose stored dates are outside the range is refused too:
 
 - The anchor must lie between 01.01.1970 and 3650 days (about ten years) from today.
+- A Forward plan holds the project's *Ending Date* to that range too: an end outside it refuses the plan, naming the field and the date.
 - A constraint date (for constraint types that use one) and the dates of a Manual task must lie within 3650 days either side of the anchor. A project without an anchor measures from today.
 
 The message names the field, the value and the allowed range.

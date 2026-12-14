@@ -7,7 +7,7 @@ The left half of the Gantt screen is the grid — a tree-shaped table with one r
 Out of the box, the grid shows:
 
 - **Task name** — the row label, with the expand/collapse toggle for parent tasks.
-- **Duration** — the time from the start of the task to its end, clock time: weekends, holidays and nights included. It is the length of the bar, not the work inside it. The working hours of an **Auto** task are on its form, under **Plan Duration** ([§8.4](08_task_editor.md#84-duration-fields)); a **Manual** task has no Plan Duration — you set its dates yourself and the column shows their length ([§8.3](08_task_editor.md#83-schedule-mode)).
+- **Duration** — the time from the start of the task to its end, clock time: weekends, holidays and nights included. It is the length of the bar, not the work inside it. For a parent task, Duration is the length of its summary bar: from the earliest start to the latest end of its subtasks, not the length of the parent's own dates; a summary of zero length shows as zero. A parent nested inside another task has no summary until the order of the nested tasks is calculated, and until then the column shows the length of its own dates; the same holds for a parent whose subtasks have no dates. The working hours of an **Auto** task are on its form, under **Plan Duration** ([§8.4](08_task_editor.md#84-duration-fields)); a **Manual** task has no Plan Duration — you set its dates yourself and the column shows their length ([§8.3](08_task_editor.md#83-schedule-mode)).
 - **Start date / End date** — the planned start and end of the task.
 - **Deadline** — separate from end date; appears in the timeline as a vertical marker.
 - **Progress** — completion percentage.

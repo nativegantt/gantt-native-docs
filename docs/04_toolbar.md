@@ -178,4 +178,10 @@ The grid is a tree. Each parent row has an expand/collapse element next to its n
 
 Expand/collapse is per branch — there is no single button that opens or closes everything at once.
 
+The tree is there in the project Gantt exactly as you open it from the menu, with the **Open Tasks** filter on — you do not need to clear the filter to see branches and their toggles.
+
+A task you have **closed** stays on the schedule as a **gray, italic row** while it still has open subtasks. It is kept only to hold those open subtasks in their place; you cannot move or resize it on the timeline. Once every subtask below it is closed too, the row disappears from the Open Tasks view.
+
+![A closed parent task with open subtasks shown as a gray, italic anchor row that holds its open children in place](images/04_tree_anchor.png)
+
 ![Highlighted chevron toggle next to "Phase 1: Backend" — click it to collapse the branch (or to expand a collapsed one)](images/04_expand_collapse.png)

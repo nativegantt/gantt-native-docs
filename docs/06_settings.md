@@ -35,31 +35,14 @@ If the plan is built but the critical path cannot be computed, a warning titled 
 
 Toggle the resource load panel from the Options panel — see [§4.2.5](04_toolbar.md#425-resource-load-panel).
 
-When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's load over time as a bar.
-
-### Colour coding
-
-- **Green** — utilisation under 80% (resource has free capacity).
-- **Yellow** — utilisation between 80% and 100% (busy but on plan).
-- **Red** — utilisation over 100% (resource is overloaded — assignments exceed working time).
-
-### Hover details
+When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars placed at their dates, in the same colours as on the timeline; tasks that overlap in time stack into separate tiers within the row, so a resource booked on two tasks at once is visible at a glance. A task with a scheduling issue carries a warning mark on its bar in the panel, as on the timeline.
 
 Hover a resource row to see:
 
 - Total assigned tasks
 - Tasks flagged as having issues (e.g. constraint conflicts)
-- Total scheduled hours
-- Average utilisation
-- An **OVERLOAD** warning if average is over 100%
 
-### Histogram detail mode
-
-Click the expand toggle next to a resource name to switch that row into **histogram mode** — a daily breakdown of how many hours the resource is allocated each day, against their available capacity. Useful for spotting one-off overload days that average out across the week.
-
-![Resource Load panel — Anna and Boris fit within their working time; Carl's row (highlighted) is overloaded because Implementation and Code review overlap, so they stack into two tiers](images/06_resource_load.png)
-
-![Resource Histogram panel collapsed — click the ▶ toggle next to any resource (the cursor is shown on Anna's) to switch that row into histogram mode (daily breakdown vs available capacity)](images/06_resource_histogram.png)
+![Resource Load panel — one row per resource: Anna and Boris each hold a single tier, while Carl's Implementation and Code review overlap in dates and stack into two tiers](images/06_resource_load.png)
 
 ## 6.4 Schedule mode per task
 

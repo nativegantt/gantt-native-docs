@@ -52,7 +52,7 @@ The time scale at the top, the bars below. Each task row in the grid has a corre
 | **Done bar** | Marks the date the task was completed |
 | **Dependency arrow** | An arrow from one bar to another (FS / SS / FF / SF) |
 | **Critical-path highlight** | Bars on the critical path are tinted differently |
-| **Resource load row** | Optional histogram below the timeline showing load on a resource |
+| **Resource load row** | Optional panel below the timeline: one row per resource, overlapping tasks stacked into tiers |
 
 Settings that toggle most of these (dependencies, baselines, rollups, critical path, resource panel) are covered in [Chapter 6 — Settings UI](06_settings.md).
 
@@ -60,7 +60,7 @@ Settings that toggle most of these (dependencies, baselines, rollups, critical p
 
 Quick actions: zoom, Today, options panel, search bar. Per-task actions (add task, reschedule, focus) live as icons on each row in the grid. See [Chapter 4 — Toolbar](04_toolbar.md).
 
-![Full Native Gantt screen of "Native Gantt Demo" project: toolbar (top), grid with WBS column (left), timeline with task bars and dependency arrows (right), Resource Load + Resource Histogram panels (bottom)](images/03_layout_overview.png)
+![Full Native Gantt screen of "Native Gantt Demo" project: toolbar (top), grid with WBS column (left), timeline with task bars and dependency arrows (right), Resource Load panel (bottom)](images/03_layout_overview.png)
 
 ### Multiple projects in one view
 

@@ -35,12 +35,12 @@ If the plan is built but the critical path cannot be computed, a warning titled 
 
 Toggle the resource load panel from the Options panel — see [§4.2.5](04_toolbar.md#425-resource-load-panel).
 
-When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars placed at their dates, in the same colours as on the timeline; tasks that overlap in time stack into separate tiers within the row, so a resource booked on two tasks at once is visible at a glance. A task with a scheduling issue carries a warning mark on its bar in the panel, as on the timeline.
+When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars placed at their dates; the ordinary bars take the same colours as on the timeline, while the bar of a task with a scheduling issue is drawn in the panel's warning pattern with a small ⚠ mark. Tasks that overlap in time stack into separate tiers within the row, so a resource booked on two tasks at once is visible at a glance.
 
 Hover a resource row to see:
 
 - Total assigned tasks
-- Tasks flagged as having issues (e.g. constraint conflicts)
+- Tasks flagged as having issues (e.g. a missing start or end date, or an end before the start)
 
 ![Resource Load panel — one row per resource: Anna and Boris each hold a single tier, while Carl's Implementation and Code review overlap in dates and stack into two tiers](images/06_resource_load.png)
 

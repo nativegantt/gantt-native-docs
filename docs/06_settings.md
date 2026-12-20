@@ -102,7 +102,7 @@ The planner leaves out the days that Odoo records as time off: a holiday of the 
 
 ### Set a holiday
 
-1. Open **Time Off → Configuration → Public Holidays**. You need the Time Off administrator rights.
+1. Open **Time Off → Configuration → Public Holidays**. You need the Time Off administrator rights. On Odoo 20 the menu is named **Company Holidays**, and its list carries a **Load Public Holidays** button that imports a whole year of public holidays from the bundled country data.
 2. Click **New** and fill the row: **Name**, **Start Date** and **End Date** to cover the working day. Leave **Working Hours** empty for a holiday of the whole company, or choose a working schedule to limit the holiday to it.
 3. Save the row, open the project in Native Gantt and click **Reschedule** on its row ([§4.5.2](04_toolbar.md#452-reschedule)). A holiday is read when the plan is built, so the bars stay where they were until you reschedule.
 
@@ -131,6 +131,13 @@ After **Reschedule**, Thursday is skipped: *Move the furniture* works on Wednesd
 | **Working Hours** empty, the holiday of another company | Not used. A holiday without a schedule belongs to its company only. |
 | Time off of a resource with **Working Hours** empty | The tasks of that resource skip it. |
 | A Manual task | Keeps its dates, holiday or not. |
+
+### How the planner reads the schedule
+
+The planner reads the work detail lines of a schedule as a weekly pattern: the same hours on the same weekdays, every week. Two things about the pattern are worth knowing before you plan.
+
+- **Two weeks at once.** On Odoo 18 and 19 a schedule can be set to *Calendar in 2 weeks mode*, with work detail lines marked *First* or *Second* week; Odoo alternates the two, and Native plans both weeks alike.
+- **A span on a line.** On Odoo 18 a work detail line may carry *Starting Date* and *End Date*; the planner counts the hours of such a line only inside the span. On the other versions the planner reads the weekly pattern alone.
 
 ## 6.6 Visual time markers
 

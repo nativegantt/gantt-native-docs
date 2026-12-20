@@ -137,7 +137,7 @@ After **Reschedule**, Thursday is skipped: *Move the furniture* works on Wednesd
 The planner reads the work detail lines of a schedule as a weekly pattern: a line without dates repeats with the same hours on the same weekdays, every week. Two things about the pattern are worth knowing before you plan.
 
 - **Two weeks at once.** On Odoo 18 and 19 a schedule can be set to *Calendar in 2 weeks mode*, with work detail lines marked *First* or *Second* week; Odoo alternates the two, and Native plans both weeks alike.
-- **A span on a line.** On Odoo 18 a work detail line may carry *Starting Date* and *End Date*; the planner counts the hours of such a line only inside the span. On Odoo 19 the lines carry no dates at all. On Odoo 20 Native does not honour a line dated for a single day yet: it plans it every week, so avoid creating such lines in the schedules your Native projects run on.
+- **A span on a line.** On Odoo 18 a work detail line may carry *Starting Date* and *End Date*; the planner counts the hours of such a line only inside the span. On Odoo 19 the lines carry no dates at all. On Odoo 20 a dated line lives in a schedule of type *Variable* — Odoo keeps one kind of line per schedule, and a *Fixed* schedule holds none — and Native places work only on the dates those lines work on, whether they stand once or repeat.
 
 ## 6.6 Visual time markers
 

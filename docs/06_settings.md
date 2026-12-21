@@ -69,6 +69,7 @@ Resources (assignees) can have their own personal Working Schedule. When set, th
 - **Timezone of the project.** The hours of the project's schedule are read in the project's timezone; if the project has none, in the timezone of the schedule, then of the project's company, and in UTC only when none of them is set. They never depend on who plans.
 - **Time off.** For the tasks the planner places, a leave of the schedule or of the resource is cut out of the working hours, whatever the Load control setting, also when the leave starts or ends in an hour that a clock change repeats. A Manual task keeps its dates, leave or not, and on a day the resource is on leave it holds none of that resource's hours. Company holidays and the way to set them are in [§6.5.3](#653-company-holidays-and-time-off).
 - **Lag on a calendar.** A task is planned by working time when its project uses a schedule or the task has resources, and the schedule has working hours. For such a task a lag in days, hours or minutes counts the working time of the task's own schedules (those of its resources, the project's when it has none): with an 8-hour project schedule a lag of 2 days is 16 working hours, weekends are skipped, and a Backward plan counts the lag back. The *elapsed* kinds (elapsed day, hour, minute) count clock time, nights and weekends included. A lag on a task that is not planned by working time, including one whose resource has a schedule without hours, is clock time, and a day is 24 hours. See [§8.7](08_task_editor.md#87-predecessors-tab).
+- **Flexible hours.** A schedule set to *flexible hours* asks for a number of hours instead of daily start and end times; Native plans its resources by the working intervals Odoo computes for it, and its week counts from Monday. See [§6.5.4](#654-flexible-hours).
 
 ## 6.5.1 Project dates
 
@@ -138,6 +139,38 @@ The planner reads the work detail lines of a schedule as a weekly pattern: a lin
 
 - **Two weeks at once.** On Odoo 18 and 19 a schedule can be set to *Calendar in 2 weeks mode*, with work detail lines marked *First* or *Second* week; Odoo alternates the two, and Native plans both weeks alike.
 - **A span on a line.** On Odoo 18 a work detail line may carry *Starting Date* and *End Date*; the planner counts the hours of such a line only inside the span. On Odoo 19 the lines carry no dates at all. On Odoo 20 a dated line lives in a schedule of type *Variable* — Odoo keeps one kind of line per schedule, and a *Fixed* schedule holds none — and Native places work only on the dates those lines work on, whether they stand once or repeat.
+
+## 6.5.4 Flexible hours
+
+A schedule of flexible hours sets no fixed daily start and end: the employee works the hours the schedule asks for, spread over the days. Such a schedule carries hour targets instead of work detail lines — with flexibility on, the daily lines play no part — and Native places the tasks of its resources by the working intervals Odoo computes for it. Odoo 18, 19 and 20 behave alike; only the screen where you turn it on differs.
+
+### Set it up
+
+1. Open **Employees → Configuration → Working Schedules** and open a schedule, or click **New**. Where flexibility lives differs by version:
+
+| Version | Turn it on with | Then set |
+|---|---|---|
+| Odoo 18 | the **Flexible Hours** checkbox | **Hours per Week**, the weekly target, and **Average Hour per Day**, the most one day may carry |
+| Odoo 19 | the **Schedule Type** switch — choose **Flexible** | **Avg … hours/day** and **Total … hours/week** |
+| Odoo 20 | the **Calendar Type** choice — select **Undefined** | **Hours per Week** and **Average Hour per Day** |
+
+2. Save the schedule, open the employee's record and pick it in the **Schedule** section. Tasks of that employee are then planned by this schedule rather than by the project's.
+
+![The Working Schedule form with flexible hours on: the Flexible Hours checkbox ticked, Hours per Week set to 40:00 and Average Hour per Day to 08:00, and no Working Hours page left](images/06_flexible_schedule_form.png)
+
+### What the plan does with it
+
+The weekly target is the amount of work the schedule commits to, and the daily cap the most it gives in one day: an employee of 40 hours a week under an 8-hour cap works five weekday windows of eight hours each, and the weekend stays free. The detail rows of the plan show the days and hours each task works in.
+
+| Situation | Result of the plan |
+|---|---|
+| An Auto task of the employee | Takes the working windows Odoo gives the schedule, in order, from the Monday of the anchor week ([§6.5.1](#651-project-dates)); hours outside them stay free |
+| The week itself | Counts from Monday, in the timezone the resource's hours are read in (§6.5 above) — the employee's, or the project's when the employee has none |
+| A Manual task | Keeps its dates, flexible or not |
+| Work detail lines of the schedule | None take part: the plan runs by the hour targets |
+| A fixed schedule, the project's included | Unchanged: flexibility belongs to the schedule it is turned on for |
+
+![The Gantt of Online Store Relaunch after Reschedule: Upload product catalog works Monday 4 and Tuesday 5 January in two eight-hour windows, Design storefront Wednesday 6, both named with their resource Maya Fischer, and the Planning Complete toast confirms the run](images/06_flexible_gantt_after.png)
 
 ## 6.6 Visual time markers
 

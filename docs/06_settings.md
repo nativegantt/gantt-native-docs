@@ -23,6 +23,8 @@ The critical path is the chain of tasks that, if delayed, will delay the entire 
 - The dependency arrows leading along the path are also highlighted.
 - "Near-critical" tasks (on a chain that has very little slack) are highlighted in a softer warning colour.
 
+The **Cp Shows** switch in the *Critical Path* group of the project form turns this highlight off for the project's tasks and arrows; the critical path itself is still computed.
+
 A task without subtasks is critical when its float, measured at its start or at its finish, is zero or negative: delaying it delays the project end. A task with float is not critical, however long it is. Tasks that have subtasks are not marked.
 
 The critical path is recomputed every time you click the **refresh arrow** (Reschedule, [§4.5.2](04_toolbar.md#452-reschedule)) on a project row.

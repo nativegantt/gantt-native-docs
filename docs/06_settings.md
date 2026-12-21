@@ -170,7 +170,9 @@ The weekly target is the amount of work the schedule commits to, and the daily c
 | Work detail lines of the schedule | None take part: the plan runs by the hour targets |
 | A fixed schedule, the project's included | Unchanged: flexibility belongs to the schedule it is turned on for |
 
-![The Gantt of Online Store Relaunch after Reschedule: Upload product catalog works Monday 4 and Tuesday 5 January in two eight-hour windows, Design storefront Wednesday 6, both named with their resource Maya Fischer, and the Planning Complete toast confirms the run](images/06_flexible_gantt_after.png)
+![The Gantt of Online Store Relaunch after Reschedule: Upload product catalog works Monday 4 and Tuesday 5 January in two eight-hour windows, Design storefront Wednesday 6, both named with their resource Maya Fischer; Design storefront carries the red ring of the critical path because the end of the plan follows it; the Planning Complete toast confirms the run](images/06_flexible_gantt_after.png)
+
+The ring around Design storefront is the mark of the critical path ([§6.2](#62-critical-path)): it is the last task of the plan, and the end of a Forward plan follows the end of its tasks.
 
 ## 6.6 Visual time markers
 

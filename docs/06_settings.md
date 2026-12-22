@@ -29,6 +29,8 @@ A task without subtasks is critical when its float, measured at its start or at 
 
 The critical path is recomputed every time you click the **refresh arrow** (Reschedule, [§4.5.2](04_toolbar.md#452-reschedule)) on a project row.
 
+The *Critical Path Analysis* block of the project form carries the result: **Critical Tasks** counts the tasks of the path, **Duration** is the working time of its longest chain — the lags between tasks are not counted — and the text below names that chain task by task, in order. A project whose critical tasks run in several parallel branches shows the length of one branch, never the sum of all of them.
+
 If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates of the plan are kept, but the critical marks of the earlier plan are cleared instead of being shown as current, and the project summary reads *Critical path not computed*. Plan again; if it repeats, ask the administrator to check the server log.
 
 ![Native Gantt Demo project after Reschedule — the bar tinted and labelled "critical path" is on the project's longest dependency chain; tasks on this chain control the project end date](images/06_critical_path.png)
@@ -83,10 +85,10 @@ The project form has a *Planned Date* pair (start and end). After planning, Nati
 
 ![The Gantt View tab of a project form: the Planned Date pair at the top, the New Task Starts and Ends row under Default for Task, and the Planned end follows the plan button under the scheduling settings](images/06_planned_end_button.png)
 
-The planner starts from an *anchor* date: the project's start date for a Forward plan, its end date for a Backward plan. Dates it cannot work with are refused when you enter them, and a plan whose stored dates are outside the range is refused too:
+The planner starts from an *anchor* date: the project's start date for a Forward plan, its end date for a Backward plan. Dates it cannot work with are refused when you enter them, and a plan whose stored dates are outside the range is refused too, with one exception — the end a Forward plan wrote itself (below):
 
 - The anchor must lie between 01.01.1970 and 3650 days (about ten years) from today.
-- A Forward plan holds the project's *Ending Date* to that range too: an end outside it refuses the plan, naming the field and the date.
+- An *Ending Date* you set yourself is held to that range too: an end outside it refuses the plan, naming the field and the date. The end a Forward plan writes is its own output: the plan places the tasks first and records where they end, even past the range, and the next plan reads that end without refusing — it replaces it at the next Reschedule, like any other end the plan owns.
 - A constraint date (for constraint types that use one) and the dates of a Manual task must lie within 3650 days either side of the anchor. A project without an anchor measures from today.
 
 The message names the field, the value and the allowed range.

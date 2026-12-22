@@ -27,7 +27,7 @@ The **Critical Path Shows** switch in the *Critical Path* group of the project f
 
 A task without subtasks is critical when its float, measured at its start or at its finish, is zero or negative: delaying it delays the project end. A task with float is not critical, however long it is. Tasks that have subtasks are not marked.
 
-Float is how far a task can move without delaying any of its successors or the project end. For a Manual task it is counted from the dates you pinned: the whole window moves, whatever its Plan Duration or resource load.
+Float is how far a task can move without delaying any of its successors or the project end. The label of a critical task shows the smaller of the float at its start and the float at its finish. For a Manual task it is counted from the dates you pinned: the whole window moves, whatever its Plan Duration or resource load.
 
 The critical path is recomputed every time you click the **refresh arrow** (Reschedule, [§4.5.2](04_toolbar.md#452-reschedule)) on a project row.
 

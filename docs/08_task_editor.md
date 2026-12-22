@@ -56,7 +56,11 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 | **Must finish on** | The task finishes exactly on the constraint date |
 
 !!! note "Conflicts between constraints and predecessors"
-    If a constraint conflicts with a predecessor link, the predecessor wins. The Info tab (§8.9) shows the conflict so you know what happened. This matches Microsoft Project's documented behaviour.
+    A constraint moves a task only as far as its links allow. When the date and a link disagree, the link wins, in Forward and in Backward plans alike, and also when the other task of the link belongs to another project. The task stands where the link puts it, and a date it could not keep then shows as negative float.
+
+    After **Reschedule** a notice names each such task, the constraint and its date, and the link ([§9.5](09_planner_refusals.md#95-the-plan-is-built-but-a-constraint-date-is-not-kept)). The bar and the Info tab ([§8.9](#89-info-tab)) say that the date is not kept.
+
+    Microsoft Project by default lets the constraint win; this planner keeps the link. A date that a busy resource does not allow is not reported.
 
 ## 8.6 Other Gantt View options
 
@@ -117,7 +121,7 @@ When multiple resources are assigned, the auto-scheduler honours each resource's
 
 A read-only list of messages produced by the scheduler about this task. Examples:
 
-- A "Must Start On" constraint conflict that was overridden by a predecessor (Microsoft Project behaviour — see [§8.5](#85-constraints) note).
+- A constraint date that a link did not allow, for example *⚠ Must Start On 12/01/2026 not kept* (see [§8.5](#85-constraints)). The same words stand to the right of the bar.
 - A scheduling failure for this task that you should look into.
 
 The Info tab is the easiest way to find out **why** the scheduler did what it did.

@@ -51,7 +51,7 @@ The task now appears as a milestone marker in the timeline. You can move it by d
 To delete a task, open the task form (click the task name) and use the standard action menu (the cog/⋮ button) → **Delete**.
 
 !!! warning "Parent tasks"
-    You cannot delete a parent task that still has subtasks. Delete or reassign the subtasks first, then delete the parent.
+    Deleting a parent task is refused while one of its subtasks stays behind: the message names up to three of those subtasks, gives their total count, and marks the archived ones. Subtasks you have no access to are counted, not named: ask someone who can open them. Delete the subtasks or move them elsewhere first. Deleting a whole project removes its tasks together with it.
 
 ## 7.6 Filter tasks
 

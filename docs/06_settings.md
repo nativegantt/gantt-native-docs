@@ -173,6 +173,7 @@ The weekly target is the amount of work the schedule commits to, and the daily c
 | A Manual task | Keeps its dates, flexible or not |
 | Work detail lines of the schedule | None take part: the plan runs by the hour targets |
 | A fixed schedule, the project's included | Unchanged: flexibility belongs to the schedule it is turned on for |
+| On Odoo 20, a flexible schedule with no hour target | Odoo counts the resource as available around the clock, and so does the plan: a task runs through nights at 24 hours a day. Set **Average Hour per Day** and **Hours per Week** to plan by working days |
 
 ![The Gantt of Online Store Relaunch after Reschedule: Upload product catalog works Monday 4 and Tuesday 5 January in two eight-hour windows, Design storefront Wednesday 6, both named with their resource Maya Fischer; Design storefront carries the red ring of the critical path because the end of the plan follows it; the Planning Complete toast confirms the run](images/06_flexible_gantt_after.png)
 

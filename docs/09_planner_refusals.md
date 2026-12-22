@@ -55,4 +55,6 @@ To clear it, move the Manual task, or change the dates or the constraint of the 
 
 A date constraint ([§8.5](08_task_editor.md#85-constraints)) yields to a link. The plan is built and saved, the task stands where the link puts it, and a yellow notice titled **Constraint dates not kept** lists one line for each such task: the task, the constraint and its date, the task it is linked with, and the date the link requires. When you have no access to the other task, the line names neither it nor its dates. Five lines are shown; if there are more, the list ends with a line *…and N more*. When links to Manual tasks ([§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept)) are broken in the same plan, one notice titled **Some dates and links not kept** lists both.
 
+![The notice after Reschedule when two constraint dates are not kept, with the mark on each of the two bars](images/09_constraint_notice.png)
+
 To clear it, change the constraint date or its type, or change the link or the task it comes from, then click **Reschedule** again. The bar and the Info tab keep the mark until the next plan.

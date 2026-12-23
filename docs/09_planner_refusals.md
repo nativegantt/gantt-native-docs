@@ -4,14 +4,14 @@ Clicking **Reschedule** ([§4.5.2](04_toolbar.md#452-reschedule)) either builds 
 
 ![From the Reschedule click to the outcome: a refusal that leaves every date as it was, a saved plan, or a saved plan with a Critical path not computed notice](images/09_planner_flow.png)
 
-A plan can also be built while something around it could not be kept or computed. That is a warning, not a refusal: see [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not), [§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept) and [§9.5](#95-the-plan-is-built-but-a-constraint-date-is-not-kept).
+A plan can also be built while something around it could not be kept or computed. That is a warning, not a refusal: see [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not), [§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept), [§9.5](#95-the-plan-is-built-but-a-constraint-date-is-not-kept) and [§9.6](#96-the-plan-is-built-but-a-link-of-a-task-with-subtasks-is-not-kept).
 
 ## 9.1 Before planning starts
 
 | Message | What it means | What to do |
 |---------|---------------|------------|
 | *Not work in manual mode. Please set in project: Backwork or Forward* | The project's **Scheduling Type** is *Manual*, so there is nothing to plan. | On the project form, *Gantt View* tab, set the type to *Forward* or *Backward*. |
-| *Circular dependencies detected in project tasks. The following tasks are involved…* | The links form a loop: a task depends, through other tasks, on itself. | Open the named tasks and delete one link of the loop on the *Predecessor* tab. |
+| *Circular dependencies detected in project tasks. The following tasks are involved…* | The links form a loop: a task depends, through other tasks, on itself. A link to a task with subtasks counts for each of its subtasks, so a loop can run through it; the task with subtasks is then named as well. | Open the named tasks and delete one link of the loop on the *Predecessor* tab. |
 | *This project is being rescheduled by another user. Try again in a moment.* | Another planning of the same project is running. | Wait a moment and plan again. |
 | *… is …, outside the planning horizon: dates from … to … can be planned.* | A date stored on the project or on a task lies outside the range the planner can work with. The message names the field, the task or project, the value and the allowed range (see [§6.5.1](06_settings.md#651-project-dates)). The end a Forward plan wrote itself never causes this refusal: it is the plan's own output, and the next plan replaces it. | Correct the named date. |
 | *The plan was not built: the link between task '…' and task '…', which is outside the project, cannot be kept: '…' starts …, but the link needs it not before …* (a Backward plan: *ends …, but the link needs it not after …*) | A task is linked to a task of another project, or to a task that has no project. The plan never moves that other task; its dates bound the task of this project. The task cannot be placed where the link needs it for a reason other than its own constraint date, so nothing is saved. A constraint date never causes this refusal: it yields to the link ([§9.5](#95-the-plan-is-built-but-a-constraint-date-is-not-kept)). A task in *Manual* mode is never refused for such a link: see [§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept). | Move the other task, change the constraint of the named task, or delete the link on the *Predecessor* tab. |
@@ -57,3 +57,9 @@ A date constraint ([§8.5](08_task_editor.md#85-constraints)) yields to a link. 
 ![The notice after Reschedule when two constraint dates are not kept, with the mark on each of the two bars](images/09_constraint_notice.png)
 
 To clear it, change the constraint date or its type, or change the link or the task it comes from, then click **Reschedule** again. The bar and the Info tab keep the mark until the next plan.
+
+## 9.6 The plan is built, but a link of a task with subtasks is not kept
+
+Some links speak of the start or the end of a whole group of subtasks ([§8.7](08_task_editor.md#87-predecessors-tab)). The plan does not move the subtasks for them. When the finished plan breaks such a link, a yellow notice titled **Links of groups not kept** lists one line for each: the task with subtasks, the task it is linked with, and the date the link needs. The same notice names a link between a task and the parent it belongs to, which no plan can keep. When you have no access to one of the tasks, the line names neither it nor any date.
+
+To clear it, link the subtask that really has to wait, or change the type of the link, then click **Reschedule** again; a link between a task and its own parent has to be deleted. When the same plan also breaks links to Manual tasks or misses constraint dates, one notice titled **Some dates and links not kept** lists them all.

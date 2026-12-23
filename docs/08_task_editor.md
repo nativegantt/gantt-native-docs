@@ -92,6 +92,18 @@ A predecessor is a task this one depends on. Add a row for each link:
 | **FF — Finish to Finish** | This task finishes at the same time as the predecessor | "Code review" must finish at the same time as "Code freeze" |
 | **SF — Start to Finish** | This task finishes when the predecessor starts | Rare; used for hand-offs |
 
+### Links of a task with subtasks
+
+A link to a task with subtasks holds its subtasks at every depth: the ones that have no subtasks of their own wait for it. The task that gathers them has no work of its own, its bar follows them.
+
+| Link | What the plan does |
+|------|--------------------|
+| **FS** or **SS** to a task with subtasks | Each subtask starts no earlier than the link allows |
+| **FS** or **FF** from a task that got subtasks after the link was made | The next task waits for the last subtask |
+| **FF** or **SF** to a task with subtasks, **SS** or **SF** from one | These speak of the start or the end of the whole bar. With a single subtask the plan keeps them; with several it moves no subtask, and says when the link is not kept ([§9.6](09_planner_refusals.md#96-the-plan-is-built-but-a-link-of-a-task-with-subtasks-is-not-kept)) |
+
+A new link can lead **to** a task with subtasks, not **from** it: choose the subtask the next task really waits for. A link between a task and the parent it belongs to cannot be kept, because the task would wait for itself: the plan is built without it and names it.
+
 ### Lag
 
 The lag quantity can be **negative** to express **lead time**: with FS and lag = -2 days, this task can start two days **before** the predecessor finishes (overlap).

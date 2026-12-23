@@ -52,14 +52,24 @@ To clear it, move the Manual task, or change the dates or the constraint of the 
 
 ## 9.5 The plan is built, but a constraint date is not kept
 
-A date constraint ([§8.5](08_task_editor.md#85-constraints)) yields to a link. The plan is built and saved, the task stands where the link puts it, and a yellow notice titled **Constraint dates not kept** lists one line for each such task: the task, the constraint and its date, the task it is linked with, and the date the link requires. When you have no access to the other task, the line names neither it nor its dates. Five lines are shown; if there are more, the list ends with a line *…and N more*. When links to Manual tasks ([§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept)) are broken in the same plan, one notice titled **Some dates and links not kept** lists both.
+The plan is built and saved, but some tasks could not take the date of their constraint ([§8.5](08_task_editor.md#85-constraints)). A yellow notice titled **Constraint dates not kept** lists one line for each such task: the task, the constraint and its date, and one reason.
 
-![The notice after Reschedule when two constraint dates are not kept, with the mark on each of the two bars](images/09_constraint_notice.png)
+| The line says | What it means | What to do |
+|---------------|---------------|------------|
+| *… the link with '…' needs it to start not before …* | A link does not allow the date. The link is kept, and the line names the other task and the date the link requires. When you have no access to the other task, the line names neither it nor its dates. | Change the date, the constraint, the link, or the task it comes from. |
+| *… the people of the task are not available at that time* | The people are booked on other tasks, on leave, or do not work on that day. What keeps them is not named: it may belong to a project you cannot see. | Change the date or the people of the task. |
+| *… the work does not fit between the start of the project and that date* (in a Backward plan: *between that date and the end of the project*) | The work is longer than the time there is. | Move the date or the edge of the project, or shorten the work. |
 
-To clear it, change the constraint date or its type, or change the link or the task it comes from, then click **Reschedule** again. The bar and the Info tab keep the mark until the next plan.
+When several reasons hold at once, the first of them in this order is named. Five lines are shown; if there are more, the list ends with a line *…and N more*. When links to Manual tasks ([§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept)) are broken in the same plan, one notice titled **Some dates and links not kept** lists both.
+
+![The notice after Reschedule when three constraint dates are not kept, each for its own reason, with the mark on each bar](images/09_constraint_notice.png)
+
+After the change click **Reschedule** again. The bar and the Info tab keep the mark until the next plan.
 
 ## 9.6 The plan is built, but a link of a task with subtasks is not kept
 
 Some links speak of the start or the end of a whole group of subtasks ([§8.7](08_task_editor.md#87-predecessors-tab)). The plan does not move the subtasks for them. When the finished plan breaks such a link, a yellow notice titled **Links of groups not kept** lists one line for each: the task with subtasks, the task it is linked with, and the date the link needs. The same notice names a link between a task and the parent it belongs to, which no plan can keep. When you have no access to one of the tasks, the line names neither it nor any date.
+
+![The notice after Reschedule when a link needs the whole group of subtasks to end later than it does](images/09_group_links_notice.png)
 
 To clear it, link the subtask that really has to wait, or change the type of the link, then click **Reschedule** again; a link between a task and its own parent has to be deleted. When the same plan also breaks links to Manual tasks or misses constraint dates, one notice titled **Some dates and links not kept** lists them all.

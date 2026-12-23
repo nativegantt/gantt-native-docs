@@ -65,7 +65,12 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 
     After **Reschedule** a notice names each such task, the constraint and its date, and the link ([§9.5](09_planner_refusals.md#95-the-plan-is-built-but-a-constraint-date-is-not-kept)). The bar and the Info tab ([§8.9](#89-info-tab)) say that the date is not kept.
 
-    Microsoft Project by default lets the constraint win; this planner keeps the link. A date that a busy resource does not allow is not reported.
+    Microsoft Project by default lets the constraint win; this planner keeps the link.
+
+!!! note "When the people of the task are busy or away"
+    A task whose people are booked or on leave on the constraint date takes the nearest free time on the side of the date the constraint allows: with *Finish no earlier than* it moves later, with *Start no later than* earlier. It stays inside the project: when there is no free time between the start of the project and the date, it takes the first free time after it (in a Backward plan, the last free time before the date). The same holds for work that is simply too long to fit between the edge of the project and the date. A date you set outside the project is your own choice, and the task goes there.
+
+    **Reschedule** names each date that was not kept, with the reason ([§9.5](09_planner_refusals.md#95-the-plan-is-built-but-a-constraint-date-is-not-kept)). Two cases are not reported, because the date is kept in substance: a date on a day off of the project moves to the next working time, and a person whose own working day starts later or ends earlier than that of the project works on the day of the date in their own hours.
 
 ## 8.6 Other Gantt View options
 
@@ -138,7 +143,7 @@ When multiple resources are assigned, the auto-scheduler honours each resource's
 
 A read-only list of messages produced by the scheduler about this task. Examples:
 
-- A constraint date that a link did not allow, for example *⚠ Must Start On 12/01/2026 not kept* (see [§8.5](#85-constraints)). The same words stand to the right of the bar.
+- A constraint date the plan did not keep, for example *⚠ Must Start On 12/01/2026 not kept* (see [§8.5](#85-constraints)). The same words stand to the right of the bar. Dates in this text and in the critical path labels are shown in your own timezone and language.
 - A scheduling failure for this task that you should look into.
 
 The Info tab is the easiest way to find out **why** the scheduler did what it did.

@@ -47,13 +47,18 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 | Constraint | Means |
 |------------|-------|
 | **As soon as possible** (default) | No constraint; the scheduler places the task as early as predecessors allow |
-| **As late as possible** | The scheduler places the task as late as it can without breaking links: its successors are moved along so they start no earlier than this task ends, and when the task itself has predecessors, their dates win |
+| **As late as possible** | The scheduler keeps the length of the task and places it as late as it can without breaking links or moving the end of the plan; see the note below |
 | **Start no earlier than** | The task may not start before the constraint date |
 | **Start no later than** | The task may not start after the constraint date |
 | **Finish no earlier than** | The task may not finish before the constraint date |
 | **Finish no later than** | The task may not finish after the constraint date |
 | **Must start on** | The task starts exactly on the constraint date |
 | **Must finish on** | The task finishes exactly on the constraint date |
+
+!!! note "Where a task planned as late as possible stands"
+    In a Forward plan the task moves towards the end of the plan, or towards the *Ending Date* when you set a later one yourself. Its successors move along, but only as far as they still finish by that end. A successor that does not move holds the task back: it ends before a *Manual* task starts, before a task of another project starts, and by the date of a successor that has *Start no earlier than* or *Must start on*.
+
+    Hours for which its resource is already booked are skipped, and the task never starts before its predecessors allow. When booked resources leave no room for its successors, the task may stay at its earliest place. A task without any link stays there too: there is nothing it could be late for.
 
 !!! note "Conflicts between constraints and predecessors"
     A constraint moves a task only as far as its links allow. When the date and a link disagree, the link wins, in Forward and in Backward plans alike, and also when the other task of the link belongs to another project. The task stands where the link puts it, and a date it could not keep then shows as negative float.

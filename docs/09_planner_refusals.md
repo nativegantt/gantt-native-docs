@@ -29,13 +29,12 @@ When planning fails after it has started, the message reads **The plan was not b
 | forward pass calculation | the earliest dates of the tasks |
 | backward pass calculation | the latest dates of the tasks, from which float and the critical path are taken; it runs for plans of both directions |
 | project date recalculation / project date finalization | the dates of the project itself |
-| ALAP constraint processing / isolated ALAP processing | tasks planned *as late as possible* |
+| ALAP constraint processing | tasks planned *as late as possible* |
 | writing results | saving the new dates |
 
 The reason after the colon is what to act on. The usual ones:
 
 - ***Cannot schedule task "…" … Maximum iteration limit (3650 days) reached.*** The planner looks for working time at most 3650 days (about ten years) from where a task's search starts, in the direction of the pass: later for a forward pass, earlier for a backward one. A task that cannot be placed in that span is refused, for example at the end of a very long queue of tasks on one resource. The message lists the remaining working time per resource. Shorten the tasks, add resources or working hours, or split the queue.
-- ***Task "…" could not be placed as late as possible.*** A task set to *As late as possible* whose successors fix no date is placed against the end you set on the project, and that did not work out. Check the end date of the project and the constraint of the task.
 
 If the reason is not one of these, the server log holds the details; send the message to your administrator.
 

@@ -63,6 +63,9 @@ To delete a task, open the task form (click the task name) and use the standard 
 !!! warning "Parent tasks"
     Deleting a parent task is refused while one of its subtasks stays behind: the message names up to three of those subtasks, gives their total count, and marks the archived ones. Subtasks you have no access to are counted, not named: ask someone who can open them. Delete the subtasks or move them elsewhere first. Deleting a whole project removes its tasks together with it.
 
+!!! warning "Linked tasks"
+    Deleting a task is refused while a task that stays depends on it: that task would lose its link without a word. The message names up to three such tasks and gives their total count; tasks you have no access to are counted, not named. Delete the links first ([§7.7](#77-remove-a-dependency-arrow)), or delete the linked tasks together: links between tasks deleted together go with them, and so do the links of a deleted project, unless a task of another project depends on one of its tasks. Manufacturing orders linked on their own Gantt follow the same rule.
+
 ## 7.6 Filter tasks
 
 Use the search bar at the top of the Gantt — typing filters by name, the **Filters** menu applies predefined filters configured for the project module, and **Group By** changes the grouping in the grid.

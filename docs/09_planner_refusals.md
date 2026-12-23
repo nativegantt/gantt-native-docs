@@ -58,7 +58,7 @@ The plan is built and saved, but some tasks could not take the date of their con
 |---------------|---------------|------------|
 | *… the link with '…' needs it to start not before …* | A link does not allow the date. The link is kept, and the line names the other task and the date the link requires. When you have no access to the other task, the line names neither it nor its dates. | Change the date, the constraint, the link, or the task it comes from. |
 | *… the people of the task are not available at that time* | The people are booked on other tasks, on leave, or do not work on that day. What keeps them is not named: it may belong to a project you cannot see. | Change the date or the people of the task. |
-| *… the work does not fit between the start of the project and that date* (in a Backward plan: *between that date and the end of the project*) | The work is longer than the time there is. | Move the date or the edge of the project, or shorten the work. |
+| *… the work does not fit between the start of the project and that date* (in a Backward plan: *between that date and the end of the project*) | The work is longer than the time there is, counted in the working hours of the project or of the people of the task. | Move the date or the edge of the project, or shorten the work. |
 
 When several reasons hold at once, the first of them in this order is named. Five lines are shown; if there are more, the list ends with a line *…and N more*. When links to Manual tasks ([§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept)) are broken in the same plan, one notice titled **Some dates and links not kept** lists both.
 

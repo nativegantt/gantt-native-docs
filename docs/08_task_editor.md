@@ -30,6 +30,8 @@ The first decision on the Gantt View tab is **Schedule mode**:
 
 Mix freely: one project can have most tasks on Auto and a few key dates pinned Manual (e.g. an external delivery). The scheduler honours the Manual tasks as anchors and schedules everything else around them.
 
+A Manual task without dates holds nothing. When all the predecessors of an Auto task are such tasks, the plan places it as if it had none: at the start of the project in a Forward plan.
+
 ## 8.4 Duration fields
 
 Three duration values appear on the Gantt View tab:
@@ -68,7 +70,7 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
     Microsoft Project by default lets the constraint win; this planner keeps the link.
 
 !!! note "When the people of the task are busy or away"
-    A task whose people are booked or on leave on the constraint date takes the nearest free time on the side of the date the constraint allows: with *Finish no earlier than* it moves later, with *Start no later than* earlier. It stays inside the project: when there is no free time between the start of the project and the date, it takes the first free time after it (in a Backward plan, the last free time before the date). The same holds for work that is simply too long to fit between the edge of the project and the date. A date you set outside the project is your own choice, and the task goes there.
+    A task whose people are booked or on leave on the constraint date takes the nearest free time on the side of the date the constraint allows: with *Finish no earlier than* it moves later, with *Start no later than* earlier. It stays inside the project: when there is no free time between the start of the project and the date, it takes the first free time after it (in a Backward plan, the last free time before the date). The same holds for work that is simply too long to fit between the edge of the project and the date. A date on the first or the last day of the project counts as inside it, whatever its hour. A date you set on another day outside the project is your own choice, and the task goes there.
 
     **Reschedule** names each date that was not kept, with the reason ([§9.5](09_planner_refusals.md#95-the-plan-is-built-but-a-constraint-date-is-not-kept)). Two cases are not reported, because the date is kept in substance: a date on a day off of the project moves to the next working time, and a person whose own working day starts later or ends earlier than that of the project works on the day of the date in their own hours.
 
@@ -112,6 +114,10 @@ A new link can lead **to** a task with subtasks, not **from** it: choose the sub
 ### Links with a task of another project
 
 The other task keeps its dates, and the link holds by the clock. When the link asks this task to end at a moment its people do not work, the task moves whole to their next working time: after a task of another project that ends at 16:00, a **FF** task of a person on a 06:00–14:00 shift runs the next morning from 06:00 to 14:00. In a Backward plan it moves the other way, to the working time before.
+
+### Links with an archived task
+
+An archived task is not part of the plan. Its links hold nothing: the tasks after it are planned as if the link were not there, and no notice names it. The link itself stays and works again when you unarchive the task and click **Reschedule**. The people of an archived task are free for other tasks after the next **Reschedule** of its project.
 
 ### Lag
 

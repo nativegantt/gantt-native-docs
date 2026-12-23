@@ -109,6 +109,10 @@ A link to a task with subtasks holds its subtasks at every depth: the ones that 
 
 A new link can lead **to** a task with subtasks, not **from** it: choose the subtask the next task really waits for. A link between a task and the parent it belongs to cannot be kept, because the task would wait for itself: the plan is built without it and names it.
 
+### Links with a task of another project
+
+The other task keeps its dates, and the link holds by the clock. When the link asks this task to end at a moment its people do not work, the task moves whole to their next working time: after a task of another project that ends at 16:00, a **FF** task of a person on a 06:00–14:00 shift runs the next morning from 06:00 to 14:00. In a Backward plan it moves the other way, to the working time before.
+
 ### Lag
 
 The lag quantity can be **negative** to express **lead time**: with FS and lag = -2 days, this task can start two days **before** the predecessor finishes (overlap).

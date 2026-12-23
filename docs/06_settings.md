@@ -48,6 +48,8 @@ Hover a resource row to see:
 - Total assigned tasks
 - Tasks flagged as having issues (e.g. a missing start or end date, or an end before the start)
 
+Hover a task bar to see the task, the resource, and the first and last day of the task. The bars and the days are in your time zone, so a bar of the panel stands right under the bar of the same task on the timeline, and the days are written in the date format of your language.
+
 ![Resource Load panel — one row per resource: Anna and Boris each hold a single tier, while Carl's Implementation and Code review overlap in dates and stack into two tiers](images/06_resource_load.png)
 
 ## 6.4 Schedule mode per task

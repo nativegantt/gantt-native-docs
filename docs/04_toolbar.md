@@ -167,7 +167,7 @@ Read-only indicator. It appears on rows where a planning recalculation is pendin
 
 Icon: an **arrow**.
 
-Available on group rows when the advanced PDF export module is installed. Opens the export wizard pre-filled with the project and current zoom level.
+Available on group rows when the advanced PDF export module is installed. Opens the export wizard pre-filled with the project and current zoom level. The dates of the tasks, the months and the week labels in the report follow your language and its date format, and the times are in your time zone.
 
 ## 4.6 Expand and collapse
 

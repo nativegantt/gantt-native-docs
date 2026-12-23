@@ -64,7 +64,7 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 
 ## 8.6 Other Gantt View options
 
-- **Is Milestone** — converts the task into a zero-duration milestone marker. See [§7.4](07_right_click.md#74-mark-a-task-as-a-milestone).
+- **Is Milestone** — marks the task as a milestone: an Auto task without subtasks then takes no time in the plan, and its *Plan Duration* is hidden. See [§7.4](07_right_click.md#74-mark-a-task-as-a-milestone).
 - **Show on Gantt** — when off, the task is hidden from the Gantt view (still exists in the project, just not drawn). Useful for backlog or cancelled tasks you don't want to delete.
 - **Custom colour** — tick *Set Color* and pick a colour. The bar will use this colour instead of the default project colour.
 - **WBS code** — read-only; computed from the task's position in the tree (see [§5.3](05_columns.md#53-wbs-column)).

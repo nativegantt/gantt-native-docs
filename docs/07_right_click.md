@@ -44,7 +44,17 @@ To convert a task to a milestone:
 3. Tick **Is Milestone**.
 4. Save.
 
-The task now appears as a milestone marker in the timeline. You can move it by dragging it horizontally, like any other task.
+The task now appears as a milestone marker in the timeline.
+
+![An Auto milestone on the Gantt: a flag where the task before it ends, with links to and from it](images/07_milestone_point.png)
+
+What the plan does with it after **Reschedule**:
+
+- **An Auto task** takes no time: it stands where its predecessors end (in a plan from the deadline, where its successors start) and delays nothing. It is left out of the critical path length and is saved to a Microsoft Project file with a zero duration. Its stored plan duration comes back if you untick **Is Milestone**.
+- **A Manual task** keeps the dates and the duration you gave it. For a single point, set the same start and end date, or switch the task to Auto.
+- **A task with subtasks** spans its subtasks like any other parent task.
+
+Like any task, only a Manual milestone can be dragged along the timeline.
 
 ## 7.5 Delete a task
 

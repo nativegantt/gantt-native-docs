@@ -113,15 +113,27 @@ A new link can lead **to** a task with subtasks, not **from** it: choose the sub
 
 ### Links between people on different shifts
 
-An **FF** or **SF** link asks a task to end at a certain moment, and its people may not work then. The task ends where their work before that moment ends, and keeps its length: after a predecessor that ends on Monday at 16:00, an 8-hour **FF** task of a person on a 06:00–14:00 shift runs on Monday from 06:00 to 14:00. When the predecessor ends later, this task never starts earlier.
+An **FF** or **SF** link asks a task to end at a certain moment, and its people may be off shift then. The task ends where their shift before that moment ends, and keeps its length: after a predecessor that ends on Monday at 16:00, an 8-hour **FF** task of a person on a 06:00–14:00 shift runs on Monday from 06:00 to 14:00. When the predecessor ends later, this task never starts earlier.
 
-A Backward plan does the same from the other side with **SS** and **SF** links, which hold the start of the task. Between tasks of different schedules such a start is laid on a whole hour. A person who is on leave at some time of the plan counts as a schedule of their own.
+A Backward plan does the same from the other side with **SS** and **SF** links, which hold the start of the task.
 
-A *Manual* successor of a Backward plan holds by the clock, because its dates are yours: with **SF** to a Manual task that ends at 16:00, this task starts that day at 15:00, not the next morning.
+### A bar longer than its work
+
+A link holds the bar of a task by the usual hours of its people. When the moment it asks for lies within their shift, the bar ends exactly there, even if a person is on leave, is busy with another task or works part of the time (**Load factor** below `1.0`). All the work is then done before that moment, and the last part of the bar has no work in it. The work itself is where the detail plan and the resource load show it.
+
+For example, the predecessor ends on Wednesday at 16:00 and the person of the **FF** task is on leave from Monday to Friday. The work is done on the Friday before, and the bar reaches Wednesday 16:00. If the task must not be finished that early, use an **FS** link.
+
+### Links that hold by the clock
+
+Three links count every hour, nights and weekends included: a link with an *elapsed* lag, a link with a task of another project, and, in a Backward plan, a link to a *Manual* task, because its dates are yours. In a Forward plan the same goes for a link from an **As Late As Possible** task to a *Manual* one.
+
+When such a link asks a task to end at a moment when nobody is on shift, the task ends one minute into the next shift: at 08:01 when the shift starts at 08:00. That minute is on purpose. An end at 08:00 is the same working moment as the end of the shift before, so all the work would be done before the wait is over. In a Backward plan it goes the other way: the task starts one minute before the end of the last shift, for example at 13:59.
+
+The rest of the work stays before that minute. After a task of another project that ends on Friday at 16:00, a 40-hour **FF** task of a person on a 06:00–14:00 shift runs from Monday 06:01 to the next Monday 06:01.
 
 ### Links with a task of another project
 
-The other task keeps its dates, and the link holds by the clock, as an elapsed lag does. When the link asks this task to end at a moment its people do not work, it ends an hour into their next working time, and the rest of the work stays before it: after a task of another project that ends on Friday at 16:00, a 40-hour **FF** task of a person on a 06:00–14:00 shift runs from Monday 07:00 to the next Monday 07:00. In a Backward plan it goes the other way, to the last working hour before.
+The other task keeps its dates, and the link holds by the clock, as described above.
 
 ### Links with an archived task
 

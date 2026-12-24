@@ -111,9 +111,17 @@ A link to a task with subtasks holds its subtasks at every depth: the ones that 
 
 A new link can lead **to** a task with subtasks, not **from** it: choose the subtask the next task really waits for. A link between a task and the parent it belongs to cannot be kept, because the task would wait for itself: the plan is built without it and names it.
 
+### Links between people on different shifts
+
+An **FF** or **SF** link asks a task to end at a certain moment, and its people may not work then. The task ends where their work before that moment ends, and keeps its length: after a predecessor that ends on Monday at 16:00, an 8-hour **FF** task of a person on a 06:00–14:00 shift runs on Monday from 06:00 to 14:00. When the predecessor ends later, this task never starts earlier.
+
+A Backward plan does the same from the other side with **SS** and **SF** links, which hold the start of the task. Between tasks of different schedules such a start is laid on a whole hour. A person who is on leave at some time of the plan counts as a schedule of their own.
+
+A *Manual* successor of a Backward plan holds by the clock, because its dates are yours: with **SF** to a Manual task that ends at 16:00, this task starts that day at 15:00, not the next morning.
+
 ### Links with a task of another project
 
-The other task keeps its dates, and the link holds by the clock. When the link asks this task to end at a moment its people do not work, the task moves whole to their next working time: after a task of another project that ends at 16:00, a **FF** task of a person on a 06:00–14:00 shift runs the next morning from 06:00 to 14:00. In a Backward plan it moves the other way, to the working time before.
+The other task keeps its dates, and the link holds by the clock, as an elapsed lag does. When the link asks this task to end at a moment its people do not work, it ends an hour into their next working time, and the rest of the work stays before it: after a task of another project that ends on Friday at 16:00, a 40-hour **FF** task of a person on a 06:00–14:00 shift runs from Monday 07:00 to the next Monday 07:00. In a Backward plan it goes the other way, to the last working hour before.
 
 ### Links with an archived task
 

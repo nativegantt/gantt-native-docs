@@ -119,7 +119,7 @@ A Backward plan does the same from the other side with **SS** and **SF** links, 
 
 ### A bar longer than its work
 
-A link holds the bar of a task by the usual hours of its people. When the moment it asks for lies within their shift, the bar ends exactly there, even if a person is on leave, is busy with another task or works part of the time (**Load factor** below `1.0`). All the work is then done before that moment, and the last part of the bar has no work in it. The work itself is where the detail plan and the resource load show it.
+A link holds the bar of a task by the usual hours of its people. When the moment it asks for lies within their shift, the bar ends exactly there, even if a person is on leave, is busy with another task or works part of the time (**Load factor** below `1.0`). All the work is then done before that moment, and the last part of the bar has no work in it. With **Detail Plan** on, the darker parts of the bar on the timeline show when the work is done. The Resource Load panel draws the whole bar, so there the person looks busy until its end.
 
 For example, the predecessor ends on Wednesday at 16:00 and the person of the **FF** task is on leave from Monday to Friday. The work is done on the Friday before, and the bar reaches Wednesday 16:00. If the task must not be finished that early, use an **FS** link.
 

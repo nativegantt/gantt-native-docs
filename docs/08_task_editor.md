@@ -113,13 +113,17 @@ A new link can lead **to** a task with subtasks, not **from** it: choose the sub
 
 ### Links between people on different shifts
 
-An **FF** or **SF** link asks a task to end at a certain moment, and its people may be off shift then. The task ends where their shift before that moment ends, and keeps its length: after a predecessor that ends on Monday at 16:00, an 8-hour **FF** task of a person on a 06:00–14:00 shift runs on Monday from 06:00 to 14:00. When the predecessor ends later, this task never starts earlier.
+An **FF** or **SF** link asks a task to end no earlier than a certain moment, and its people may be off shift then. The work is done in their last shift before that moment, and the bar reaches the moment itself. After a predecessor that ends on Friday at 18:00, a 6-hour **FF** task of a person on a 06:00–14:00 shift is worked on Friday from 08:00 to 14:00, and its bar ends at 18:00. The task behind it starts after 18:00, never while the predecessor is still at work. When the predecessor ends later, this task never starts earlier.
 
-A Backward plan does the same from the other side with **SS** and **SF** links, which hold the start of the task.
+![A task of a person on a 06:00–14:00 shift linked FF to a predecessor that ends at 18:00: the work is dark, the light tail reaches 18:00](images/08_link_between_shifts.png)
+
+Time in which nobody works is not a gap. When neither the predecessor nor this task works between the end of the shift and the moment of the link, the bar ends with the shift: with one schedule for everyone, a link that asks for Monday 08:00 is met by Friday 16:00.
+
+A Backward plan does the same from the other side with **SS** and **SF** links, which hold the start of the task: the bar starts at the moment of the link, and the work starts with the next shift.
 
 ### A bar longer than its work
 
-A link holds the bar of a task by the usual hours of its people. When the moment it asks for lies within their shift, the bar ends exactly there, even if a person is on leave, is busy with another task or works part of the time (**Load factor** below `1.0`). All the work is then done before that moment, and the last part of the bar has no work in it. With **Detail Plan** on, the darker parts of the bar on the timeline show when the work is done. The Resource Load panel draws the whole bar, so there the person looks busy until its end.
+So a bar can be longer than its work: the people finished their shift, are on leave, have a public holiday, are busy with another task or work part of the time (**Load factor** below `1.0`). All the work is done before the moment the link asks for, and the last part of the bar has no work in it. With **Detail Plan** on, the darker parts of the bar on the timeline show when the work is done. The Resource Load panel draws the whole bar, so there the person looks busy until its end.
 
 For example, the predecessor ends on Wednesday at 16:00 and the person of the **FF** task is on leave from Monday to Friday. The work is done on the Friday before, and the bar reaches Wednesday 16:00. If the task must not be finished that early, use an **FS** link.
 
@@ -130,6 +134,8 @@ Three links count every hour, nights and weekends included: a link with an *elap
 When such a link asks a task to end at a moment when nobody is on shift, the task ends one minute into the next shift: at 08:01 when the shift starts at 08:00. That minute is on purpose. An end at 08:00 is the same working moment as the end of the shift before, so all the work would be done before the wait is over. In a Backward plan it goes the other way: the task starts one minute before the end of the last shift, for example at 13:59.
 
 The rest of the work stays before that minute. After a task of another project that ends on Friday at 16:00, a 40-hour **FF** task of a person on a 06:00–14:00 shift runs from Monday 06:01 to the next Monday 06:01.
+
+A milestone has no work and needs no shift: it stands exactly at the moment of the link, at night or on a weekend too. Two elapsed days after Thursday 16:00 it stands on Saturday at 16:00, and the task behind it starts on Monday.
 
 ### Links with a task of another project
 

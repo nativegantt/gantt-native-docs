@@ -68,7 +68,7 @@ After the change click **Reschedule** again. The bar and the Info tab keep the m
 
 ## 9.6 The plan is built, but a link of a task with subtasks is not kept
 
-Some links speak of the start or the end of a whole group of subtasks ([§8.7](08_task_editor.md#87-predecessors-tab)). The plan does not move the subtasks for them. When the finished plan breaks such a link, a yellow notice titled **Links of groups not kept** lists one line for each: the task with subtasks, the task it is linked with, and the date the link needs. The same notice names a link between a task and the parent it belongs to, which no plan can keep. When you have no access to one of the tasks, the line names neither it nor any date.
+Some links speak of the start or the end of a whole group of subtasks ([§8.7](08_task_editor.md#87-predecessors-tab)). The plan does not move the subtasks for them. When the finished plan breaks such a link, a yellow notice titled **Links of groups not kept** lists one line for each: the task with subtasks, the task it is linked with, and the date the link needs. A group whose people finished their shift while the predecessor still works is named too. The same notice names a link between a task and the parent it belongs to, which no plan can keep. When you have no access to one of the tasks, the line names neither it nor any date.
 
 ![The notice after Reschedule when a link needs the whole group of subtasks to end later than it does](images/09_group_links_notice.png)
 

@@ -127,7 +127,7 @@ A Backward plan does the same from the other side with **SS** and **SF** links, 
 
 So a bar can be longer than its work: the people finished their shift, are on leave, have a public holiday, are busy with another task or work part of the time (**Load factor** below `1.0`). All the work is done before the moment the link asks for, and the last part of the bar has no work in it. With **Detail Plan** on, the darker parts of the bar on the timeline show when the work is done. With it off, the bar is one colour and nothing shows where the work ends.
 
-The Resource Load panel draws the whole bar, so there the person looks busy until its end. The PDF report draws it in one colour, too. In an XML file for MS Project the *Finish* of the task is the end of the bar, and its *Duration* is the work.
+With **Detail Plan** on, the Resource Load panel leaves the part without work empty ([§6.3](06_settings.md#63-resource-load-panel)); with it off, the panel draws the whole bar, so there the person looks busy until its end. The PDF report draws it in one colour, too. In an XML file for MS Project the *Finish* of the task is the end of the bar, and its *Duration* is the work.
 
 For example, the predecessor ends on Wednesday at 16:00 and the person of the **FF** task is on leave from Monday to Friday. The work is done on the Friday before, and the bar reaches Wednesday 16:00. If the task must not be finished that early, use an **FS** link.
 

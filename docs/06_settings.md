@@ -41,14 +41,21 @@ If the plan is built but the critical path cannot be computed, a warning titled 
 
 Toggle the resource load panel from the Options panel — see [§4.2.5](04_toolbar.md#425-resource-load-panel).
 
-When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars placed at their dates; the ordinary bars take the same colours as on the timeline, while the bar of a task with a scheduling issue is drawn in the panel's warning pattern with a small ⚠ mark. Tasks that overlap in time stack into separate tiers within the row, so a resource booked on two tasks at once is visible at a glance.
+When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars on the timeline; the ordinary bars take the same colours as on the timeline, while the bar of a task with a scheduling issue is drawn in the panel's warning pattern with a small ⚠ mark. Bars that overlap in time stack into separate tiers within the row.
+
+What a bar covers depends on **Detail Plan** (of the project or of the task):
+
+- **On**, after planning: the bars show when the resource works on the task. A free day, a weekend, time off or a free shift leaves a gap, so one task can be drawn as several bars; nights and lunch breaks do not break a bar. Each person of a task sees their own days.
+- **Off**: one bar from the start of the task to its end.
+
+A bar also covers the whole task for a **Manual** task, for a resource assigned after the last planning, and when the dates of the task no longer fit the saved detail plan. The panel shows the last planning: time off entered afterwards appears after the next **Reschedule**.
 
 Hover a resource row to see:
 
 - Total assigned tasks
 - Tasks flagged as having issues (e.g. a missing start or end date, or an end before the start)
 
-Hover a task bar to see the task, the resource, and the first and last day of the task. The bars and the days are in your time zone, so a bar of the panel stands right under the bar of the same task on the timeline, and the days are written in the date format of your language.
+Hover a bar to see the task, the resource, and the first and last day of the task. The bars and the days are in your time zone, so a bar of the panel stands under the bar of the same task on the timeline, and the days are written in the date format of your language.
 
 ![Resource Load panel — one row per resource: Anna and Boris each hold a single tier, while Carl's Implementation and Code review overlap in dates and stack into two tiers](images/06_resource_load.png)
 

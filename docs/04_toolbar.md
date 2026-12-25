@@ -59,7 +59,7 @@ Toggles the WBS (Work Breakdown Structure) numbering column. Green when WBS is v
 
 ### 4.2.5 Resource load panel
 
-Shows or hides the **resource load panel** at the bottom of the Gantt — one row per resource, with the resource's task bars laid over time and overlapping tasks stacked into separate tiers, so double-booked work shows at a glance. Two tiers do not always mean two jobs at once: the panel draws the whole bar, and a bar can be longer than its work ([§8.7](08_task_editor.md#a-bar-longer-than-its-work)). Green when shown, gray when hidden. Icon: people.
+Shows or hides the **resource load panel** at the bottom of the Gantt — one row per resource, with the resource's task bars laid over time and overlapping tasks stacked into separate tiers, so double-booked work shows at a glance. With **Detail Plan** on, the panel draws when each resource works, not the whole task ([§6.3](06_settings.md#63-resource-load-panel)). Two tiers do not always mean two jobs at once: they mean that two bars overlap, and a short task inside a longer one may be done before or after its work. Green when shown, gray when hidden. Icon: people.
 
 ### 4.2.6 Edit mode
 

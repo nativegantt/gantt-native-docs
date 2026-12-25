@@ -70,14 +70,16 @@ After a reorder:
 - The WBS column (if on) is recomputed.
 - The project becomes "out of date" — the reschedule-pending indicator (the red exclamation, §4.5.5) appears on the moved row. Click the refresh arrow on the project (§4.5.2) to recompute the schedule.
 
-**The order of the rows is the order of work.** When one person has several tasks that no link orders, and **Load control** keeps the person from doing two at once ([§8.8](08_task_editor.md#88-resources-tab)), the planner takes the tasks from the top row down, phase by phase. Drag a task or a whole phase higher, click the refresh arrow, and the person does it earlier. In a plan from the deadline the planner counts back from the end, so the top row stands last. Tasks planned *As late as possible* are placed from the end too.
+**The order of the rows is the order of work.** When one person has several tasks without links, and **Load control** keeps the person from doing two at once ([§8.8](08_task_editor.md#88-resources-tab)), the planner takes the tasks from the top row down, phase by phase. Drag a task or a whole phase higher, click the refresh arrow, and the person does it earlier. In a plan from the deadline the planner counts back from the end, so the top row stands last. Tasks planned *As late as possible* are placed from the end too, so among them the top row stands last.
 
 A few things come before the order of the rows:
 
-- Links and constraint dates.
+- Links and constraint dates. The planner places a task together with everything that follows it by links, so a linked task from a lower row can take the person's hours before the next row does. When the order between them matters, link them.
 - The star of a task: starred tasks are taken first, in the whole project. Dragging an ordinary task above a starred one moves the row, not the dates.
 
-While nobody has dragged a row or numbered the list, tasks stand by their Odoo sequence, and among equal ones the task created first is higher. Dragging a row, showing the WBS column or printing the PDF numbers the rows as they stand; showing and printing move no row and no date. A task you add to a numbered list has no number yet and stands at the top of its group: drag it to its place.
+While nobody has dragged a row or numbered the list, tasks stand by their Odoo sequence, and among equal ones the task created first is higher. Dragging a row, showing the WBS column or printing the PDF numbers the rows as they stand; showing and printing move no row and no date. A task you add to a numbered list has no number yet: it stands at the top of its group, and the next **Reschedule** takes it first there. Drag it to its place before you reschedule.
+
+A subtask whose parent is archived or belongs to another project stands in the list as a top-level task, because the planner still gives it time.
 
 !["Code review" mid-drag — the source row is outlined and a ghost row "C." follows the cursor below the grid; release at the desired drop position to reorder or indent](images/05_drag_reorder.png)
 

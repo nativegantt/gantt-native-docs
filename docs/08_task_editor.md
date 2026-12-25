@@ -69,6 +69,8 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 
     Microsoft Project by default lets the constraint win; this planner keeps the link.
 
+    The date is compared with the edge of the bar, not with the end of the work. When a link holds the bar until 18:00, *Finish no later than* 16:00 is not kept, even if the people finish the work at 14:00 ([§8.7](#a-bar-longer-than-its-work)).
+
 !!! note "When the people of the task are busy or away"
     A task whose people are booked or on leave on the constraint date takes the nearest free time on the side of the date the constraint allows: with *Finish no earlier than* it moves later, with *Start no later than* earlier. It stays inside the project: when there is no free time between the start of the project and the date, it takes the first free time after it (in a Backward plan, the last free time before the date). The same holds for work that is simply too long to fit between the edge of the project and the date. A date on the first or the last day of the project counts as inside it, whatever its hour. A date you set on another day outside the project is your own choice, and the task goes there.
 
@@ -123,7 +125,9 @@ A Backward plan does the same from the other side with **SS** and **SF** links, 
 
 ### A bar longer than its work
 
-So a bar can be longer than its work: the people finished their shift, are on leave, have a public holiday, are busy with another task or work part of the time (**Load factor** below `1.0`). All the work is done before the moment the link asks for, and the last part of the bar has no work in it. With **Detail Plan** on, the darker parts of the bar on the timeline show when the work is done. The Resource Load panel draws the whole bar, so there the person looks busy until its end.
+So a bar can be longer than its work: the people finished their shift, are on leave, have a public holiday, are busy with another task or work part of the time (**Load factor** below `1.0`). All the work is done before the moment the link asks for, and the last part of the bar has no work in it. With **Detail Plan** on, the darker parts of the bar on the timeline show when the work is done. With it off, the bar is one colour and nothing shows where the work ends.
+
+The Resource Load panel draws the whole bar, so there the person looks busy until its end. The PDF report draws it in one colour, too. In an XML file for MS Project the *Finish* of the task is the end of the bar, and its *Duration* is the work.
 
 For example, the predecessor ends on Wednesday at 16:00 and the person of the **FF** task is on leave from Monday to Friday. The work is done on the Friday before, and the bar reaches Wednesday 16:00. If the task must not be finished that early, use an **FS** link.
 

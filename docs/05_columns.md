@@ -46,7 +46,7 @@ When the column is on, the WBS code appears next to each task name. WBS codes ar
 
 When you reorder tasks (§5.5), the WBS is **recomputed automatically** so the numbering always reflects the current tree shape.
 
-![Grid with WBS column on, showing tree numbering: 1 / 1.3 / 1.1 / 1.2 / 1.2.1 / 2 / 2.1 / 2.2 / 3](images/05_wbs_column.png)
+![Grid with the WBS column on: 1 / 1.1 / 1.2 / 2 / 2.1 / 2.2 from the top row down; Anna takes the tasks in the same order](images/05_wbs_column.png)
 
 ## 5.4 Inline editing
 
@@ -69,6 +69,15 @@ After a reorder:
 
 - The WBS column (if on) is recomputed.
 - The project becomes "out of date" — the reschedule-pending indicator (the red exclamation, §4.5.5) appears on the moved row. Click the refresh arrow on the project (§4.5.2) to recompute the schedule.
+
+**The order of the rows is the order of work.** When one person has several tasks that no link orders, and **Load control** keeps the person from doing two at once ([§8.8](08_task_editor.md#88-resources-tab)), the planner takes the tasks from the top row down, phase by phase. Drag a task or a whole phase higher, click the refresh arrow, and the person does it earlier. In a plan from the deadline the planner counts back from the end, so the top row stands last. Tasks planned *As late as possible* are placed from the end too.
+
+A few things come before the order of the rows:
+
+- Links and constraint dates.
+- The star of a task: starred tasks are taken first, in the whole project. Dragging an ordinary task above a starred one moves the row, not the dates.
+
+A task you have never dragged stands by its Odoo sequence, and among equal ones the task created first is higher. Showing the WBS column or printing the PDF numbers the rows as they stand, so neither moves a row or a date.
 
 !["Code review" mid-drag — the source row is outlined and a ghost row "C." follows the cursor below the grid; release at the desired drop position to reorder or indent](images/05_drag_reorder.png)
 

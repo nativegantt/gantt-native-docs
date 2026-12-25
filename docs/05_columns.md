@@ -77,7 +77,7 @@ A few things come before the order of the rows:
 - Links and constraint dates.
 - The star of a task: starred tasks are taken first, in the whole project. Dragging an ordinary task above a starred one moves the row, not the dates.
 
-A task you have never dragged stands by its Odoo sequence, and among equal ones the task created first is higher. Showing the WBS column or printing the PDF numbers the rows as they stand, so neither moves a row or a date.
+While nobody has dragged a row or numbered the list, tasks stand by their Odoo sequence, and among equal ones the task created first is higher. Dragging a row, showing the WBS column or printing the PDF numbers the rows as they stand; showing and printing move no row and no date. A task you add to a numbered list has no number yet and stands at the top of its group: drag it to its place.
 
 !["Code review" mid-drag — the source row is outlined and a ghost row "C." follows the cursor below the grid; release at the desired drop position to reorder or indent](images/05_drag_reorder.png)
 

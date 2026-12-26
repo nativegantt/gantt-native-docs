@@ -74,7 +74,7 @@ After a reorder:
 
 **When some tasks of the project are hidden from you.** Access rights can leave you with only a part of the list:
 
-- Your task lands right next to the row you dropped it at and does not pass a task you cannot see.
+- Your task lands right next to the row you dropped it at: no hidden task is left between the two.
 - WBS codes count the hidden tasks as well, so your rows can read `2`, `4`, `6`.
 - A subtask whose parent is hidden from you stands in your list as a top-level task. When you move it among the top-level rows, it stays in its parent, and only its place there changes. To take it out, drop it inside a task you can see.
 

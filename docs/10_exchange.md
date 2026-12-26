@@ -71,7 +71,6 @@ After loading, check these:
 - **People.** The *Resources* tab of every task is empty, and Odoo assigns every task to you, because you created it. Choose the assignees and add the resources before you click **Reschedule**: without resources the plan does not know that two tasks need the same person, and may place them side by side.
 - **Visibility.** The new project is open to all internal users, even when the original was open to invited people only. If the plan is confidential, change *Visibility* in the project settings right after loading.
 - **Hours.** Times in the file are read as UTC, and **Save xml** writes them so. A plan saved from Odoo comes back at the same hours. A file from Microsoft Project holds local times, so its tasks are shown shifted by your time zone: 08:00 in the file becomes 10:00 for a user in Riga in winter.
-- **Tags in another database.** When you load a file into a different Odoo database that already has a tag with the same name, the tasks can get another tag, or the loading can stop with an error. Remove the tags before saving a project for another database.
 
 ## 10.5 Done, started and cancelled tasks
 

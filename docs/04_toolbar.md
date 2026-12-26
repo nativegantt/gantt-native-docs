@@ -202,6 +202,10 @@ The tree is there when you open the tasks of a project, with the **Open Tasks** 
 
 A task you have **closed** stays on the schedule as a **gray, italic row** while it still has open subtasks. It is kept only to hold those open subtasks in their place; you cannot move or resize it on the timeline. Once every subtask below it is closed too, the row disappears from the Open Tasks view.
 
+Remove the **Open Tasks** filter to see the whole project: done and cancelled tasks come back to their places in the tree, each as a gray, italic row. Without the filter you can drag these rows like any other, and change the dates of a closed Manual task on the timeline.
+
+![The whole project without the Open Tasks filter: done tasks and a cancelled one stand in their places as gray, italic rows between the open ones](images/04_closed_rows.png)
+
 ![A closed parent task with open subtasks shown as a gray, italic anchor row that holds its open children in place](images/04_tree_anchor.png)
 
 ![Highlighted chevron toggle next to "Phase 1: Backend" — click it to collapse the branch (or to expand a collapsed one)](images/04_expand_collapse.png)

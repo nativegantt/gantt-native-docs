@@ -85,7 +85,7 @@ A few things come before the order of the rows:
 - Links and constraint dates. The planner places a task together with everything that follows it by links, so a linked task from a lower row can take the person's hours before the next row does. When the order between them matters, link them.
 - The star of a task: starred tasks are taken first, in the whole project. Dragging an ordinary task above a starred one moves the row, not the dates.
 
-While nobody has dragged a row or numbered the list, tasks stand by their Odoo sequence, and among equal ones the task created first is higher. Dragging a row, showing the WBS column or printing the PDF numbers the rows as they stand; showing and printing move no row and no date. A task you add to a numbered list has no number yet: it stands at the top of its group, and the next **Reschedule** takes it first there. Drag it to its place before you reschedule.
+While nobody has dragged a row or numbered the list, tasks stand by their Odoo sequence, and among equal ones the task created first is higher. Dragging a row or showing the WBS column numbers the rows as they stand; showing the column moves no row and no date. A task you add to a numbered list has no number yet: it stands at the top of its group, and the next **Reschedule** takes it first there. Drag it to its place before you reschedule.
 
 A subtask whose parent is archived or belongs to another project stands in the list as a top-level task, because the planner still gives it time.
 

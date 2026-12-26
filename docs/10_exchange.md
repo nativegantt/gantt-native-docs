@@ -61,16 +61,19 @@ A lag given in percent becomes a lag in time; how it is counted is described in 
 | Constraint type and date | Timesheets |
 | Milestones | Archived tasks |
 | Links between the tasks of the project, with type and lag | Links to tasks of other projects |
-| Stage, tags, colour of the bar | Visibility and time zone of the project |
-| Start and end of the project, direction of planning | |
+| Stage, tags, colour of the bar | Visibility of the project |
+| Start and end of the project, direction of planning, time zone | |
 
-Stages, tags and colours are additions of Native Gantt to the format. A file saved by Microsoft Project does not have them.
+Stages, tags, colours and the name of the time zone are additions of Native Gantt to the format. A file saved by Microsoft Project does not have them.
 
 After loading, check these:
 
 - **People.** The *Resources* tab of every task is empty, and Odoo assigns every task to you, because you created it. Choose the assignees and add the resources before you click **Reschedule**: without resources the plan does not know that two tasks need the same person, and may place them side by side.
 - **Visibility.** The new project is open to all internal users, even when the original was open to invited people only. If the plan is confidential, change *Visibility* in the project settings right after loading.
-- **Hours.** Times in the file are read as UTC, and **Save xml** writes them so. A plan saved from Odoo comes back at the same hours. A file from Microsoft Project holds local times, so its tasks are shown shifted by your time zone: 08:00 in the file becomes 10:00 for a user in Riga in winter.
+- **Hours.** 08:00 in the file is 08:00 in the plan. A file from Microsoft Project names no time zone, so its hours are read in the time zone of the new project, which is yours; when your user has none, that of the working schedule, or on Odoo 20 that of the company. A file saved from Odoo names the time zone of its project, and the new project gets it: a plan saved in Riga and loaded in New York keeps its moments and its time zone.
+
+!!! warning "Update both sides"
+    When you move plans between two Odoo databases, update `project_native_exchange` in both. An older version reads the hours of a new file as UTC and shifts the tasks by the time zone. A file saved by an older version still loads at its right hours.
 
 ## 10.5 Done, started and cancelled tasks
 

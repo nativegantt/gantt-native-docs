@@ -70,6 +70,14 @@ After a reorder:
 - The WBS column (if on) is recomputed.
 - The project becomes "out of date" — the reschedule-pending indicator (the red exclamation, §4.5.5) appears on the moved row. Click the refresh arrow on the project (§4.5.2) to recompute the schedule.
 
+**Who can move a row.** You can drag any task you are allowed to edit. To drop it inside another task, you need the right to edit that task too. The rows around it only shift, so it does not matter whether you may edit them. If you do not have the right to make the move, Odoo shows an *Access Error* and the row goes back to where it was.
+
+**When some tasks of the project are hidden from you.** Access rights can leave you with only a part of the list:
+
+- Your task lands right next to the row you dropped it at and does not pass a task you cannot see.
+- WBS codes count the hidden tasks as well, so your rows can read `2`, `4`, `6`.
+- A subtask whose parent is hidden from you stands in your list as a top-level task. When you move it among the top-level rows, it stays in its parent, and only its place there changes. To take it out, drop it inside a task you can see.
+
 **The order of the rows is the order of work.** When one person has several tasks without links, and **Load control** keeps the person from doing two at once ([§8.8](08_task_editor.md#88-resources-tab)), the planner takes the tasks from the top row down, phase by phase. Drag a task or a whole phase higher, click the refresh arrow, and the person does it earlier. In a plan from the deadline the planner counts back from the end, so the top row stands last. Tasks planned *As late as possible* are placed from the end too, so among them the top row stands last.
 
 A few things come before the order of the rows:

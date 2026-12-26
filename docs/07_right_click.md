@@ -31,7 +31,7 @@ Drag a row in the grid. The drop position decides what happens:
 - **Drop inside another task** → the dragged task becomes a subtask (indent).
 - **Drop just above or below another task** → the dragged task is reordered at the target's level (outdent or peer reorder).
 
-The WBS column is recomputed and the project is marked for reschedule. At the next **Reschedule** a person with several tasks takes them in the new order of the rows. Full details: [§5.5](05_columns.md#55-reordering-rows-by-drag).
+The WBS column is recomputed and the project is marked for reschedule. At the next **Reschedule** a person with several tasks takes them in the new order of the rows. Who can move a row and other details: [§5.5](05_columns.md#55-reordering-rows-by-drag).
 
 ## 7.4 Mark a task as a milestone
 

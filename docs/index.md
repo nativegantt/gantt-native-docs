@@ -1,6 +1,6 @@
 # Native Gantt for Odoo
 
-User manual for the Native Gantt suite for Odoo 18:
+User manual for the Native Gantt suite for Odoo 18, 19 and 20:
 
 - **`web_gantt_native`** — Gantt UI framework (paid, the engine).
 - **`project_native`** — Gantt view adapter for Odoo Project.

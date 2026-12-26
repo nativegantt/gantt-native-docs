@@ -2,7 +2,7 @@
 
 ## 1.1 What is Native Gantt?
 
-Native Gantt is a Gantt-chart suite for Odoo 18. The core engine is `web_gantt_native`, a generic Gantt UI framework. Around it sits a set of small adapter modules that plug the engine into specific Odoo apps (Project, MRP, Leave, etc.).
+Native Gantt is a Gantt-chart suite for Odoo 18, 19 and 20. The core engine is `web_gantt_native`, a generic Gantt UI framework. Around it sits a set of small adapter modules that plug the engine into specific Odoo apps (Project, MRP, Leave, etc.).
 
 ## 1.2 Which modules are paid and which are free?
 

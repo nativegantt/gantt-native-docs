@@ -58,7 +58,7 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 | **Must finish on** | The task finishes exactly on the constraint date |
 
 !!! note "Where a task planned as late as possible stands"
-    In a Forward plan the task moves towards the end of the plan, or towards the *Ending Date* when you set a later one yourself. Its successors move along, but only as far as they still finish by that end. A successor that does not move holds the task back: it ends before a *Manual* task starts, before a task of another project starts, and by the date of a successor that has *Start no earlier than* or *Must start on*.
+    In a Forward plan the task moves towards the end of the plan, or towards the *Ending Date* when you set a later one yourself. Its successors move along, but only as far as they still finish by that end. A successor that does not move holds the task back: it ends before a *Manual* task starts, before a task of another project starts, and by the date of a successor that has *Start no earlier than* or *Must start on*. When the task of another project is linked further down the chain, and moving the task later would break that link or break it by more, the task keeps its early dates.
 
     Hours for which its resource is already booked are skipped, and the task never starts before its predecessors allow. When booked resources leave no room for its successors, the task may stay at its earliest place. A task without any link stays there too: there is nothing it could be late for.
 
@@ -143,7 +143,7 @@ A milestone has no work and needs no shift: it stands exactly at the moment of t
 
 ### Links with a task of another project
 
-The other task keeps its dates, and the link holds by the clock, as described above.
+The other task keeps its dates, and the link holds by the clock, as described above. The plan moves only the tasks of the project it builds. When the link leads **from** another project, the task of this project waits for it, or the plan is refused ([§9.1](09_planner_refusals.md#91-before-planning-starts)). When the link leads **to** another project (in a Backward plan, **from** it) and the dates do not fit, the plan is built and a yellow notice says so ([§9.4](09_planner_refusals.md#a-link-to-a-task-outside-the-project)).
 
 ### Links with an archived task
 
@@ -173,9 +173,11 @@ The Resources tab assigns people (or generic resources) to the task:
 - **Load factor** — how much of the resource's capacity this task takes. `1.0` = full-time, `0.5` = half-time, `0.25` = quarter-time. Values above `1.0` are valid. The share must be greater than zero; an assignment saved with `0` by an older version is named by Reschedule — its refusal says which task and which resource hold it. A share below `1.0` is taken from the hours the resource works that day, after its time off: for a resource working 08:00-16:00 with a share of `0.5`, an Auto task takes 2 hours on a day with an afternoon leave and on a day with a morning leave alike. A share above `1.0` does not lengthen the working day: an Auto task stays inside the resource's working hours, and the hours that would run past the end of the shift carry over to the following working windows — after a reschedule such a task can end later than its duration alone suggests.
 - **Resource type** — the kind of resource (user, equipment, etc., from standard Odoo resources).
 - **Load control** — how the auto-scheduler treats this assignment:
-    - **No** — bookings of other tasks are not looked at; the resource may work on two tasks at once. Leaves of its schedule and of the resource still count.
-    - **In project** — the resource is never booked by two tasks of the same project at once.
-    - **Everywhere** — the resource is never booked by two tasks at once, in any project.
+    - **No** — this assignment holds nobody and waits for nobody. The planner places the task without looking at the other tasks of the resource, and no other task, in this project or another, waits for its hours. The resource may work on both at once. Leaves of its schedule and of the resource still count.
+    - **In project** — when it places this task, the planner keeps clear of the other tasks of the resource in the same project.
+    - **Everywhere** — when it places this task, the planner keeps clear of the other tasks of the resource in any project.
+
+    The hours of a task set to **In project** or **Everywhere** are taken: tasks that look at them, as listed above, are planned around them. Another project sees these hours only when **Detail Plan** is on for the project of the task or for the task itself. A change of Load control reaches another project at its next **Reschedule**.
 
     For the tasks the planner places, the check holds whichever way a link pulls a task into place, finish-to-finish links included.
 

@@ -50,6 +50,14 @@ A *Manual* task keeps the dates you pinned ([§8.3](08_task_editor.md#83-schedul
 
 To clear it, move the Manual task, or change the dates or the constraint of the task before it, then click **Reschedule** again. When no link is left unkept, the green *Planning Complete* notice appears as before. The notice is not stored on the task and does not come back by itself. This holds for links to tasks of other projects too. A link between two Manual tasks is not checked: both dates are yours.
 
+### A link to a task outside the project
+
+A plan moves only the tasks of its own project. A link that leads from a task of the project to a task outside it (in a Backward plan, from a task outside it to a task of the project) therefore does not move the other task. When the finished plan breaks such a link, the plan is still built and saved, and a yellow notice titled **Links to other projects not kept** lists one line for each link: the task of this project, the date it got, the other task, the date the link needs, and how much they miss by. When you have no access to the other task, the line names only your task: it shows neither the other name nor any date.
+
+A link between two *Manual* tasks is not checked, and neither is a link into a task that is done. Five links are shown; if there are more, the list ends with a line *…and N more*. When the same plan also has other links or dates that are not kept, one notice titled **Some dates and links not kept** lists them all.
+
+To clear it, move the other task, change the dates, the duration or the people of the task of this project, or delete the link on the *Predecessor* tab, then click **Reschedule** again.
+
 ## 9.5 The plan is built, but a constraint date is not kept
 
 The plan is built and saved, but some tasks could not take the date of their constraint ([§8.5](08_task_editor.md#85-constraints)). A yellow notice titled **Constraint dates not kept** lists one line for each such task: the task, the constraint and its date, and one reason.

@@ -147,6 +147,26 @@ Icon: a green **refresh arrow**.
 
 Available on the row of a project. The group of tasks that have no project has no Reschedule icon (and no export icon), because a plan is built for a project; its plus icon still adds a task, and the task is created without a project. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. If a Manual task stands earlier than its link allows, the plan is still built and a yellow notice lists the links that are not kept ([§9.4](09_planner_refusals.md#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept)). On failure, the notification says why the plan was not built, and the dates of the tasks and of the project stay as they were. Chapter 9 lists each message and what to do about it; fix the cause and click Reschedule again.
 
+#### Done, cancelled and template tasks
+
+Reschedule plans the work that is still ahead. What it does with the rest depends on the status of the task:
+
+| Task | What the plan does with it |
+|---|---|
+| **Done**, with a start and an end | Leaves it on its dates. Its people are busy in the hours of the task, and the tasks linked after it count from its end. A link that its own dates break is not reported |
+| **Done**, without dates | Leaves it out |
+| **Cancelled** | Leaves it out, like an archived task: it holds no hours and no links, and it does not move the end of the project or the critical path. Its dates are not changed |
+| A task template and its subtasks (Odoo 19 and 20) | Leaves them out |
+| Tasks of a project template (Odoo 19 and 20) | The template is planned by itself; its hours keep nobody busy in other projects |
+
+A Done task that still has open subtasks is a group like any other: its dates come from its subtasks. A Done task dated more than ten years away from the start of the project (from its end, in a Backward plan) is left out, and its dates are not changed. Set a task back to an open status and the next **Reschedule** plans it again.
+
+A task finished ahead of time keeps its people until its end date, because Native does not know when the work really stopped. To free them, shorten the task to the day it was finished and click **Reschedule**. A task linked after a Done task that ends in the future waits for that date.
+
+If you change the people of a Done task or their load factor, the next **Reschedule** books the new assignment within the dates of the task. If you shorten it, the hours outside the new dates are freed; if you make it longer, its people are booked for the new dates.
+
+Done and cancelled tasks are hidden while the **Open Tasks** filter is on; remove the filter to see them.
+
 ### 4.5.3 Open task form
 
 Click the **task name** in the grid. The standard Odoo task form opens — same form a user would see in the list view. All Gantt-specific fields (plan duration, schedule mode, constraints) are on the form's *Gantt View* tab.

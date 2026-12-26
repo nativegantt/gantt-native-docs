@@ -79,7 +79,7 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 ## 8.6 Other Gantt View options
 
 - **Is Milestone** — marks the task as a milestone: an Auto task without subtasks then takes no time in the plan, and its *Plan Duration* is hidden. See [§7.4](07_right_click.md#74-mark-a-task-as-a-milestone).
-- **Show on Gantt** — when off, the task is hidden from the Gantt view (still exists in the project, just not drawn). Useful for backlog or cancelled tasks you don't want to delete.
+- **Task name on gantt** — writes the name of the task on its bar.
 - **Custom colour** — tick *Set Color* and pick a colour. The bar will use this colour instead of the default project colour.
 - **WBS code** — read-only; computed from the task's position in the tree (see [§5.3](05_columns.md#53-wbs-column)).
 
@@ -148,6 +148,10 @@ The other task keeps its dates, and the link holds by the clock, as described ab
 ### Links with an archived task
 
 An archived task is not part of the plan. Its links hold nothing: the tasks after it are planned as if the link were not there, and no notice names it. The link itself stays and works again when you unarchive the task and click **Reschedule**. The people of an archived task are free for other tasks after the next **Reschedule** of its project.
+
+### Links with a cancelled task
+
+A cancelled task is not part of the plan, so its links hold nothing, as with an archived one: the tasks after it do not wait for the tasks before it through it. See [§4.5.2](04_toolbar.md#done-cancelled-and-template-tasks).
 
 ### Lag
 

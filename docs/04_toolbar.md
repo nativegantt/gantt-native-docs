@@ -67,7 +67,7 @@ Switches the grid between **Info mode** (read-only, icons) and **Edit mode** (in
 
 ### 4.2.7 Tree view indicator
 
-The sitemap icon is green while rows are shown as a tree and red while they are a flat list. Point at it to read why:
+The sitemap icon is green while rows are shown as a tree and red while they are a flat list. Point at it or click it to read why:
 
 - **In the Gantt of tasks** the tree is shown for one project, grouped by project, with no filter other than **Open Tasks**. *Tasks → All Tasks* is always a flat list; open a project to see its tree and move its rows.
 - **In the other Gantt views** (work orders, time off, projects, resources, the detail plan) the order of the rows is not kept, so they are always a flat list and cannot be moved.

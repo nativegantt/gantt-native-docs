@@ -33,7 +33,7 @@ The Options panel is a row of icon toggles. Each toggle remembers its state betw
 | 5 | WBS column show / hide | [§4.2.4](#424-wbs-column-show-hide) |
 | 6 | Resource load panel | [§4.2.5](#425-resource-load-panel) |
 | 7 | Edit mode | [§4.2.6](#426-edit-mode) |
-| 8 | Tree view warning | [§4.2.7](#427-tree-view-warning) |
+| 8 | Tree view indicator | [§4.2.7](#427-tree-view-indicator) |
 
 ### 4.2.1 Week type
 
@@ -65,9 +65,14 @@ Shows or hides the **resource load panel** at the bottom of the Gantt — one ro
 
 Switches the grid between **Info mode** (read-only, icons) and **Edit mode** (inline editing of every editable column without opening a form). Green when Edit mode is on. Icon: a pencil.
 
-### 4.2.7 Tree view warning
+### 4.2.7 Tree view indicator
 
-When the search filter truncates the task tree (some tasks are filtered out), the sitemap icon turns red. Clicking it shows a notice asking to relax the filters to see the full tree.
+The sitemap icon is green while rows are shown as a tree and red while they are a flat list. Point at it to read why:
+
+- **In the Gantt of tasks** the tree is shown for one project, grouped by project, with no filter other than **Open Tasks**. *Tasks → All Tasks* is always a flat list; open a project to see its tree and move its rows.
+- **In the other Gantt views** (work orders, time off, projects, resources, the detail plan) the order of the rows is not kept, so they are always a flat list and cannot be moved.
+
+The hand cursor appears only over a row that can be moved.
 
 ### 4.2.8 Export to file
 

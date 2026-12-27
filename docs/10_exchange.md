@@ -50,6 +50,8 @@ Messages next to **Errors** do not mean that the loading failed: the project is 
 | *Link from task 2 to task 5: task 2 is a summary task, and a link from a summary task cannot be made; the link is skipped.* | Link the next task to the subtask it really waits for ([§8.7](08_task_editor.md#links-of-a-task-with-subtasks)). The numbers are the task IDs in the file (*UID*), not row numbers |
 | *… a percent lag needs the Duration of task …, which the file does not give; the link is kept with a zero lag.* | Set the lag of that link by hand |
 
+When a value in the file cannot be read, for example *N/A* in *PercentComplete*, nothing is loaded and no project is created. The message names the field, the task and the value: *The file was not loaded: PercentComplete of the task "Fence" (UID 5) is "N/A", and this value cannot be read.* Correct the task in the program the file comes from, save the file and load it again.
+
 A lag given in percent becomes a lag in time; how it is counted is described in [§8.7, Lag](08_task_editor.md#lag).
 
 ## 10.4 What is carried over

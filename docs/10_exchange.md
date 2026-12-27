@@ -34,7 +34,7 @@ The file holds the tasks you can read, in the order and at the levels of the pro
 
 ## 10.3 Load a file
 
-1. Open **Exchange → Load xml** and choose the file under **XML File**.
+1. Open **Exchange → Load xml** and choose the file under **XML File**. Only XML can be loaded: if you have an *.mpp* file, open it in Microsoft Project and save it with **File → Save As → XML**.
 2. If you want to check the file first, click **Parse File**. The *Project* tab then shows the name, the direction of planning and the dates that were read. Nothing is created yet.
 3. Click **Import**. The new project appears as a link next to **Project**; click it to open the project.
 

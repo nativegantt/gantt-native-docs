@@ -105,6 +105,27 @@ The planner starts from an *anchor* date: the project's start date for a Forward
 
 The message names the field, the value and the allowed range.
 
+### Copying a project
+
+**Duplicate** in the actions menu of a project gives you the same plan from another start: the copy starts today. On Odoo 19 and 20 a project created from a project template is copied the same way and starts on the day you choose in the wizard.
+
+| In the copy | What you get |
+|---|---|
+| Links between tasks | The same, with their type and lag. A link from a task of another project is not copied |
+| Resources | The same people, with their load factor and *Load control* |
+| Order of the rows | As in the source |
+| Dates of tasks, constraint dates | Moved by as many days as the start of the project moved. The hour stays the same on the clock of the project, also when the clocks change in between |
+| *Ending Date* | Moved the same way when you set it yourself, and always in a **Backward** project. Otherwise the plan of the copy writes its own |
+| Done tasks | Open again |
+
+Press **Reschedule** in the copy to plan it. To start it on another day, change the start of the project first, then check the constraint dates and the *Manual* tasks: changing the start does not move them. When the copy starts on another day of the week than the source, a *Manual* task may land on a weekend.
+
+A constraint date, or the dates of a *Manual* task, more than ten years away from the start of the copy (from its end in a **Backward** project) stay behind: the task is copied without them.
+
+The people of the copy are booked by it like by any other project: other projects see their hours after the copy is planned.
+
+**Duplicate** of a single task or of a task with subtasks keeps its dates and stands beside the source. It waits for the same tasks as the source; nothing waits for the copy. On Odoo 19 and 20 a task created from a task template starts anew instead of standing on the dates of the template.
+
 ## 6.5.2 Resource assignments list
 
 **Project → Resource → Resource Task Link** lists every assignment of a resource to a task, with the resource, its calendar, the task, the start, the end and the duration. It opens as a list, a form or a Gantt grouped by resource, and shows the assignments of active tasks by default. Any user who can work in the Project app can open it.

@@ -166,6 +166,8 @@ Reschedule plans the work that is still ahead. What it does with the rest depend
 
 A Done task that still has open subtasks is a group like any other: its dates come from its subtasks. A Done task dated more than ten years away from the start of the project (from its end, in a Backward plan) is left out, and its dates are not changed. Set a task back to an open status and the next **Reschedule** plans it again.
 
+A task the planner placed before it was done keeps the hours it was given: time off or another schedule entered later does not change them.
+
 A task finished ahead of time keeps its people until its end date, because Native does not know when the work really stopped. To free them, shorten the task to the day it was finished and click **Reschedule**. A task linked after a Done task that ends in the future waits for that date.
 
 If you change the people of a Done task or their load factor, the next **Reschedule** books the new assignment within the dates of the task. If you shorten it, the hours outside the new dates are freed; if you make it longer, its people are booked for the new dates.

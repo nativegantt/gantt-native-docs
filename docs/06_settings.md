@@ -101,6 +101,7 @@ The planner starts from an *anchor* date: the project's start date for a Forward
 - The anchor must lie between 01.01.1970 and 3650 days (about ten years) from today.
 - An *Ending Date* you set yourself is held to that range too: an end outside it refuses the plan, naming the field and the date. The end a Forward plan writes is its own output: the plan places the tasks first and records where they end, even past the range, and the next plan reads that end without refusing — it replaces it at the next Reschedule, like any other end the plan owns.
 - A constraint date (for constraint types that use one) and the dates of a Manual task must lie within 3650 days either side of the anchor. A project without an anchor measures from today.
+- The start and the end of any task, an Auto one too, are refused before 1960 and more than twenty years from today, whether you type them, import them or send them from another program. The planner itself may place a task of a long chain further, and such a task can still be edited.
 
 The message names the field, the value and the allowed range.
 

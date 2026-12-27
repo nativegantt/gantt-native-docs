@@ -30,6 +30,8 @@ The first decision on the Gantt View tab is **Schedule mode**:
 
 Mix freely: one project can have most tasks on Auto and a few key dates pinned Manual (e.g. an external delivery). The scheduler honours the Manual tasks as anchors and schedules everything else around them.
 
+A task the planner has placed keeps its working hours when you switch it to Manual: its people stay busy in the hours the last plan gave it, and the free part of the bar stays free. Time off entered later is taken out of these hours. When you change its dates, its load factor or the schedule its hours no longer fit, and for a Manual task the planner never placed, the people are busy in all the working time of the bar, by their load factor.
+
 A Manual task without dates holds nothing. When all the predecessors of an Auto task are such tasks, the plan places it as if it had none: at the start of the project in a Forward plan.
 
 ## 8.4 Duration fields

@@ -86,3 +86,4 @@ To clear it, link the subtask that really has to wait, or change the type of the
 
 An archived task is not part of the plan, so the plan does not wait for it ([§8.7](08_task_editor.md#links-with-an-archived-task)). When a task that waited for an archived one now stands earlier than the link allowed, the plan is built and a yellow notice titled **Links to archived tasks not kept** names both tasks and says by how much the dates miss. A link the dates still keep is not listed. When you have no access to the archived task, the line does not name it. To clear the notice, restore the archived task or remove the link, then click **Reschedule** again. When the same plan also leaves other links or constraint dates unkept, one notice titled **Some dates and links not kept** lists them all.
 
+![The notice after Reschedule when a task stands earlier than its link with an archived task allows](images/09_archived_links_notice.png)

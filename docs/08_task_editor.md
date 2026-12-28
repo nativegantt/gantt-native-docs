@@ -149,7 +149,7 @@ The other task keeps its dates, and the link holds by the clock, as described ab
 
 ### Links with an archived task
 
-An archived task is not part of the plan. Its links hold nothing: the tasks after it are planned as if the link were not there, and no notice names it. The link itself stays and works again when you unarchive the task and click **Reschedule**. The people of an archived task are free for other tasks after the next **Reschedule** of its project.
+An archived task is not part of the plan. Its links hold nothing: the tasks after it are planned as if the link were not there. When an Auto task that waited for it now stands earlier than the link allows, **Reschedule** says so in a notice ([§9.7](09_planner_refusals.md#97-the-plan-is-built-but-a-link-with-an-archived-task-is-not-kept)). The link itself stays and works again when you unarchive the task and click **Reschedule**. The people of an archived task are free for other tasks after the next **Reschedule** of its project.
 
 ### Links with a cancelled task
 

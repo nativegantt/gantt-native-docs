@@ -4,7 +4,7 @@ Clicking **Reschedule** ([§4.5.2](04_toolbar.md#452-reschedule)) either builds 
 
 ![From the Reschedule click to the outcome: a refusal that leaves every date as it was, a saved plan, or a saved plan with a Critical path not computed notice](images/09_planner_flow.png)
 
-A plan can also be built while something around it could not be kept or computed. That is a warning, not a refusal: see [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not), [§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept), [§9.5](#95-the-plan-is-built-but-a-constraint-date-is-not-kept) and [§9.6](#96-the-plan-is-built-but-a-link-of-a-task-with-subtasks-is-not-kept).
+A plan can also be built while something around it could not be kept or computed. That is a warning, not a refusal. A long notice scrolls inside its box, so the end of a long list stays within reach. See [§9.3](#93-the-plan-is-built-but-the-critical-path-is-not), [§9.4](#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept), [§9.5](#95-the-plan-is-built-but-a-constraint-date-is-not-kept), [§9.6](#96-the-plan-is-built-but-a-link-of-a-task-with-subtasks-is-not-kept) and [§9.7](#97-the-plan-is-built-but-a-link-with-an-archived-task-is-not-kept).
 
 ## 9.1 Before planning starts
 
@@ -81,3 +81,8 @@ Some links speak of the start or the end of a whole group of subtasks ([§8.7](0
 ![The notice after Reschedule when a link needs the whole group of subtasks to end later than it does](images/09_group_links_notice.png)
 
 To clear it, link the subtask that really has to wait, or change the type of the link, then click **Reschedule** again; a link between a task and its own parent has to be deleted. When the same plan also breaks links to Manual tasks or misses constraint dates, one notice titled **Some dates and links not kept** lists them all.
+
+## 9.7 The plan is built, but a link with an archived task is not kept
+
+An archived task is not part of the plan, so the plan does not wait for it ([§8.7](08_task_editor.md#links-with-an-archived-task)). When a task that waited for an archived one now stands earlier than the link allowed, the plan is built and a yellow notice titled **Links to archived tasks not kept** names both tasks and says by how much the dates miss. A link the dates still keep is not listed. When you have no access to the archived task, the line does not name it. To clear the notice, restore the archived task or remove the link, then click **Reschedule** again. When the same plan also leaves other links or constraint dates unkept, one notice titled **Some dates and links not kept** lists them all.
+

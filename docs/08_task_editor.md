@@ -179,7 +179,7 @@ The Resources tab assigns people (or generic resources) to the task:
     - **In project** — when it places this task, the planner keeps clear of the other tasks of the resource in the same project.
     - **Everywhere** — when it places this task, the planner keeps clear of the other tasks of the resource in any project.
 
-    The hours of a task set to **In project** or **Everywhere** are taken: tasks that look at them, as listed above, are planned around them. Another project sees these hours only when **Detail Plan** is on for the project of the task or for the task itself. A change of Load control reaches another project at its next **Reschedule**. On the Resource Task Link Gantt a project user sees the hours of tasks they cannot open as grey days on the person's row; grey hours can also come from a project the planner does not keep clear of, because **Detail Plan** is off there.
+    The hours of a task set to **In project** or **Everywhere** are taken: tasks that look at them, as listed above, are planned around them. Another project sees these hours only when **Detail Plan** is on for the project of the task or for the task itself. A change of Load control reaches another project at its next **Reschedule**. On the Resource Task Link Gantt a project user sees the hours of tasks they cannot open as grey days on the person's row; grey hours can also come from a project the planner does not keep clear of, because **Detail Plan** is off there. For a person without **Working Time** the grey days show the hours by the clock, 24 h for a full day, as the planner places such a person's tasks.
 
     For the tasks the planner places, the check holds whichever way a link pulls a task into place, finish-to-finish links included.
 

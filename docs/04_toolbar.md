@@ -86,6 +86,8 @@ A button group sitting next to the Options panel.
 
 Jumps the timeline to today's date and centers the viewport on it.
 
+The chart also opens on today when today falls inside the plan. When the plan is over or has not started yet, it opens on the first open task; when every task is done, on the last bar.
+
 ### 4.3.2 Intra-day zoom: 1H / 2H / 4H / 8H
 
 Zooms the timeline so each cell represents 1, 2, 4, or 8 hours. Use these for plans where individual workdays matter and tasks are scheduled to specific hours.
@@ -109,6 +111,10 @@ The active zoom level is highlighted in the button group.
 | 7 | Month | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
 | 8 | Weeks | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
 | 9 | Quarter | [§4.3.3](#433-over-day-zoom-days-month-weeks-quarter) |
+
+### 4.3.4 What the chart keeps in view
+
+The date in the middle of the screen stays there when you change the filter or the zoom, when you reschedule, and when you come back from a task form. If the new filter leaves that date outside the plan, the chart stands at its nearest end and returns to the date when the filter goes.
 
 ## 4.4 Search bar
 

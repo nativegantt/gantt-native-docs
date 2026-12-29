@@ -122,7 +122,7 @@ The right half of the toolbar is the **standard Odoo search bar**:
 
 - **Search** — type to filter tasks by name (and any other indexed search field configured for the task model).
 - **Filters** — predefined filters (Open, In Progress, Late, etc.) configured in the Odoo project module.
-- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid, and its groups stand in the order of the Odoo list grouped the same way. When the first Group By is a date field, you can group by day, week, month, quarter or year (month when none is named): one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
+- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid, and its groups stand in the order of the Odoo list grouped the same way. Priority is the exception: the list of tasks puts High first, the Gantt does not. When the first Group By is a date field, you can group by day, week, month, quarter or year (month when none is named): one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
 - **Favorites** — saved searches.
 
 ![Tasks grouped by the month of the deadline: one group row per month in date order, with the tasks that have no deadline in a None group at the end](images/04_group_by_date.png)

@@ -19,7 +19,7 @@ This chapter shows how to do common task operations — add, indent, delete, fil
 
 Click the **plus icon** on the row where you want to add a task:
 
-- On a **project / group row** — adds a new task in that project.
+- On a **group row** — adds a new task with the field of that group filled in, for example the project or the stage.
 - On a **task row** — adds a subtask of that task.
 
 Full details and pre-filled fields: [§4.5.1](04_toolbar.md#451-add-task-subtask).

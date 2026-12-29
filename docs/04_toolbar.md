@@ -122,7 +122,7 @@ The right half of the toolbar is the **standard Odoo search bar**:
 
 - **Search** — type to filter tasks by name (and any other indexed search field configured for the task model).
 - **Filters** — predefined filters (Open, In Progress, Late, etc.) configured in the Odoo project module.
-- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid. When the first Group By is a date field, you can group by day, week, month, quarter or year (month when none is named): one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
+- **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid, and its groups stand in the order of the Odoo list grouped the same way. When the first Group By is a date field, you can group by day, week, month, quarter or year (month when none is named): one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
 - **Favorites** — saved searches.
 
 ![Tasks grouped by the month of the deadline: one group row per month in date order, with the tasks that have no deadline in a None group at the end](images/04_group_by_date.png)
@@ -147,7 +147,7 @@ Each row in the grid exposes a set of inline icons. The icons available depend o
 
 Icon: a green **plus**.
 
-- On a **project / group row** — creates a new task in that project. The task form opens with the project pre-filled.
+- On a **group row** — creates a new task in that group. The task form opens with the field of the group pre-filled: the project on a project row, the stage in a Gantt grouped by stage, and so on. With several levels of grouping, the groups above the row are filled in too.
 - On a **task row** — creates a subtask of that task. The form opens with the parent task pre-filled.
 
 Save the form and the Gantt refreshes automatically.

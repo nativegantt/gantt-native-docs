@@ -70,7 +70,7 @@ After a reorder:
 - The WBS column (if on) is recomputed.
 - The project becomes "out of date" — the reschedule-pending indicator (the red exclamation, §4.5.5) appears on the moved row. Click the refresh arrow on the project (§4.5.2) to recompute the schedule.
 
-**Who can move a row.** You can drag any task you are allowed to edit. To drop it inside another task, you need the right to edit that task too. The rows around it only shift, so it does not matter whether you may edit them. If you do not have the right to make the move, Odoo shows an *Access Error* and the row goes back to where it was.
+**Who can move a row.** You can drag any task you are allowed to edit. To drop it inside another task, you need the right to edit that task too. The rows around it only shift, so it does not matter whether you may edit them. If you do not have the right to make the move, Odoo shows an *Access Error* and the row goes back to where it was. The row also goes back, with a message, when you drop a task of a project's own task list onto a task of another project: change the project on the task form first, then drop the row.
 
 **When some tasks of the project are hidden from you.** Access rights can leave you with only a part of the list:
 

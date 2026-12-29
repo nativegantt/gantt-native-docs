@@ -134,6 +134,10 @@ The people of the copy are booked by it like by any other project: other project
 
 ![The Resource Task Link list: one row per assignment with resource, calendar, task, start, end and duration](images/06_resource_task_link.png)
 
+On the Gantt of this screen each row is a person with the tasks you can open. The hours the person is booked in tasks you cannot open show as grey days on the same row, with the number of hours in the tooltip; no task and no project is named. A project administrator sees those tasks by name and has no grey days. What the hours count is told in [§8.8](08_task_editor.md#88-resources-tab).
+
+![The Gantt of Resource Task Link for a project user: the person has one open task as a bar, and grey days with the hours booked in tasks the user cannot open](images/06_busy_days.png)
+
 ## 6.5.3 Company holidays and time off
 
 The planner leaves out the days that Odoo records as time off: a holiday of the company and the time off of a person. A task does not run through such a day, and the tasks that follow it move later.

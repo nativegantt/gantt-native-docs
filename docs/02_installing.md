@@ -78,6 +78,8 @@ If the Gantt button does not appear, check:
 
 Uninstall a Native module from the **Apps** menu like any other. The Odoo pages it added the Gantt to stay open and get back the views Odoo declares for them, in Odoo's own order; the view you land on is the one you had before Native. An action whose list of views you changed yourself only loses the Gantt.
 
+![The Tasks page of a project after Native is uninstalled: the views of Odoo in the switcher and no Gantt button](images/02_after_uninstall.png)
+
 A Gantt view you made yourself is not deleted. While `web_gantt_native` is installed it keeps working, even when you remove a module such as `project_native`, as long as the view uses no field of that module. When `web_gantt_native` itself goes, nothing can draw the view, so the Gantt leaves the pages that used it and they open with their other views. Install `web_gantt_native` again and the view works again; add `ganttaps` back to the list of views of your page yourself, because that list is not restored.
 
 Removing a module also removes the modules that depend on it. On Odoo 19 and 20 `mrp_gantt_native` depends on `project_native`, so uninstalling `project_native` takes the Manufacturing Gantt away too.

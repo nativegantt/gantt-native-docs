@@ -44,7 +44,7 @@ WBS (Work Breakdown Structure) numbering follows the tree shape:
 
 When the column is on, the WBS code appears next to each task name. WBS codes are **only shown on tasks**, not on group headers (projects).
 
-When you reorder tasks (§5.5), the WBS is **recomputed automatically** so the numbering always reflects the current tree shape.
+When you reorder tasks (§5.5), the WBS is **recomputed automatically** so the numbering always reflects the current tree shape. After you delete a task, the codes of the remaining tasks run without a gap.
 
 ![Grid with the WBS column on: 1 / 1.1 / 1.2 / 2 / 2.1 / 2.2 from the top row down; Anna takes the tasks in the same order](images/05_wbs_column.png)
 
@@ -87,7 +87,7 @@ A few things come before the order of the rows:
 
 While nobody has dragged a row or numbered the list, tasks stand by their Odoo sequence, and among equal ones the task created first is higher. Dragging a row or showing the WBS column numbers the rows as they stand; showing the column moves no row and no date. A task you add to a numbered list has no number yet: it stands at the top of its group, and the next **Reschedule** takes it first there. Drag it to its place before you reschedule.
 
-A subtask whose parent is archived or belongs to another project stands in the list as a top-level task, because the planner still gives it time.
+A subtask whose parent is archived or belongs to another project stands in the list as a top-level task, because the planner still gives it time. It keeps its place: when a phase is archived or moved to another project, a subtask shown in the project stands where the phase stood, and a task you take out of its parent stands right after it.
 
 !["Code review" mid-drag — the source row is outlined and a ghost row "C." follows the cursor below the grid; release at the desired drop position to reorder or indent](images/05_drag_reorder.png)
 

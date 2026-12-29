@@ -54,6 +54,10 @@ To clear it, move the Manual task, or change the dates or the constraint of the 
 
 A plan moves only the tasks of its own project. A link that leads from a task of the project to a task outside it (in a Backward plan, from a task outside it to a task of the project) therefore does not move the other task. When the finished plan breaks such a link, the plan is still built and saved, and a yellow notice titled **Links to other projects not kept** lists one line for each link: the task of this project, the date it got, the other task, the date the link needs, and how much they miss by. When you have no access to the other task, the line names only your task: it shows neither the other name nor any date.
 
+Two tasks can also wait for each other through links between projects, directly or through other tasks. The plan does not keep the links that close such a loop: it is built without them, the same notice names them, and the dates stay where they are from one **Reschedule** to the next. Remove one link of the loop.
+
+When the lag of a link with a task of another project cannot be counted, because the working calendar has no hours that far, the line says so and names the calendar and the day up to which (in a Backward plan, from which) it has working hours. Extend the lines of the calendar.
+
 A link between two *Manual* tasks is not checked, and neither is a link into a task that is done. Five links are shown; if there are more, the list ends with a line *…and N more*. When the same plan also has other links or dates that are not kept, one notice titled **Some dates and links not kept** lists them all.
 
 To clear it, move the other task, change the dates, the duration or the people of the task of this project, or delete the link on the *Predecessor* tab, then click **Reschedule** again.

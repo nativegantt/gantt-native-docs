@@ -4,33 +4,35 @@ The left half of the Gantt screen is the grid — a tree-shaped table with one r
 
 ## 5.1 Default columns
 
-Out of the box, the grid shows:
+The grid has a fixed set of columns:
 
 - **Task name** — the row label, with the expand/collapse toggle for parent tasks.
 - **Duration** — the time from the start of the task to its end, clock time: weekends, holidays and nights included. It is the length of the bar, not the work inside it. For a parent task, Duration is the length of its summary bar: from the earliest start to the latest end of its subtasks, not the length of the parent's own dates; a summary of zero length shows as zero. A parent nested inside another task has no summary until the order of the nested tasks is calculated, and until then the column shows the length of its own dates; the same holds for a parent whose subtasks have no dates. The working hours of an **Auto** task are on its form, under **Plan Duration** ([§8.4](08_task_editor.md#84-duration-fields)); a **Manual** task has no Plan Duration — you set its dates yourself and the column shows their length ([§8.3](08_task_editor.md#83-schedule-mode)).
-- **Start date / End date** — the planned start and end of the task.
-- **Deadline** — separate from end date; appears in the timeline as a vertical marker.
-- **Progress** — completion percentage.
-- **Assignee** — who's working on it.
-- **Predecessors** — what this task depends on.
+- **Start date / End date** — the planned start and end of the task. They are hidden at first; turn them on with *Show all columns* (see §5.2).
+- **WBS** — the number of the task in the tree, with a toggle of its own (see §5.3).
 
-You'll see all of these once you switch to *Show all columns* mode (see §5.2).
+The rest of the task is shown on the timeline, not in columns:
 
-![Grid in Show all columns mode showing task name, duration, dates, hierarchy of phases and tasks](images/05_default_columns.png)
+- the **deadline** is a vertical marker on the row ([§6.6](06_settings.md#66-visual-time-markers));
+- the **progress** is a thin line along the top edge of the bar, with the percentage on the bar unless the bar shows the task name;
+- the **people** of the *Resources* tab stand to the right of the bar;
+- the **predecessors** are the arrows between the bars.
+
+![The grid as it opens the first time: the names of phases and tasks in a tree and one column, Duration; the dates are not shown](images/05_default_columns.png)
 
 ## 5.2 Column display modes
 
-The Options panel (§4.2.2) toggles the grid between three display modes, in a cycle:
+The Options panel (§4.2.2) switches the grid between three display modes, in a cycle:
 
-1. **Show all columns** — the full set listed in §5.1.
-2. **Duration only** — minimum: name + duration. Maximises the timeline area.
-3. **Hide all columns** — the grid collapses entirely; timeline takes the full width.
+1. **Show all columns** — name, duration, start date and end date.
+2. **Duration only** — name and duration. The Gantt starts in this mode.
+3. **Hide all columns** — the name only.
 
 Click the toggle to advance to the next mode. The chosen mode is remembered between sessions.
 
-This is the fastest way to switch between "I'm planning details" (Show all) and "I'm just looking at bars" (Hide all).
+The mode changes what the grid shows, not how wide it is. To give the timeline more room, hide the columns and drag the edge of the grid to the left (§5.6). If the dates do not fit after *Show all columns*, drag it to the right.
 
-![Default Show all columns mode (the toggle in the Options panel cycles through Show all → Duration only → Hide all)](images/05_display_modes.png)
+![Duration only, the mode the Gantt starts in: names and durations on the left, bars on the right](images/05_display_modes.png)
 
 ## 5.3 WBS column
 
@@ -103,6 +105,8 @@ A subtask whose parent is archived or belongs to another project stands in the l
 
 Between the grid and the timeline there's a vertical gutter. Drag it left or right to make the grid narrower or wider — the timeline takes the remaining space.
 
-The gutter position is remembered between sessions, so the layout stays the way you set it.
+A second gutter stands between the task names and the columns: drag it to give long names more room.
+
+The positions of both are remembered between sessions, so the layout stays the way you set it.
 
 ![Vertical gutter between grid and timeline highlighted (with the resize cursor) — drag horizontally to make the grid wider or narrower](images/05_gutter_resize.png)

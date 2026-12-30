@@ -9,8 +9,8 @@ There are four places where Gantt-related settings live:
 | Setting type | Where | Examples |
 |--------------|-------|----------|
 | **Quick view toggles** | Options panel in the toolbar — see [§4.2](04_toolbar.md#42-options-panel) | Show/hide WBS, Show/hide resource load, Edit mode |
-| **Per-task scheduling** | Task form — *Gantt View* tab — see [Chapter 8](08_task_editor.md) | Schedule mode (auto/manual), constraints, plan duration, predecessors |
-| **Per-project** | Project form | Working Schedule (resource calendar), assignees |
+| **Per-task scheduling** | Task form — *Gantt View* tab — see [Chapter 8](08_task_editor.md) | Schedule mode (auto/manual), constraints, plan duration, milestone, colour. Links and people have tabs of their own, *Predecessor* and *Resources* |
+| **Per-project** | Project form — *Gantt View* tab | Direction of planning, start or end date, Working Time, defaults for new tasks, critical path |
 | **Working time** | Odoo standard: **Employees → Configuration → Working Schedules** | Working hours, weekends, holidays |
 
 The rest of this chapter walks through the display-side settings that are not covered elsewhere.
@@ -19,29 +19,28 @@ The rest of this chapter walks through the display-side settings that are not co
 
 The critical path is the chain of tasks that, if delayed, will delay the entire project. Native Gantt highlights the critical path automatically when the schedule is computed.
 
-- Tasks on the critical path are tinted in a different colour from regular tasks.
-- The dependency arrows leading along the path are also highlighted.
-- "Near-critical" tasks (on a chain that has very little slack) are highlighted in a softer warning colour.
+- The bars of the tasks on the critical path have a red outline. Their own colour does not change.
+- An arrow is red when both tasks it links are on the path.
 
 The **Critical Path Shows** switch in the *Critical Path* group of the project form turns this highlight off for the project's tasks and arrows; the critical path itself is still computed.
 
 A task without subtasks is critical when its float, measured at its start or at its finish, is zero or negative: delaying it delays the project end. A task with float is not critical, however long it is. Tasks that have subtasks are not marked.
 
-Float is how far a task can move without delaying any of its successors or the project end. The label of a critical task shows the smaller of the float at its start and the float at its finish. For a Manual task it is counted from the dates you pinned: the whole window moves, whatever its Plan Duration or resource load.
+Float is how far a task can move without delaying any of its successors or the project end. To see it on the chart, turn on **Critical Path Detail** next to *Critical Path Shows* (it is off by default) and click **Reschedule**: labels with the float and the early and late start appear around the critical bars. The label shows the smaller of the float at its start and the float at its finish. For a Manual task it is counted from the dates you pinned: the whole window moves, whatever its Plan Duration or resource load.
 
 The critical path is recomputed every time you click the **refresh arrow** (Reschedule, [§4.5.2](04_toolbar.md#452-reschedule)) on a project row.
 
 The *Critical Path Analysis* block of the project form carries the result: **Critical Tasks** counts the tasks of the path, **Duration** is the working time of its longest chain — the lags between tasks are not counted — and the text below names that chain task by task, in order. A project whose critical tasks run in several parallel branches shows the length of one branch, never the sum of all of them.
 
-If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates of the plan are kept, but the critical marks of the earlier plan are cleared instead of being shown as current, and the project summary reads *Critical path not computed*. Plan again; if it repeats, ask the administrator to check the server log.
+If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates of the plan are kept, but the critical marks of the earlier plan are cleared instead of being shown as current, and the *Critical Path Analysis* block disappears from the project form. Plan again; if it repeats, ask the administrator to check the server log.
 
-![Native Gantt Demo project after Reschedule — the bar tinted and labelled "critical path" is on the project's longest dependency chain; tasks on this chain control the project end date](images/06_critical_path.png)
+![Native Gantt Demo project after Reschedule: the bar of Schema review has a red outline because the task is critical; the red "critical path" tag was added to the picture](images/06_critical_path.png)
 
 ## 6.3 Resource load panel
 
 Toggle the resource load panel from the Options panel — see [§4.2.5](04_toolbar.md#425-resource-load-panel).
 
-When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars on the timeline; the ordinary bars take the same colours as on the timeline, while the bar of a task with a scheduling issue is drawn in the panel's warning pattern with a small ⚠ mark. Bars that overlap in time stack into separate tiers within the row.
+When on, a panel appears at the bottom of the Gantt with one row per resource. Each row shows the resource's tasks as bars on the timeline; the bars take the same colours as on the timeline. Bars that overlap in time stack into separate tiers within the row.
 
 What a bar covers depends on **Detail Plan** (of the project or of the task):
 
@@ -50,12 +49,7 @@ What a bar covers depends on **Detail Plan** (of the project or of the task):
 
 A bar also covers the whole task for a **Manual** task, for a resource assigned after the last planning, and when the dates of the task no longer fit the saved detail plan. The panel shows the last planning: time off entered afterwards appears after the next **Reschedule**.
 
-Hover a resource row to see:
-
-- Total assigned tasks
-- Tasks flagged as having issues (e.g. a missing start or end date, or an end before the start)
-
-Hover a bar to see the task, the resource, and the first and last day of the task. The bars and the days are in your time zone, so a bar of the panel stands under the bar of the same task on the timeline, and the days are written in the date format of your language.
+Hover the name of a resource to see how many tasks it is assigned to in this Gantt. Hover a bar to see the task, the resource, and the first and last day of the task. The bars and the days are in your time zone, so a bar of the panel stands under the bar of the same task on the timeline, and the days are written in the date format of your language.
 
 ![Resource Load panel with Detail Plan off — one row per resource: Anna and Boris each hold a single tier, while Carl's Implementation and Code review overlap in dates and stack into two tiers](images/06_resource_load.png)
 
@@ -72,11 +66,11 @@ Detailed coverage of schedule mode, constraints, and predecessors is in [Chapter
 
 ## 6.5 Working time and calendars
 
-Native Gantt uses Odoo's standard **Working Schedules** for all date math (auto-scheduling, duration calculation, deadline checks).
+Native Gantt plans by Odoo's standard **Working Schedules**.
 
 - Configure schedules under **Employees → Configuration → Working Schedules**. Standard Odoo: define working days, working hours, and time off.
-- Attach a schedule to a project on the project form (the **Working Schedule** field).
-- The auto-scheduler honours the schedule: tasks won't be scheduled into non-working days, durations are converted using the schedule's hours-per-day, etc.
+- Attach a schedule to a project on the *Gantt View* tab of the project form: tick **Use Calendar** and choose the schedule in **Working Time**.
+- The auto-scheduler honours the schedule: tasks are not placed into non-working days, and a Plan Duration is counted in working hours: 24 hours take three days of a schedule with 8 hours a day.
 
 Resources (assignees) can have their own personal Working Schedule. When set, the auto-scheduler uses the resource's schedule rather than the project's.
 
@@ -223,24 +217,26 @@ Several visual elements appear automatically in the timeline based on task data 
 
 | Marker | Appears when | Looks like |
 |--------|--------------|-----------|
-| **Today line** | Current date is within the visible time range | Vertical line across the timeline |
-| **Deadline marker** | The task has a *Deadline* date set | Vertical slider on the task row, before/after the task bar |
-| **Done bar** | The task has a *Done* date | Distinct bar marking when the task was actually completed |
-| **Ghost bar** | The task has time-sheet entries (real worked hours from Timesheets) | Thin secondary bar below the planned bar, showing actual work distribution |
+| **Today** | Current date is within the visible time range | The column of today is highlighted, red in the header and yellow below it |
+| **Deadline marker** | The task has a *Deadline* and no *Done Date* | Vertical slider at the deadline, joined to the bar by a strip: green when the deadline is after the end of the task, red when it is before. Drag the slider to change the deadline |
+| **Done mark** | The task has a *Done Date* | Green check mark at that date |
+| **Ghost bar** | The task has time-sheet entries (real worked hours from Timesheets) | Small marks at the bottom of the row, one per timesheet entry, joined by a dotted line. A mark is as long as the hours of the entry |
 | **Summary bar** | The task has subtasks | Bracket-style bar wrapping the children's date range |
+
+The number at the deadline marker counts the days between today and the deadline: **+** days are left, **-** days have passed. It does not tell how late the task ends. The number at the done mark compares the Done Date with the deadline: **+** the task was done before it, **-** after it.
 
 The Ghost bar is the link between **planned** (the regular bar) and **actual** (Timesheets). It's useful when reviewing how a project is going against the plan.
 
-![Full Gantt with four numbered callouts: 1 Today line (yellow column), 2 Deadline marker (vertical slider), 3 Done marker (green check-circle), 4 Summary bar (parent rolling its children)](images/06_visual_markers.png)
+![Full Gantt with four numbered callouts: 1 Today (yellow column), 2 Deadline marker (vertical slider), 3 Done marker (green check-circle), 4 Summary bar (parent rolling its children)](images/06_visual_markers.png)
 
 | # | Marker | What it means |
 |---|--------|---------------|
-| 1 | Today line | Highlighted column at the current date |
-| 2 | Deadline marker | Vertical slider showing the task's `date_deadline` |
-| 3 | Done marker | Check-circle on tasks with a `date_finished` value |
+| 1 | Today | Highlighted column at the current date |
+| 2 | Deadline marker | Vertical slider at the deadline of the task |
+| 3 | Done mark | Check mark at the Done Date of the task |
 | 4 | Summary bar | Bracket-style bar wrapping a parent's children span |
 
-**Ghost bar** is not shown — it appears only when the task has timesheet entries (Timesheets module). Add some `account.analytic.line` records on a task to see actual-vs-planned overlay.
+**Ghost bar** is not shown — it appears only when the task has timesheet entries. Log some hours on a task to see them next to the plan.
 
 ## 6.7 Display modes — recap
 
@@ -249,4 +245,4 @@ Two display toggles cover most "what's visible" questions; both are documented i
 - **Three-mode column display** (Show all / Duration only / Hide all) — see [§5.2](05_columns.md#52-column-display-modes).
 - **Expand / collapse rows** (per branch, persistent between sessions) — see [§4.6](04_toolbar.md#46-expand-and-collapse).
 
-Use those when you want to switch between "I'm planning details" (full grid) and "I'm presenting status" (timeline-heavy).
+Together with the edge of the grid ([§5.6](05_columns.md#56-resizing-the-grid-panel)) they give more room to the list while you plan and to the timeline while you present.

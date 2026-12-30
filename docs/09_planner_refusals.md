@@ -40,7 +40,7 @@ If the reason is not one of these, the server log holds the details; send the me
 
 ## 9.3 The plan is built, but the critical path is not
 
-A yellow notice titled **Critical path not computed** means the plan is built and its dates are kept, but the critical path could not be computed. The critical marks of the earlier plan are cleared, so they are not read as current, and the project summary reads *Critical path not computed*. Plan again; if the notice repeats, ask your administrator to check the server log.
+A yellow notice titled **Critical path not computed** means the plan is built and its dates are kept, but the critical path could not be computed. The critical marks of the earlier plan are cleared, so they are not read as current, and the *Critical Path Analysis* block disappears from the project form. Plan again; if the notice repeats, ask your administrator to check the server log.
 
 ## 9.4 The plan is built, but a link to a Manual task is not kept
 

@@ -3,7 +3,7 @@
 The Native Gantt has two layers of controls:
 
 - A **toolbar** at the top — Options panel, zoom controls, Today, the standard Odoo search bar.
-- **Per-row icon actions** in the grid — every action you can take on a task is shown as an icon **on that task's row**.
+- **Per-row icon actions** in the grid — icons for the common actions, shown **on the row they act on**.
 
 You don't need to "select" a task before doing something to it. The icons on the row are always tied to that row.
 
@@ -20,16 +20,16 @@ The right-side area is the **standard Odoo search bar** — filters, group-by, f
 
 ## 4.2 Options panel
 
-The Options panel is a row of icon toggles. Each toggle remembers its state between sessions.
+The Options panel is a row of icons. The toggles remember their state between sessions; number 4 is a button and number 8 an indicator.
 
-![Close-up of the Options panel: 8 toggle icons numbered 1–8 from left to right](images/04_options_panel.png)
+![Close-up of the Options panel: 8 icons numbered 1–8 from left to right; the WBS toggle, number 5, is drawn here with an earlier icon, now it is a numbered list](images/04_options_panel.png)
 
 | # | Toggle | See |
 |---|--------|-----|
 | 1 | List filter (column-display cycle) | [§4.2.2](#422-list-filter) |
 | 2 | Industry show / hide | [§4.2.3](#423-industry-show-hide) |
 | 3 | Week type (ISO / regular) | [§4.2.1](#421-week-type) |
-| 4 | Export to file (XML / PDF) | [§4.2.8](#428-export-to-file) |
+| 4 | Export to file (PDF) | [§4.2.8](#428-export-to-file) |
 | 5 | WBS column show / hide | [§4.2.4](#424-wbs-column-show-hide) |
 | 6 | Resource load panel | [§4.2.5](#425-resource-load-panel) |
 | 7 | Edit mode | [§4.2.6](#426-edit-mode) |
@@ -37,17 +37,17 @@ The Options panel is a row of icon toggles. Each toggle remembers its state betw
 
 ### 4.2.1 Week type
 
-Switches the timeline week numbering between **ISO week** (default) and the calendar's regular week. Icon: a calendar.
+Switches the week numbers of the **Weeks** zoom between **ISO week** (default) and the regular count, where week 1 is the week that holds 1 January. The other zoom levels show no week numbers. Icon: a calendar.
 
 ### 4.2.2 List filter
 
 Cycles between three column-display modes for the grid:
 
-- **Show all columns** — every configured column visible.
-- **Duration only** — minimal grid (name + duration), maximises timeline space.
-- **Hide all columns** — collapses the grid.
+- **Show all columns** — name, duration, start date and end date.
+- **Duration only** — name and duration. This is the mode you start with.
+- **Hide all columns** — the name only.
 
-Click the toggle to advance to the next mode in the cycle.
+Click the icon to go to the next mode; its tooltip names the mode a click switches to. The width of the grid does not change with the mode, see [§5.6](05_columns.md#56-resizing-the-grid-panel).
 
 ### 4.2.3 Industry show / hide
 
@@ -69,14 +69,14 @@ Decides how the form opens when you click a name in the grid. With Edit mode on,
 
 The sitemap icon is green while rows are shown as a tree and red while they are a flat list. Point at it or click it to read why:
 
-- **In the Gantt of tasks** the tree is shown for one project, grouped by project, with no filter other than **Open Tasks**. *Tasks → All Tasks* is always a flat list; open a project to see its tree and move its rows.
+- **In the Gantt of tasks** the tree is shown for one project, grouped by project, with no filter other than **Open Tasks**. On Odoo 19 and 20 this filter is called **Open**. *Tasks → All Tasks* is always a flat list; open a project to see its tree and move its rows.
 - **In the other Gantt views** (work orders, time off, projects, resources, the detail plan) rows are shown as a flat list and cannot be moved in this view.
 
 The hand cursor appears only over a row that can be moved.
 
 ### 4.2.8 Export to file
 
-Triggers the Gantt export. Available outputs depend on which optional modules are installed: XML (project plan import/export) and PDF (advanced Gantt report). Icon: download.
+Prints the rows on the screen to a PDF; the tooltip reads *Screen to PDF*. It works in the Gantt of tasks and needs the module `project_native_report_advance`; without the module a message asks you to install it. A project is saved to an XML file from the **Exchange** menu instead, see [Chapter 10](10_exchange.md). Icon: a sheet of paper.
 
 ## 4.3 Zoom and Today
 
@@ -121,7 +121,7 @@ The date in the middle of the screen stays there when you change the filter or t
 The right half of the toolbar is the **standard Odoo search bar**:
 
 - **Search** — type to filter tasks by name (and any other indexed search field configured for the task model).
-- **Filters** — predefined filters (Open, In Progress, Late, etc.) configured in the Odoo project module.
+- **Filters** — the filters of the Odoo task list, for example *My Tasks*, *Unassigned* and *Open Tasks*. On Odoo 19 and 20 *Open Tasks* is called **Open**; this manual uses the name of Odoo 18.
 - **Group By** — group rows by stage, assignee, project, etc. The Gantt respects the grouping in the grid, and its groups stand in the order of the Odoo list grouped the same way. Priority is the exception: the list of tasks puts High first, the Gantt does not. When the first Group By is a date field, you can group by day, week, month, quarter or year (month when none is named): one group per period, in the order of the dates and in your timezone, with the records that have no date in a *None* group at the end. Weeks start on the first day of the week of your language.
 - **Favorites** — saved searches.
 
@@ -137,15 +137,15 @@ Each row in the grid exposes a set of inline icons. The icons available depend o
 
 | # | Icon | Action | See |
 |---|------|--------|-----|
-| 1 | refresh (green) | Reschedule the project | [§4.5.2](#452-reschedule) |
-| 2 | plus (green) | Add task / subtask | [§4.5.1](#451-add-task-subtask) |
-| 3 | arrow (green) | Export to PDF (when the advanced PDF module is installed) | [§4.5.6](#456-export-to-pdf) |
+| 1 | refresh | Reschedule the project (project rows) | [§4.5.2](#452-reschedule) |
+| 2 | plus | Add task / subtask (appears when you point at the row) | [§4.5.1](#451-add-task-subtask) |
+| 3 | arrow | Export to PDF (project rows) | [§4.5.6](#456-export-to-pdf) |
 
-**Note.** *Open task form* (§4.5.3) is triggered by clicking the task name itself — there is no separate icon. *Focus on row* (§4.5.4) and the *Reschedule pending indicator* (§4.5.5) appear on individual task rows, not on the project root row shown above.
+**Note.** *Open task form* (§4.5.3) is triggered by clicking the task name itself — there is no separate icon. Point at a task row and a **pencil** appears next to the plus: it renames the task ([§5.4](05_columns.md#54-editing-a-task-from-the-grid)). *Focus on row* (§4.5.4) and the *Reschedule pending indicator* (§4.5.5) stand at the left edge of the grid. In the picture the icons are green and red; now they are gray.
 
 ### 4.5.1 Add task / subtask
 
-Icon: a green **plus**.
+Icon: a **plus**. It appears when you point at the row.
 
 - On a **group row** — creates a new task in that group. The task form opens with the field of the group pre-filled: the project on a project row, the stage in a Gantt grouped by stage, and so on. With several levels of grouping, the groups above the row are filled in too.
 - On a **task row** — creates a subtask of that task. The form opens with the parent task pre-filled.
@@ -154,7 +154,7 @@ Save the form and the Gantt refreshes automatically.
 
 ### 4.5.2 Reschedule
 
-Icon: a green **refresh arrow**.
+Icon: a **refresh arrow**.
 
 Available on the row of a project. The group of tasks that have no project has no Reschedule icon (and no export icon), because a plan is built for a project; its plus icon still adds a task, and the task is created without a project. Triggers the auto-scheduler for that project. On success, you get a notification with the number of tasks updated. If a Manual task stands earlier than its link allows, the plan is still built and a yellow notice lists the links that are not kept ([§9.4](09_planner_refusals.md#94-the-plan-is-built-but-a-link-to-a-manual-task-is-not-kept)). The same happens when the plan cannot keep a link to a task of another project ([§9.4](09_planner_refusals.md#a-link-to-a-task-outside-the-project)). On failure, the notification says why the plan was not built, and the dates of the tasks and of the project stay as they were. Chapter 9 lists each message and what to do about it; fix the cause and click Reschedule again.
 
@@ -188,7 +188,7 @@ Click the **task name** in the grid. The standard Odoo task form opens — same 
 
 Icon: a **crosshair**.
 
-Centers the timeline on this row's bar. Useful in long task lists.
+Brings the start of the task's bar to the middle of the timeline. Useful in long task lists. On a group row the icon does nothing.
 
 ### 4.5.5 Reschedule pending indicator
 
@@ -200,7 +200,7 @@ Read-only indicator. It appears on rows where a planning recalculation is pendin
 
 Icon: an **arrow**.
 
-Available on group rows when the advanced PDF export module is installed. Opens the export wizard pre-filled with the project and current zoom level. The dates of the tasks, the months and the week labels in the report follow your language and its date format, and the times are in your time zone.
+Stands on the rows of projects and needs the module `project_native_report_advance`; without the module a message asks you to install it. Opens the export wizard pre-filled with the project and current zoom level. The dates of the tasks, the months and the week labels in the report follow your language and its date format, and the times are in your time zone.
 
 ## 4.6 Expand and collapse
 

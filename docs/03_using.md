@@ -37,7 +37,7 @@ The Gantt screen has three regions:
 
 ### Left — Grid
 
-A tree of tasks with their duration, and, when you turn them on, the start and end dates and the WBS numbers. You can expand and collapse summary tasks and drag rows to reorder. The set of columns is fixed. Columns are covered in [Chapter 5 — Columns](05_columns.md).
+A tree of tasks with their duration, and, when you turn them on, the start and end dates and the WBS numbers. You can expand and collapse summary tasks and drag rows to reorder. The Gantt of the projects list has one row per project, without the tree and the WBS numbers. The set of columns is fixed. Columns are covered in [Chapter 5 — Columns](05_columns.md).
 
 ### Right — Timeline
 

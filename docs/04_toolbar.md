@@ -47,7 +47,7 @@ Cycles between three column-display modes for the grid:
 - **Duration only** — name and duration. This is the mode you start with.
 - **Hide all columns** — the name only.
 
-Click the icon to go to the next mode; its tooltip names the mode a click switches to. The width of the grid does not change with the mode, see [§5.6](05_columns.md#56-resizing-the-grid-panel).
+Click the icon to go to the next mode; its tooltip names the mode a click switches to. With all the columns shown the grid is wider, unless you have set its width yourself, see [§5.6](05_columns.md#56-resizing-the-grid-panel).
 
 ### 4.2.3 Industry show / hide
 

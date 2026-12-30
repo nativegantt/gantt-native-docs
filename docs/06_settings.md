@@ -32,7 +32,7 @@ The critical path is recomputed every time you click the **refresh arrow** (Resc
 
 The *Critical Path Analysis* block of the project form carries the result: **Critical Tasks** counts the tasks of the path, **Duration** is the working time of its longest chain — the lags between tasks are not counted — and the text below names that chain task by task, in order. A project whose critical tasks run in several parallel branches shows the length of one branch, never the sum of all of them.
 
-If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates of the plan are kept, but the critical marks of the earlier plan are cleared instead of being shown as current, and the *Critical Path Analysis* block disappears from the project form. Plan again; if it repeats, ask the administrator to check the server log.
+If the plan is built but the critical path cannot be computed, a warning titled *Critical path not computed* appears. The dates of the plan are kept, but the critical marks of the earlier plan are cleared instead of being shown as current, and the *Critical Path Analysis* block of the project form reads *Critical path not computed*. Plan again; if it repeats, ask the administrator to check the server log.
 
 ![Native Gantt Demo project after Reschedule: the bar of Schema review has a red outline because the task is critical; the red "critical path" tag was added to the picture](images/06_critical_path.png)
 

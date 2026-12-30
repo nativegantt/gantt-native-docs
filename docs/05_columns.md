@@ -30,7 +30,7 @@ The Options panel (§4.2.2) switches the grid between three display modes, in a 
 
 Click the toggle to advance to the next mode. The chosen mode is remembered between sessions.
 
-The mode changes what the grid shows, not how wide it is. To give the timeline more room, hide the columns and drag the edge of the grid to the left (§5.6). If the dates do not fit after *Show all columns*, drag it to the right.
+With *Show all columns* the grid gets wider, so that the names stay readable beside the dates. Once you drag the edge of the grid (§5.6), it keeps your width in every mode. To give the timeline more room, hide the columns and drag the edge to the left.
 
 ![Duration only, the mode the Gantt starts in: names and durations on the left, bars on the right](images/05_display_modes.png)
 

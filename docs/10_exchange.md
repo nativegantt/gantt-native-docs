@@ -58,8 +58,10 @@ The *Plan* sheet is the plan as a table: one row for each task, in the order of 
 | *Assignees* | the people assigned to the task in Odoo |
 | *Milestone*, *Critical path* | *Yes* or *No* |
 | *Deadline*, *Status*, *Stage*, *Tags* | as on the task |
-| *Description* | the text only, without formatting, pictures and links; a very long text is cut at the limit of an Excel cell |
+| *Description* | the text only, without formatting, pictures and links |
 | *ID* | the number of the task in Odoo |
+
+An Excel cell holds up to 32,767 characters. A longer text in any column, most likely a very long description, is cut there without a message; the whole text stays in Odoo.
 
 Grey cells hold what Odoo counts by itself, such as the dates of an Auto task. The words in the file are always in English. The *Read me* sheet repeats the time zone, the hours in a day and how links are written.
 

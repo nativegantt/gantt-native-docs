@@ -10,7 +10,7 @@ Native Gantt is a Gantt-chart suite for Odoo 18, 19 and 20. The core engine is `
 |--------|------:|---------|------|
 | `web_gantt_native` | **€299** | OPL-1 | Gantt engine — buy this once |
 | `project_native` | Free | OPL-1 | Gantt view for Project |
-| `project_native_exchange` | Free | OPL-1 | XML import/export for Project |
+| `project_native_exchange` | Free | OPL-1 | Save a project to XML or Excel, load XML |
 | `project_native_report_advance` | Free | OPL-1 | PDF report for Project Gantt |
 | `mrp_gantt_native` | Free | OPL-1 | Gantt view for MRP / Manufacturing |
 | `hr_holidays_gantt_native` | Free | OPL-1 | Gantt view for HR Leave |
@@ -29,7 +29,7 @@ graph TD
     cp["web_widget_colorpicker<br/>(free)"]
     td["web_widget_time_delta<br/>(free)"]
     proj["project_native<br/>(free — Project adapter)"]
-    exch["project_native_exchange<br/>(free — XML import/export)"]
+    exch["project_native_exchange<br/>(free — save to XML or Excel, load XML)"]
     rep["project_native_report_advance<br/>(free — PDF report)"]
     mrp["mrp_gantt_native<br/>(free — MRP adapter)"]
     hr["hr_holidays_gantt_native<br/>(free — Leave adapter)"]
@@ -71,7 +71,7 @@ If later you also need:
 
 - Gantt for **manufacturing** → install `mrp_gantt_native`
 - Gantt for **leave / time-off** → install `hr_holidays_gantt_native`
-- **XML import/export** of project plans → install `project_native_exchange`
+- **Saving a plan to XML or Excel**, and loading XML → install `project_native_exchange`
 - **PDF reports** of the Gantt → install `project_native_report_advance`
 
 All adapters are downloaded from the Odoo App Store on demand, at no extra cost.

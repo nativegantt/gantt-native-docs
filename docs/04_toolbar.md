@@ -76,7 +76,7 @@ The hand cursor appears only over a row that can be moved.
 
 ### 4.2.8 Export to file
 
-Prints the rows on the screen to a PDF; the tooltip reads *Screen to PDF*. It works in the Gantt of tasks and needs the module `project_native_report_advance`; without the module a message asks you to install it. A project is saved to an XML file from the **Exchange** menu instead, see [Chapter 10](10_exchange.md). Icon: a sheet of paper.
+Prints the rows on the screen to a PDF; the tooltip reads *Screen to PDF*. It works in the Gantt of tasks and needs the module `project_native_report_advance`; without the module a message asks you to install it. A project is saved to an XML or Excel file from the **Exchange** menu instead, see [Chapter 10](10_exchange.md). Icon: a sheet of paper.
 
 ## 4.3 Zoom and Today
 

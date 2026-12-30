@@ -10,7 +10,7 @@ Native Gantt is one paid engine plus several free adapter modules. Install in th
     - `mrp_gantt_native` for Manufacturing,
     - `hr_holidays_gantt_native` for HR Leave.
 3. **Optional Project add-ons** — if you installed `project_native`:
-    - `project_native_exchange` for saving project plans to XML or Excel and loading XML,
+    - `project_native_exchange` for saving project plans to XML or Excel and loading them back,
     - `project_native_report_advance` for PDF reports of the Gantt.
 
 Widget dependencies (`web_widget_colorpicker`, `web_widget_time_delta`) are pulled in automatically by Odoo when you install an adapter. You do not install them by hand.
@@ -72,7 +72,7 @@ If the Gantt button does not appear, check:
 
 ## 2.6 Rights to save and to load a project
 
-`project_native_exchange` adds two rights, **Allow Save** (save a project to an XML or Excel file) and **Allow Load** (load a project from an XML file). The *Exchange* menu under *Project* is shown to users with either right, and each entry only to users who have its right. Without the right, saving or loading is refused. Give the rights on the *Access Rights* tab of the user form; developer mode is not needed. On Odoo 18 each right is its own drop-down; on Odoo 19 and 20 one *Exchange* drop-down offers *Allow Save*, *Allow Load* or *Both (Save + Load)*. Loading creates a project, so it also needs the *Administrator* role of the Project app. How to save and load is described in [chapter 10](10_exchange.md).
+`project_native_exchange` adds two rights, **Allow Save** (save a project to an XML or Excel file) and **Allow Load** (load a project from an XML file, or the changes of a plan from an Excel file). The *Exchange* menu under *Project* is shown to users with either right, and each entry only to users who have its right. Without the right, saving or loading is refused. Give the rights on the *Access Rights* tab of the user form; developer mode is not needed. On Odoo 18 each right is its own drop-down; on Odoo 19 and 20 one *Exchange* drop-down offers *Allow Save*, *Allow Load* or *Both (Save + Load)*. Loading XML creates a project, so it also needs the *Administrator* role of the Project app; loading Excel does not. How to save and load is described in [chapter 10](10_exchange.md).
 
 ## 2.7 Uninstalling
 

@@ -4,7 +4,7 @@ User manual for the Native Gantt suite for Odoo 18, 19 and 20:
 
 - **`web_gantt_native`** — Gantt UI framework (paid, the engine).
 - **`project_native`** — Gantt view adapter for Odoo Project.
-- **`project_native_exchange`** — saving a project to an XML or Excel file and loading XML ([chapter 10](10_exchange.md)).
+- **`project_native_exchange`** — saving a project to an XML or Excel file and loading it back ([chapter 10](10_exchange.md)).
 
 Companion modules (covered in v2): `mrp_gantt_native`, `hr_holidays_gantt_native`, `project_native_report_advance`.
 

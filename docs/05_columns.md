@@ -48,15 +48,23 @@ When you reorder tasks (§5.5), the WBS is **recomputed automatically** so the n
 
 ![Grid with the WBS column on: 1 / 1.1 / 1.2 / 2 / 2.1 / 2.2 from the top row down; Anna takes the tasks in the same order](images/05_wbs_column.png)
 
-## 5.4 Inline editing
+## 5.4 Editing a task from the grid
 
-By default, the grid is read-only and clicking a task name opens the task form.
+The cells of the grid show data and are not typed into. Two things can be edited from here:
 
-Turn on **Edit mode** from the Options panel (§4.2.6) and the grid becomes editable: click any cell — name, duration, dates, progress, assignee, predecessors — and edit it inline. Tab moves to the next cell. Save happens on blur.
+- **The name.** Point at the row of a task and click the **pencil** next to its name. Type the new name and press **Enter** or click elsewhere to save it. **Esc** cancels. Group rows have no pencil.
+- **Everything else.** Click the name to open the task form, where you change the duration, dates, assignees, predecessors and other fields.
 
-When you're done editing, click the Edit-mode toggle again to return to read-only mode and avoid accidental edits.
+**Edit mode** in the Options panel ([§4.2.6](04_toolbar.md#426-edit-mode)) decides where the form opens:
 
-![Grid in Edit mode — the pencil toggle in the Options panel is highlighted and labelled "Edit on"; with the toggle active, click any cell in the grid (cursor shown on Test plan row) to edit it inline](images/05_edit_mode.png)
+| Edit mode | A click on the name |
+|---|---|
+| Off | Opens the form as a page. You leave the Gantt. |
+| On | Opens the form in a window over the Gantt. Save it, and the Gantt refreshes behind it. |
+
+A click on the name of a group opens the record of the group, for example the project, in the same way.
+
+![Grid with Edit mode on: the pencil in the Options panel is highlighted and labelled "Edit on"; a click on a task name, here Test plan, now opens the form over the Gantt](images/05_edit_mode.png)
 
 ## 5.5 Reordering rows by drag
 

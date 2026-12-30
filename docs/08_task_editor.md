@@ -6,7 +6,7 @@ When you click a task's name in the grid, the standard Odoo task form opens. Thi
 
 Click the **task name** in the grid (not on any of the row icons — those have their own actions, see [§4.5](04_toolbar.md#45-per-row-actions-in-the-grid)).
 
-The standard task form opens in a dialog. The familiar Odoo fields (project, assignees, deadline, description, tags, attachments) work as everywhere else in Odoo. Below those, a set of Gantt-specific tabs is added.
+The standard task form opens as a page, or in a window over the Gantt when **Edit mode** is on ([§4.2.6](04_toolbar.md#426-edit-mode)). The familiar Odoo fields (project, assignees, deadline, description, tags, attachments) work as everywhere else in Odoo. Below those, a set of Gantt-specific tabs is added.
 
 ![Implementation task form — top fields (Project, Milestone, Assignees, Tags, Done Date, Customer, Deadline) and tab row (Description / Timesheets / Gantt View / Predecessor / Resources / Info / Sub-tasks)](images/08_task_form_overview.png)
 

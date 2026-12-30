@@ -7,13 +7,14 @@ This chapter shows how to do common task operations — add, indent, delete, fil
 | You want to… | Where to do it | See |
 |--------------|----------------|-----|
 | Add a task or subtask | Click the **plus icon** on the row in the grid | [§7.2](#72-add-a-task-or-subtask) / [§4.5.1](04_toolbar.md#451-add-task-subtask) |
+| Rename a task | Click the **pencil** next to its name in the grid | [§5.4](05_columns.md#54-editing-a-task-from-the-grid) |
 | Reorder, indent, or outdent | **Drag the row** in the grid | [§7.3](#73-reorder-indent-and-outdent) / [§5.5](05_columns.md#55-reordering-rows-by-drag) |
 | Mark a task as a milestone | Open the task form → *Gantt View* tab → tick **Is Milestone** | [§7.4](#74-mark-a-task-as-a-milestone) |
 | Delete a task | Open the task form → action menu → **Delete** | [§7.5](#75-delete-a-task) |
 | Filter the tasks shown | Use the search bar at the top of the Gantt | [§7.6](#76-filter-tasks) / [§4.4](04_toolbar.md#44-search-bar) |
 | Remove a dependency arrow | Click the arrow on the timeline → popup → delete | [§7.7](#77-remove-a-dependency-arrow) |
 | Reschedule the project after edits | Click the **refresh arrow** on the project row | [§4.5.2](04_toolbar.md#452-reschedule) |
-| Edit a task's data | Click the task name in the grid (or use Edit mode for inline edits) | [Chapter 8](08_task_editor.md) / [§4.2.6](04_toolbar.md#426-edit-mode) |
+| Edit a task's data | Click the task name in the grid; with **Edit mode** on, the form opens over the Gantt | [Chapter 8](08_task_editor.md) / [§4.2.6](04_toolbar.md#426-edit-mode) |
 
 ## 7.2 Add a task or subtask
 

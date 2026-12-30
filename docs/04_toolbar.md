@@ -63,7 +63,7 @@ Shows or hides the **resource load panel** at the bottom of the Gantt — one ro
 
 ### 4.2.6 Edit mode
 
-Switches the grid between **Info mode** (read-only, icons) and **Edit mode** (inline editing of every editable column without opening a form). Green when Edit mode is on. Icon: a pencil.
+Decides how the form opens when you click a name in the grid. With Edit mode on, it opens in a window over the Gantt; with Edit mode off (**Info mode**), it opens as a page and you leave the Gantt. The cells of the grid are not edited in either mode, see [§5.4](05_columns.md#54-editing-a-task-from-the-grid). The choice is remembered between sessions. Green when Edit mode is on. Icon: a pencil.
 
 ### 4.2.7 Tree view indicator
 
@@ -182,7 +182,7 @@ Done and cancelled tasks are hidden while the **Open Tasks** filter is on; remov
 
 ### 4.5.3 Open task form
 
-Click the **task name** in the grid. The standard Odoo task form opens — same form a user would see in the list view. All Gantt-specific fields (plan duration, schedule mode, constraints) are on the form's *Gantt View* tab.
+Click the **task name** in the grid. The standard Odoo task form opens — same form a user would see in the list view. With **Edit mode** on ([§4.2.6](#426-edit-mode)) it opens in a window over the Gantt, otherwise as a page. All Gantt-specific fields (plan duration, schedule mode, constraints) are on the form's *Gantt View* tab.
 
 ### 4.5.4 Focus on row
 

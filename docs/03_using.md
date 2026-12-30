@@ -37,7 +37,7 @@ The Gantt screen has three regions:
 
 ### Left — Grid
 
-A tree of tasks with editable columns (name, start, end, duration, progress, assignee, predecessors, WBS, etc.). You can expand and collapse summary tasks, drag rows to reorder, and click a column header to add/remove fields. Columns are covered in [Chapter 5 — Columns](05_columns.md).
+A tree of tasks with columns (name, start, end, duration, progress, assignee, predecessors, WBS, etc.). You can expand and collapse summary tasks, drag rows to reorder, and click a column header to add/remove fields. Columns are covered in [Chapter 5 — Columns](05_columns.md).
 
 ### Right — Timeline
 

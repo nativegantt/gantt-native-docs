@@ -76,7 +76,7 @@ The hand cursor appears only over a row that can be moved.
 
 ### 4.2.8 Export to file
 
-Prints the rows on the screen to a PDF; the tooltip reads *Screen to PDF*. It works in the Gantt of tasks and needs the module `project_native_report_advance`; without the module a message asks you to install it. A project is saved to an XML or Excel file from the **Exchange** menu instead, see [Chapter 10](10_exchange.md). Icon: a sheet of paper.
+Prints the rows on the screen to a PDF; the tooltip reads *Screen to PDF*. It works in the Gantt of tasks and needs the module `project_native_report_advance`; without the module a message asks you to install it. Rows under a collapsed branch are not printed. A project is saved to an XML or Excel file from the **Exchange** menu instead, see [Chapter 10](10_exchange.md). Icon: a sheet of paper.
 
 ## 4.3 Zoom and Today
 
@@ -201,6 +201,8 @@ Read-only indicator. It appears on rows where a planning recalculation is pendin
 Icon: an **arrow**.
 
 Stands on the rows of projects and needs the module `project_native_report_advance`; without the module a message asks you to install it. Opens the export wizard pre-filled with the project and current zoom level. The dates of the tasks, the months and the week labels in the report follow your language and its date format, and the times are in your time zone.
+
+*Date From* and *Date To* set the edges of the chart. A bar that runs past an edge is cut there; a task outside the dates keeps its row without a bar.
 
 ## 4.6 Expand and collapse
 

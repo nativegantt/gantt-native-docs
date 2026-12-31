@@ -204,6 +204,12 @@ Stands on the rows of projects and needs the module `project_native_report_advan
 
 *Date From* and *Date To* set the edges of the chart. A bar that runs past an edge is cut there; a task outside the dates keeps its row without a bar.
 
+![The PDF Report window for a project: the scale, Date From and Date To, the WBS codes, and the link to the finished file](images/04_pdf_window.png)
+
+A task with *Set Color Task* ticked is printed in its own colour, the others in the usual colour of their schedule mode: here *Order furniture* is Manual and the rest are Auto. The corner of the sheet names the time zone of its dates.
+
+![The printed sheet from 4 to 23 January: the task list with dates and durations on the left, the bars and links on the right, bars that run past the dates are cut at the edge](images/04_pdf_sheet.png)
+
 ## 4.6 Expand and collapse
 
 The grid is a tree. Each parent row has an expand/collapse element next to its name.

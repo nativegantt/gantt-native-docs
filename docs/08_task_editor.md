@@ -82,7 +82,7 @@ A constraint locks a task's start or end date in some way. Set the **Constraint 
 
 - **Is Milestone** — marks the task as a milestone: an Auto task without subtasks then takes no time in the plan, and its *Plan Duration* is hidden. See [§7.4](07_right_click.md#74-mark-a-task-as-a-milestone).
 - **Task name on gantt** — writes the name of the task on its bar.
-- **Custom colour** — tick *Set Color* and pick a colour. The bar will use this colour instead of the default project colour.
+- **Custom colour** — tick *Set Color Task* and pick a colour. The bar will use this colour instead of the default project colour.
 - **WBS code** — read-only; computed from the task's position in the tree (see [§5.3](05_columns.md#53-wbs-column)).
 
 ## 8.7 Predecessors tab

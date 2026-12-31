@@ -70,7 +70,7 @@ Not in the file: the bars of the timeline and their colours, attachments, messag
 
 ## 10.4 Change the plan in Excel and load it back
 
-1. Save the project to Excel ([§10.2](#102-save-a-project)), change the white cells and save the file.
+1. Save the project to Excel ([§10.2](#102-save-a-project)), change the white cells and save the file. Keep it an Excel workbook (*.xlsx*) without a password: *.xls*, *.xlsb*, *.ods*, *Strict Open XML Spreadsheet* and protected files are not read.
 2. In Odoo open **Exchange → Load Excel** and choose the file under **Excel File**.
 3. Click **Show changes**. Nothing is written yet: the window lists every change it found in the file.
 4. Read the list and click **Load**. The lines marked *To load* are written; the others are not, and the *Note* says why.
